@@ -5,7 +5,7 @@ This folder is a European Union banking regulations knowledge vault. It follows 
 - concepts/ - One concept per file. Filename is the concept in kebab-case, for example market-risk.md.
 - concepts/index.md - Reserved OKF file. A map that links to concepts.
 - sources/ - Raw sources, immutable.
-- log.md - Reserved OKF file. Chronological capture and changes. Start each entry with `## [YYYY-MM-DD] <operation> | <subject>` so the log stays parseable.
+- log.md - Reserved OKF file. Chronological capture and changes. Start each entry with `## [YYYY-MM-DD HH:MM] <operation> | <subject>` so the log stays parseable. Entries are in descending order: add each new entry at the top, directly under the `# Log` heading, so the newest is always first.
 - to-do.md - A place to store ideas that may be implemented in the vault or for improvement of agent that operates in the vault.
 
 ## Writing a concept
