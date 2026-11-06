@@ -9,7 +9,7 @@ This skill turns a EUR-Lex consolidated PDF into vault sources:
 
 ```
 raw-files/<pdf>                          input (immutable)
-raw-files/<pdf-stem>.formulas.txt        LaTeX for every formula id (source of truth for formulas)
+formulas/<pdf-stem>.formulas.txt         LaTeX for every formula id (source of truth for formulas)
 raw-files/<pdf-stem>.formulas-review.md  generated page rendering every formula, for checking
 sources/<folder>/<short>-article-<n>.md  one file per article
 sources/<folder>/index.md                generated: articles by part / title / chapter / section
@@ -53,7 +53,7 @@ Read `CLAUDE.md` first: it holds the vault rules this skill must respect (folder
 S=<scratchpad>
 PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> sources/<folder> \
   --regulation "<full name>" --short <SHORT> \
-  --formulas raw-files/<pdf-stem>.formulas.txt \
+  --formulas formulas/<pdf-stem>.formulas.txt \
   --crops-dir "$S/crops" --dry-run
 ```
 
@@ -86,7 +86,7 @@ md:point (a) of paragraph 1, $SF_{k,l}^{Credit}$ shall be mapped to one of the
 ### 3a. Formulas in math fonts and images
 
 ```bash
-python .claude/skills/onboard-regulation/scripts/make_formula_sheets.py "$S/crops" "$S/sheets" --formulas raw-files/<pdf-stem>.formulas.txt
+python .claude/skills/onboard-regulation/scripts/make_formula_sheets.py "$S/crops" "$S/sheets" --formulas formulas/<pdf-stem>.formulas.txt
 ```
 
 Read the sheets (8 crops each) and transcribe every id faithfully:
@@ -102,7 +102,7 @@ Append the entries to the formulas file (Write/Edit tool). Rerun the dry run unt
 These are detected automatically (italic or subscripted equations, "symbol = definition" lines, symbols with sub/superscripts in sentences). The script drafts their LaTeX; store the drafts in the file so they can be corrected:
 
 ```bash
-PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py ... --formulas raw-files/<pdf-stem>.formulas.txt \
+PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py ... --formulas formulas/<pdf-stem>.formulas.txt \
   --draft-text-formulas --crops-dir "$S/crops" --dry-run
 ```
 
@@ -119,7 +119,7 @@ If a review shows a systematic problem, fix the code first, then remove the `p*-
 
 ```bash
 PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> "$S/out" \
-  --regulation "<full name>" --short <SHORT> --formulas raw-files/<pdf-stem>.formulas.txt
+  --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt
 PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/verify_regulation_output.py "$S/out"
 ```
 
@@ -142,7 +142,7 @@ Then read a handful of articles end to end against the PDF: the first article, o
    ```bash
    PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/build_sources_index.py sources
    PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> sources/<folder> \
-     --regulation "<full name>" --short <SHORT> --formulas raw-files/<pdf-stem>.formulas.txt \
+     --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt \
      --review raw-files/<pdf-stem>.formulas-review.md --dry-run
    ```
 
