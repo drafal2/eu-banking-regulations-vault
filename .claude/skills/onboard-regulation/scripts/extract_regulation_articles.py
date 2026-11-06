@@ -35,6 +35,27 @@ python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py 
 Requires PyMuPDF (``pip install pymupdf``).
 """
 
+# --- What this script does, in plain words -------------------------------
+# A PDF does not "know" about articles or paragraphs. Inside, it is only a
+# list of small pieces of text ("spans"), each with a position on the page,
+# a font and a size. This script rebuilds the structure from those clues:
+#
+#   1. Read every page and group the text pieces into visual lines ("rows").
+#   2. Throw away things that are not content: page headers, amendment
+#      arrows in the margin, footnotes (kept separately).
+#   3. Spot formulas. Formulas cannot be read as text, so each one gets an
+#      id (e.g. p232-formula-1), is saved as a picture, and its LaTeX is
+#      taken from the formulas file instead.
+#   4. Walk through all rows in order: a centred heading such as "TITLE I"
+#      or "Article 92" starts a new title / article; other rows are joined
+#      into paragraphs of the current article.
+#   5. Write one markdown file per article with a header block (frontmatter)
+#      saying where the article sits in the regulation.
+#
+# Positions are measured in "points" from the top-left corner of the page
+# (x = distance from the left edge, y = distance from the top).
+# -------------------------------------------------------------------------
+
 from __future__ import annotations
 
 import argparse
@@ -50,13 +71,20 @@ import fitz  # PyMuPDF
 # --------------------------------------------------------------------------
 # Patterns
 # --------------------------------------------------------------------------
+# "Regular expressions" (the re.compile(...) lines) are text patterns used to
+# recognise things, e.g. "a line that says CHAPTER followed by a number".
 
+# the page header line, e.g. "02013R0575 — EN — 01.01.2027 — ..."
 HEADER_RE = re.compile(r"^\d{5}[A-Z]\d{4}\s+—\s+[A-Z]{2}\s+—")
+# amendment markers: "▼M8" = text below was changed by amending act M8,
+# "◄" = end of the changed text
 MARKER_RE = re.compile(r"[▼►]\s*([A-Z]\d*)")
 MARKER_END_RE = re.compile(r"\s*◄")
 MARGIN_X = 100  # text left of this x is the amendment-marker margin
 CENTRED_MIN_X = 150  # centred headings start right of this x
 
+# Patterns for the structural headings: PART ONE, TITLE II, CHAPTER 3,
+# Section 1, Sub-section 2, Article 92a, and ANNEX I (where reading stops).
 ORDINALS = (
     "ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE".split()
 )
@@ -76,36 +104,43 @@ LEVELS = ["part", "title", "chapter", "section", "sub_section"]
 # --------------------------------------------------------------------------
 # Data structures
 # --------------------------------------------------------------------------
+# A "dataclass" is a simple container that groups related values together,
+# like a row in a spreadsheet with named columns.
 
 
 @dataclass
 class Row:
     """One visual line of a page (spans sharing a baseline)."""
 
-    page: int
-    y: float
-    x0: float
-    size: float
-    text: str
-    bold: bool
-    italic: bool
-    markers: list[str] = field(default_factory=list)
-    is_table: bool = False
+    page: int      # page number
+    y: float       # vertical position on the page
+    x0: float      # where the line starts horizontally
+    size: float    # font size (small size = footnote, for example)
+    text: str      # the text of the line
+    bold: bool     # all bold? (heading names are bold)
+    italic: bool   # all italic? ("Article 12" headings are italic)
+    markers: list[str] = field(default_factory=list)  # amendment codes found on the line
+    is_table: bool = False  # True for tables and standalone formulas (kept as separate blocks)
     y_end: float | None = None  # bottom baseline for multi-line rows
     fid: str | None = None  # formula id when the row is a transcribed formula
 
     @property
     def compact(self) -> str:
+        # the text with all spaces removed ("S e c t i o n 1" -> "Section1")
         return re.sub(r"\s+", "", self.text)
 
     @property
     def centred(self) -> bool:
+        # headings are centred, so they start far from the left edge
         return self.x0 > CENTRED_MIN_X
 
 
 @dataclass
 class Article:
-    number: str
+    """Everything collected for one article while reading the PDF."""
+    number: str  # e.g. "92a"
+    # heading = article title; context = the part/title/chapter it sits in;
+    # blocks = its paragraphs, tables and formulas, in order
     heading: str = ""
     context: dict = field(default_factory=dict)
     blocks: list[str] = field(default_factory=list)
@@ -118,6 +153,7 @@ class Article:
 # --------------------------------------------------------------------------
 # Page -> rows
 # --------------------------------------------------------------------------
+# Helpers that turn the raw text pieces of a page into readable lines.
 
 
 def _span_text(spans: list[dict]) -> str:
@@ -168,9 +204,11 @@ def _chars_text(span: dict) -> str:
 
 
 def _is_formula_font(font: str) -> bool:
+    # text printed in these fonts is math that cannot be read as normal text
     return font.startswith(("TeX_", "EUAlbertina"))
 
 
+# Shared "notebooks" filled in while the script runs, used for the final report.
 # formula id -> LaTeX, loaded from --formulas; ids are "p<page>-formula-<n>"
 FORMULAS: dict[str, str] = {}
 MISSING: list[str] = []
@@ -181,6 +219,8 @@ FILE_IDS: set[str] = set()  # formula ids read from the --formulas file
 
 
 def latex_display(fid: str) -> str:
+    """Return what to put in the article for formula `fid`: the LaTeX from the
+    formulas file, or a "not transcribed yet" note if there is none."""
     SEEN.add(fid)
     tex = FORMULAS.get(fid)
     if tex is None:
@@ -226,7 +266,12 @@ def load_formulas(path: Path) -> dict[str, str]:
 
 def formula_regions(lines: list) -> list[fitz.Rect]:
     """Group lines typeset with math fonts (plus lines overlapping them
-    vertically) into formula regions."""
+    vertically) into formula regions.
+
+    In plain words: find the lines printed in math fonts, then draw a box
+    around each formula (including any normal-font lines that stick into it),
+    so the box can later be saved as a picture."""
+    # lines that contain at least some math-font text
     seeds = [box for box, spans in lines
              if any(_is_formula_font(s["font"]) and s["text"].strip() for s in spans)]
     if not seeds:
@@ -504,6 +549,19 @@ def _prose_words(text: str) -> int:
 
 def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
               image_prefix: str = "img") -> list[Row]:
+    """Turn one PDF page into a list of rows (lines), top to bottom.
+
+    This is the heart of the script. Steps:
+      1. find tables;
+      2. read all text lines with their position and font;
+      3. find formula areas (math fonts and pictures) and give them ids;
+      4. group text pieces on the same height into one row;
+      5. remove page headers and margin markers;
+      6. detect formulas written in normal fonts;
+      7. add tables and formulas as their own rows;
+      8. small clean-ups of symbols that ended up on the wrong line.
+    """
+    # 1. Tables (PyMuPDF guesses them from the drawn lines).
     tables = []
     try:
         for t in page.find_tables().tables:
@@ -513,6 +571,7 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
         tables = []
     tboxes = [fitz.Rect(t.bbox) for t in tables]
 
+    # 2. All text lines of the page, each as (box on the page, text pieces).
     all_lines = []
     for block in page.get_text("rawdict")["blocks"]:
         for line in block.get("lines", []):
@@ -526,6 +585,7 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
                 continue
             all_lines.append((fitz.Rect(line["bbox"]), spans))
 
+    # 3. Formula areas: math-font areas plus embedded pictures.
     fregions = formula_regions(all_lines)
     # embedded raster images (in EUR-Lex texts these are mostly formulas)
     for info in page.get_image_info():
@@ -550,6 +610,7 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
         c = fitz.Point((box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2)
         return any(r.contains(c) for r in rects)
 
+    # keep only ordinary text: lines inside tables or formulas are handled separately
     raw_lines = [(b, s) for b, s in all_lines if not inside(b, tboxes) and not inside(b, fregions)]
 
     # a math-font symbol inside a line of ordinary text (transcribed as an
@@ -570,7 +631,8 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
         embedded.add(fid)
         SEEN.add(fid)
 
-    # group lines sharing a baseline into rows
+    # 4. group lines sharing a baseline into rows
+    #    (pieces less than 3.5 points apart vertically count as the same line)
     raw_lines.sort(key=lambda it: (round(it[0].y1), it[0].x0))
     groups: list[list] = []
     for box, spans in raw_lines:
@@ -605,6 +667,8 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
                         break
         k += 1
 
+    # 5./6. Build the rows: drop page headers, take out amendment markers,
+    # and set aside lines that look like formulas in normal fonts.
     rows: list[Row] = []
     text_units: list[list] = []  # [y, kind, draft, box, markers, size, bold]
     for g in groups:
@@ -660,6 +724,7 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
             fid=host_fids[0] if host_fids else None,
         ))
 
+    # 7. Tables become markdown tables ("| a | b |").
     for t, tb in zip(tables, tboxes):
         md = t.to_markdown().strip()
         md = MARKER_RE.sub("", md).replace("◄", "")
@@ -718,7 +783,10 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
         rows.append(Row(pno, y, box.x0, size, md, bold and inline, False, markers,
                         is_table=not inline, y_end=y_last, fid=fid))
 
+    # 8. Put all rows in top-to-bottom order and tidy up.
     rows.sort(key=lambda r: r.y)
+    # drop a tiny leftover (1-3 characters) right above a formula: it is
+    # usually a stray piece of that formula
     k = 0
     while k < len(rows) - 1:
         r, nxt = rows[k], rows[k + 1]
@@ -763,7 +831,10 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
 
 
 def split_footnotes(rows: list[Row], footnotes: dict) -> list[Row]:
-    """Remove page-bottom footnotes from rows and store them in footnotes."""
+    """Remove page-bottom footnotes from rows and store them in footnotes.
+
+    A footnote is recognised as a small-font line near the left edge that
+    starts with "[^n]". Following small lines are its continuation."""
     body: list[Row] = []
     current = None
     in_notes = False
@@ -789,6 +860,8 @@ def split_footnotes(rows: list[Row], footnotes: dict) -> list[Row]:
 
 
 def join_lines(a: str, b: str) -> str:
+    """Glue two lines of one paragraph. A word broken by a hyphen at the end
+    of a line ("capi-" + "tal") is joined without a space."""
     if not a:
         return b
     if a.endswith("\xad"):
@@ -799,6 +872,8 @@ def join_lines(a: str, b: str) -> str:
 
 
 def clean(text: str) -> str:
+    """Tidy spacing: remove invisible hyphens, double spaces and spaces
+    before punctuation."""
     text = text.replace("\xad", "")
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r" +([,;.)])", r"\1", text)
@@ -807,6 +882,8 @@ def clean(text: str) -> str:
 
 
 def heading_kind(r: Row):
+    """If the row is a heading, say which kind ("article", "chapter", ...)
+    and its label; otherwise return None (a normal line of text)."""
     if r.is_table or not r.centred:
         return None
     t = r.text.strip()
@@ -835,6 +912,12 @@ def heading_kind(r: Row):
 
 def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
           image_prefix: str = "img") -> tuple[list[Article], dict]:
+    """Read the whole PDF and return the list of articles and the footnotes.
+
+    First every page is turned into rows. Then the rows are read in order,
+    like a person reading the document: headings update "where we are"
+    (part, title, chapter...), "Article n" opens a new article, and the
+    other rows are joined into paragraphs of the current article."""
     doc = fitz.open(pdf)
     footnotes: dict = {}
     rows: list[Row] = []
@@ -843,6 +926,7 @@ def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
             page_rows(doc[pno], pno + 1, image_dir, image_prefix), footnotes)
         rows.extend(page_r)
 
+    # "where we are" in the regulation: e.g. part = "PART THREE", names = its heading text
     context = {k: None for k in LEVELS}
     names = {k: None for k in LEVELS}
     articles: list[Article] = []
@@ -852,6 +936,7 @@ def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
     pending_markers: list[str] = []
 
     def flush():
+        # the current paragraph is finished: store it in the article
         nonlocal para
         if art is not None and para.strip():
             art.blocks.append(clean(para))
@@ -906,6 +991,7 @@ def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
             prev = None
             continue
 
+        # text before the first article (cover page, recitals) is skipped
         if art is None:
             continue
 
@@ -926,6 +1012,11 @@ def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
             prev = r
             continue
 
+        # Decide: does this row continue the current paragraph, or start a new one?
+        #  - after a table/formula: new paragraph
+        #  - on a new page: new paragraph only if the previous one ended a sentence
+        #  - a large vertical gap from the previous row: new paragraph
+        #  - otherwise: same paragraph, glue the line on
         if not para:
             para = r.text
         elif prev is None or prev.is_table:
@@ -955,6 +1046,7 @@ def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
 
 
 def slug(s: str) -> str:
+    # "PART THREE" -> "part-three" (lowercase, dashes instead of spaces)
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
@@ -963,6 +1055,9 @@ def yaml_str(s) -> str:
 
 
 def render(art: Article, footnotes: dict, args, today: str) -> str:
+    """Build the full text of one article's markdown file: header block,
+    "# Article n - title", the paragraphs, and the footnotes at the end."""
+    # fm = frontmatter, the header block between "---" lines
     fm = [
         "---",
         f"regulation: {yaml_str(args.regulation)}",
@@ -1001,6 +1096,8 @@ def render(art: Article, footnotes: dict, args, today: str) -> str:
         title += f" - {art.heading}"
     body = "\n\n".join(art.blocks) if art.blocks else "_No text in source._"
 
+    # Footnotes: renumber them 1, 2, 3 ... within the article
+    # (in the PDF the numbering restarts on every page).
     notes = []
     labels: dict = {}
     for key in art.footnote_keys:
@@ -1089,6 +1186,8 @@ def write_review(path: Path, args, prefix: str) -> None:
 
 
 def main(argv=None) -> int:
+    """Starting point: read the options, parse the PDF, write the files and
+    print a summary of what still needs attention."""
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pdf", type=Path, help="EUR-Lex consolidated PDF")
@@ -1126,6 +1225,8 @@ def main(argv=None) -> int:
     articles, footnotes = parse(args.pdf, args.first_page, args.crops_dir, slug(args.short))
     today = dt.date.today().isoformat()
 
+    # Write one file per article. If the same article number shows up twice,
+    # the second one gets "-2" in its name (the verify script flags this).
     seen: dict[str, int] = {}
     if not args.dry_run:
         args.outdir.mkdir(parents=True, exist_ok=True)
@@ -1139,6 +1240,8 @@ def main(argv=None) -> int:
         if not args.dry_run:
             (args.outdir / f"{name}.md").write_text(
                 render(art, footnotes, args, today), encoding="utf-8")
+    # Final report: formula ids in the file that no longer match the PDF,
+    # automatic drafts, the review page, and formulas still without LaTeX.
     stale = sorted(FILE_IDS - SEEN, key=_fid_key)
     if stale:
         print(f"WARNING: {len(stale)} ids in the formulas file were not found in the PDF "

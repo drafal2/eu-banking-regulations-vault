@@ -24,27 +24,43 @@ Usage
 python .claude/skills/onboard-regulation/scripts/verify_regulation_output.py sources/<regulation-folder>
 """
 
+# --- What this script does, in plain words -------------------------------
+# It is a quality check. It opens every article file of one regulation and
+# looks for typical signs that the PDF-to-markdown conversion went wrong.
+# It changes nothing; it only prints a report.
+#   ERRORS   = almost certainly wrong, must be fixed.
+#   WARNINGS = suspicious, worth a look, but may be fine.
+# -------------------------------------------------------------------------
+
 from __future__ import annotations
 
-import argparse
-import collections
-import json
-import re
+import argparse      # reads the options typed on the command line
+import collections   # handy counting/grouping containers
+import json          # decodes values like "text" or ["a", "b"]
+import re            # pattern matching on text
 import sys
 from pathlib import Path
 
+# Text patterns ("regular expressions") used by the checks:
+# article file names, e.g. crr-article-92a.md (a "-2" ending = duplicate)
 ARTICLE_FILE = re.compile(r"-article-(\d+)([a-z]*)(-\d+)?\.md$")
+# odd characters that appear when math fonts from the PDF are read as normal text
 TEX_GARBAGE = re.compile(r"[¼½ÄÍÎþðÞâ]")
+# PDF page header ("02013R0575 — EN —"), amendment arrows, invisible soft hyphen
 LAYOUT = re.compile(r"\d{5}[A-Z]\d{4} — [A-Z]{2} —|[▼►◄]|\xad")
-MATH_LEFT = re.compile(r"[αβγδεθλμρσψΔΣ√≤≥∈×··]")
+# math symbols that should normally be inside $...$ (LaTeX), not in plain text
+MATH_LEFT = re.compile(r"[αβγδεθλμρσψΔΣ√≤≥∈×··]")
+# header fields every article must have
 REQUIRED = ["regulation", "article", "timestamp"]
+# structure fields that most articles have
 STRUCTURE = ["part", "title", "chapter"]
 
 
 def split(path: Path) -> tuple[dict, str]:
+    """Split a file into its header block (as a dictionary) and its body text."""
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n") or "\n---" not in text[4:]:
-        return {}, text
+        return {}, text  # no header block
     end = text.index("\n---", 4)
     meta = {}
     for line in text[4:end].splitlines():
@@ -58,21 +74,23 @@ def split(path: Path) -> tuple[dict, str]:
 
 
 def braces_ok(tex: str) -> bool:
-    depth = 0
+    """True if every "{" in a LaTeX formula has a matching "}".
+    Escaped characters like "\\{" are skipped, since they are literal braces."""
+    depth = 0  # how many "{" are currently open
     i = 0
     while i < len(tex):
         c = tex[i]
-        if c == "\\":
+        if c == "\\":  # backslash: skip it and the next character
             i += 2
             continue
         if c == "{":
             depth += 1
         elif c == "}":
             depth -= 1
-            if depth < 0:
+            if depth < 0:  # a "}" closes something that was never opened
                 return False
         i += 1
-    return depth == 0
+    return depth == 0  # all opened braces were closed
 
 
 def main(argv=None) -> int:
@@ -82,23 +100,26 @@ def main(argv=None) -> int:
     ap.add_argument("--examples", type=int, default=5, help="examples shown per check")
     args = ap.parse_args(argv)
 
+    # Collect the article files.
     files = sorted(f for f in args.folder.glob("*.md") if ARTICLE_FILE.search(f.name))
     if not files:
         print(f"ERROR: no article files in {args.folder}")
         return 1
 
+    # Problems are grouped by type: "type of problem" -> list of places.
     errors: dict[str, list[str]] = collections.defaultdict(list)
     warnings: dict[str, list[str]] = collections.defaultdict(list)
-    numbers = []
-    structure_count = collections.Counter()
+    numbers = []                              # article numbers found
+    structure_count = collections.Counter()   # how many articles have part/title/chapter
     metas = {}
 
+    # ---- Check each file ----
     for f in files:
         meta, body = split(f)
         metas[f] = meta
         m = ARTICLE_FILE.search(f.name)
         numbers.append(int(m.group(1)))
-        if m.group(3):
+        if m.group(3):  # name ends with "-2", "-3": same article extracted twice
             errors["duplicate article"].append(f.name)
         for key in REQUIRED:
             if not meta.get(key):
@@ -111,54 +132,66 @@ def main(argv=None) -> int:
         if "_No text in source._" in body:
             warnings["article without text"].append(f.name)
 
+        # Standalone formulas are written between "$$" lines. Check their braces,
+        # then remove them so the line checks below look only at normal text.
         display = re.findall(r"\$\$\n(.*?)\n\$\$", body, flags=re.S)
         for tex in display:
             if not braces_ok(tex):
                 errors["unbalanced braces in $$ block"].append(f"{f.name}: {tex[:60]}")
         text = re.sub(r"\$\$\n.*?\n\$\$", "", body, flags=re.S)
 
+        # Check the remaining text line by line.
         for n, line in enumerate(text.split("\n"), 1):
-            where = f"{f.name}:{n}: {line[:90]}"
+            where = f"{f.name}:{n}: {line[:90]}"  # file:line: start of the line
             if "LaTeX not transcribed" in line:
                 errors["formula without LaTeX"].append(where)
             if TEX_GARBAGE.search(line) and not line.startswith("|"):
                 errors["TeX font garbage glyph"].append(where)
             if LAYOUT.search(line):
                 errors["PDF layout leftover (header, marker, soft hyphen)"].append(where)
-            if line.startswith("= "):
+            if line.startswith("= "):  # "= the total amount" with the symbol lost
                 errors["definition without symbol"].append(where)
+            # Table rows ("|") and footnotes ("[^") are skipped for the rest.
             if line.startswith("|") or line.startswith("[^"):
                 continue
+            # Inline math is "$...$", so "$" signs must come in pairs.
             if line.count("$") % 2:
                 errors["odd number of $ on a line"].append(where)
             for tex in re.findall(r"\$([^$]+)\$", line):
                 if not braces_ok(tex):
                     errors["unbalanced braces in inline math"].append(where)
+            # Remove inline math and look for math symbols left in plain text.
             plain = re.sub(r"\$[^$]*\$", "", line)
             if MATH_LEFT.search(plain):
                 warnings["math character in plain text"].append(where)
+            # A paragraph starting in lowercase may be a sentence cut in two.
             if re.match(r"^[a-z]", line) and not line.startswith(("http", "where", "and ", "or ")):
                 warnings["paragraph starts lowercase (possible wrong split)"].append(where)
 
+    # ---- Checks across all files ----
+    # If at least 80% of articles have e.g. a "chapter", the ones without are suspicious.
     for key in STRUCTURE:
         if 0 < structure_count[key] and structure_count[key] >= len(files) * 0.8:
             for f, meta in metas.items():
                 if not meta.get(key):
                     warnings[f"no '{key}' although most articles have one"].append(f.name)
 
+    # Missing numbers between the first and last article.
     present = set(numbers)
     gaps = [n for n in range(min(present), max(present) + 1) if n not in present]
     if gaps:
         warnings["gaps in article numbering (deleted articles are normal)"].append(
             ", ".join(map(str, gaps)))
 
+    # ---- Print the report ----
     print(f"{len(files)} article files in {args.folder}, articles {min(present)} to {max(present)}")
     for title, bucket in (("ERRORS", errors), ("WARNINGS", warnings)):
         print(f"\n{title}: {sum(len(v) for v in bucket.values())}")
         for check, items in bucket.items():
             print(f"  {check}: {len(items)}")
-            for item in items[:args.examples]:
+            for item in items[:args.examples]:  # show only the first few examples
                 print(f"      {item}")
+    # Exit code 1 signals "errors found", 0 means "all good".
     return 1 if errors else 0
 
 
