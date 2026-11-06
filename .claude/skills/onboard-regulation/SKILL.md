@@ -17,7 +17,7 @@ sources/index.md                         generated: all onboarded regulations
 log.md                                   one entry per onboarding
 ```
 
-The work is done by four scripts in `scripts/` (all have `--help`):
+The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/` (all have `--help`):
 
 | Script | Purpose |
 |---|---|
@@ -51,7 +51,7 @@ Read `CLAUDE.md` first: it holds the vault rules this skill must respect (folder
 
 ```bash
 S=<scratchpad>
-PYTHONIOENCODING=utf-8 python scripts/extract_regulation_articles.py raw-files/<pdf> sources/<folder> \
+PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> sources/<folder> \
   --regulation "<full name>" --short <SHORT> \
   --formulas raw-files/<pdf-stem>.formulas.txt \
   --crops-dir "$S/crops" --dry-run
@@ -86,7 +86,7 @@ md:point (a) of paragraph 1, $SF_{k,l}^{Credit}$ shall be mapped to one of the
 ### 3a. Formulas in math fonts and images
 
 ```bash
-python scripts/make_formula_sheets.py "$S/crops" "$S/sheets" --formulas raw-files/<pdf-stem>.formulas.txt
+python .claude/skills/onboard-regulation/scripts/make_formula_sheets.py "$S/crops" "$S/sheets" --formulas raw-files/<pdf-stem>.formulas.txt
 ```
 
 Read the sheets (8 crops each) and transcribe every id faithfully:
@@ -102,13 +102,13 @@ Append the entries to the formulas file (Write/Edit tool). Rerun the dry run unt
 These are detected automatically (italic or subscripted equations, "symbol = definition" lines, symbols with sub/superscripts in sentences). The script drafts their LaTeX; store the drafts in the file so they can be corrected:
 
 ```bash
-PYTHONIOENCODING=utf-8 python scripts/extract_regulation_articles.py ... --formulas raw-files/<pdf-stem>.formulas.txt \
+PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py ... --formulas raw-files/<pdf-stem>.formulas.txt \
   --draft-text-formulas --crops-dir "$S/crops" --dry-run
 ```
 
 Review the drafts, most error-prone first:
 1. **All display drafts** against their crops:
-   `python scripts/make_formula_sheets.py "$S/crops" "$S/review" --formulas F --all --match text --kind display --list --max-per-sheet 14`
+   `python .claude/skills/onboard-regulation/scripts/make_formula_sheets.py "$S/crops" "$S/review" --formulas F --all --match text --kind display --list --max-per-sheet 14`
 2. **Definition symbols** as text: list the distinct `md:$...$ = ` left sides and look for odd ones (`$)$`, missing stars `E *` instead of `E^{*}`, words glued together).
 3. **Inline sentences**: read the `md:` drafts as text, then check a random sample of about 20 against crops with `--match` on their ids.
 4. Correct entries in the file. Keep a small script (written with Write) that applies your corrections **matched by the draft content, not by id**, so they survive if you later have to re-draft.
@@ -118,9 +118,9 @@ If a review shows a systematic problem, fix the code first, then remove the `p*-
 ## Step 4: Extract and verify
 
 ```bash
-PYTHONIOENCODING=utf-8 python scripts/extract_regulation_articles.py raw-files/<pdf> "$S/out" \
+PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> "$S/out" \
   --regulation "<full name>" --short <SHORT> --formulas raw-files/<pdf-stem>.formulas.txt
-PYTHONIOENCODING=utf-8 python scripts/verify_regulation_output.py "$S/out"
+PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/verify_regulation_output.py "$S/out"
 ```
 
 The verifier must report **0 errors**. Then judge the warnings:
@@ -140,8 +140,8 @@ Then read a handful of articles end to end against the PDF: the first article, o
 3. Check the copy: `diff -rq "$S/out" sources/<folder>` should only list `index.md` as extra.
 4. Rebuild the indexes and the formula review page:
    ```bash
-   PYTHONIOENCODING=utf-8 python scripts/build_sources_index.py sources
-   PYTHONIOENCODING=utf-8 python scripts/extract_regulation_articles.py raw-files/<pdf> sources/<folder> \
+   PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/build_sources_index.py sources
+   PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> sources/<folder> \
      --regulation "<full name>" --short <SHORT> --formulas raw-files/<pdf-stem>.formulas.txt \
      --review raw-files/<pdf-stem>.formulas-review.md --dry-run
    ```
