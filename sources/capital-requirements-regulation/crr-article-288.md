@@ -1,0 +1,56 @@
+---
+regulation: "Regulation (EU) No 575/2013"
+regulation_short: "CRR"
+celex: "02013R0575"
+consolidated_version: "2027-01-01"
+part: "PART THREE"
+part_name: "CAPITAL REQUIREMENTS"
+title: "TITLE II"
+title_name: "CAPITAL REQUIREMENTS FOR CREDIT RISK"
+chapter: "CHAPTER 6"
+chapter_name: "Counterparty credit risk"
+section: "Section 6"
+section_name: "Internal Model Method"
+article: "288"
+article_title: "Review of CCR management system"
+description: "CRR Article 288: Review of CCR management system"
+tags: ["crr", "article", "part-three", "title-ii", "chapter-6", "section-6"]
+amended_by: ["C2"]
+source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
+pages: "426-427"
+timestamp: 2026-11-06
+---
+
+# Article 288 - Review of CCR management system
+
+An institution shall regularly conduct an independent review of its CCR management system through its internal auditing process. That review shall include both the activities of the control and collateral management units required by Article 287 and shall specifically address, as a minimum:
+
+(a) the adequacy of the documentation of the CCR management system and process required by Article 286;
+
+(b) the organisation of the CCR control unit required by Article 287(1)(a);
+
+(c) the organisation of the collateral management unit required by Article 287(1)(b);
+
+(d) the integration of CCR measures into daily risk management;
+
+(e) the approval process for risk pricing models and valuation systems used by front and back-office personnel;
+
+(f) the validation of any significant change in the CCR measurement process;
+
+(g) the scope of CCR captured by the risk measurement model;
+
+(h) the integrity of the management information system;
+
+(i) the accuracy and completeness of CCR data;
+
+(j) the accurate reflection of legal terms in collateral and netting agreements into exposure value measurements;
+
+(k) the verification of the consistency, timeliness and reliability of data sources used to run models, including the independence of such data sources;
+
+(l) the accuracy and appropriateness of volatility and correlation assumptions;
+
+(m) the accuracy of valuation and risk transformation calculations;
+
+(n) the verification of the model's accuracy through frequent back-testing as set out in points (b) to (e) of Article 293(1);
+
+(o) the compliance of the CCR control unit and collateral management unit with the relevant regulatory requirements.

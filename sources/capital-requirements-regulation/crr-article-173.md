@@ -1,0 +1,42 @@
+---
+regulation: "Regulation (EU) No 575/2013"
+regulation_short: "CRR"
+celex: "02013R0575"
+consolidated_version: "2027-01-01"
+part: "PART THREE"
+part_name: "CAPITAL REQUIREMENTS"
+title: "TITLE II"
+title_name: "CAPITAL REQUIREMENTS FOR CREDIT RISK"
+chapter: "CHAPTER 3"
+chapter_name: "Internal Ratings Based Approach"
+section: "Section 6"
+section_name: "Requirements for the IRB approach"
+sub_section: "Sub-section 1"
+sub_section_name: "Rating systems"
+article: "173"
+article_title: "Integrity of assignment process"
+description: "CRR Article 173: Integrity of assignment process"
+tags: ["crr", "article", "part-three", "title-ii", "chapter-3", "section-6", "sub-section-1"]
+amended_by: ["C2", "M17"]
+source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
+pages: "257-258"
+timestamp: 2026-11-06
+---
+
+# Article 173 - Integrity of assignment process
+
+1. For exposures to central governments and central banks, exposures to regional governments, local authorities and public sector entities, exposures to institutions and exposures to corporates, the assignment process shall meet the following requirements:
+
+(a) Assignments and periodic reviews of assignments shall be completed or approved by an independent party that does not directly benefit from decisions to extend the credit;
+
+(b) Institutions shall review assignments at least annually and adjust the assignment where the result of the review does not justify carrying forward the current assignment. High risk obligors and problem exposures shall be subject to more frequent review. Institutions shall undertake a new assignment if material information on the obligor or exposure becomes available;
+
+(c) An institution shall have an effective process to obtain and update relevant information on obligor characteristics that affect PDs, and on transaction characteristics that affect LGDs or conversion factors.
+
+2. For retail exposures, an institution shall at least annually review obligor and facility assignments and adjust the assignment where the result of the review does not justify carrying forward the current assignment, or review the loss characteristics and delinquency status of each identified risk pool, whichever applicable. An institution shall also at least annually review in a representative sample the status of individual exposures within each pool as a means of ensuring that exposures continue to be assigned to the correct pool, and adjust the assignment where the result of the review does not justify carrying forward the current assignment.
+
+3. EBA shall develop draft regulatory technical standards setting out the methodologies of the competent authorities to assess the integrity of the assignment process and the regular and independent assessment of risks.
+
+EBA shall submit those draft regulatory technical standards to the Commission by 10 July 2026.
+
+Power is delegated to the Commission to supplement this Regulation by adopting the regulatory technical standards referred to in the first subparagraph of this paragraph in accordance with Articles 10 to 14 of Regulation (EU) No 1093/2010.

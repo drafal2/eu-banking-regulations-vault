@@ -1,0 +1,34 @@
+---
+regulation: "Regulation (EU) No 575/2013"
+regulation_short: "CRR"
+celex: "02013R0575"
+consolidated_version: "2027-01-01"
+part: "PART THREE"
+part_name: "CAPITAL REQUIREMENTS"
+title: "TITLE II"
+title_name: "CAPITAL REQUIREMENTS FOR CREDIT RISK"
+chapter: "CHAPTER 6"
+chapter_name: "Counterparty credit risk"
+section: "Section 7"
+section_name: "Contractual netting"
+article: "297"
+article_title: "Obligations of institutions"
+description: "CRR Article 297: Obligations of institutions"
+tags: ["crr", "article", "part-three", "title-ii", "chapter-6", "section-7"]
+amended_by: ["C2"]
+source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
+pages: "438-439"
+timestamp: 2026-11-06
+---
+
+# Article 297 - Obligations of institutions
+
+1. An institution shall establish and maintain procedures to ensure that the legal validity and enforceability of its contractual netting is reviewed in the light of changes in the law of relevant jurisdictions referred to in Article 296(2)(b).
+
+2. The institution shall maintain all required documentation relating to its contractual netting in its files.
+
+3. The institution shall factor the effects of netting into its measurement of each counterparty's aggregate credit risk exposure and the institution shall manage its CCR on the basis of those effects of that measurement.
+
+4. In the case of contractual cross-product netting agreements referred to in Article 295, the institution shall maintain procedures under Article 296(2)(c) to verify that any transaction which is to be included in a netting set is covered by a legal opinion referred to in Article 296(2)(b).
+
+Taking into account the contractual cross-product netting agreement, the institution shall continue to comply with the requirements for the recognition of bilateral netting and the requirements of Chapter 4 for the recognition of credit risk mitigation, as applicable, with respect to each included individual bilateral master agreement and transaction.
