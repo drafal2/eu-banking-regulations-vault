@@ -1,21 +1,11 @@
 ---
 name: onboard-regulation
-description: Onboard a new EU regulatory PDF (EUR-Lex consolidated text) into this vault's sources folder. Confirms the folder name with the user, splits the PDF into one markdown file per article with standard frontmatter, transcribes every formula (math fonts, images and plain-text formulas) into LaTeX in a formulas file keyed by formula id, verifies the script output, and updates sources/index.md and the regulation's index. Use this whenever the user adds or mentions a new regulation, directive or delegated act PDF in raw-files/, asks to "onboard", "ingest", "import", "extract" or "split" a regulatory PDF, or wants to re-run the extraction of an already onboarded regulation (for example a newer consolidated version).
+description: Onboard a new EU regulatory PDF (EUR-Lex consolidated text) into this vault's sources folder. Use this whenever the user adds or mentions a new regulation, directive or delegated act PDF in raw-files/, asks to "onboard", "ingest", "import", "extract" or "split" a regulatory PDF, or wants to re-run the extraction of an already onboarded regulation (for example a newer consolidated version).
 ---
 
 # Onboard a regulatory PDF
 
-This skill turns a EUR-Lex consolidated PDF into vault sources:
-
-```
-raw-files/<pdf>                          input (immutable)
-formulas/<pdf-stem>.formulas.txt         LaTeX for every formula id (source of truth for formulas)
-raw-files/<pdf-stem>.formulas-review.md  generated page rendering every formula, for checking
-sources/<folder>/<short>-article-<n>.md  one file per article
-sources/<folder>/index.md                generated: articles by part / title / chapter / section
-sources/index.md                         generated: all onboarded regulations
-log.md                                   one entry per onboarding
-```
+This skill turns a EUR-Lex consolidated PDF in `raw-files/` (input, immutable) into vault sources. Besides the vault files it generates `raw-files/<pdf-stem>.formulas-review.md`, a page rendering every formula, for checking.
 
 The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/` (all have `--help`):
 
@@ -26,10 +16,9 @@ The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/`
 | `verify_regulation_output.py` | checks the article files; exit code 1 on errors |
 | `build_sources_index.py` | rebuilds `sources/index.md` and `sources/<folder>/index.md` |
 
-Read `CLAUDE.md` first: it holds the vault rules this skill must respect (folder naming needs user confirmation, no invented facts, plain punctuation, log format).
-
 ## Ground rules (why they matter)
 
+- **Never create a regulation folder in `sources/` without the user's confirmation.** Always propose the folder name (the regulatory title) and wait for the answer: the folder name is how the user finds the regulation in the vault.
 - **Nothing is written into `sources/` until the output has been verified.** Extract into the scratchpad, check, then copy. `sources/` is meant to be immutable and the user wants to know before anything there is replaced or deleted: say which files will be overwritten before doing it.
 - **Formulas are LaTeX only, never images, never OCR.** The user wants machine-readable, professional-looking sources. You transcribe formulas yourself by reading crop images. Crops and sheets stay in the scratchpad.
 - **Every formula has an id, and the article text is rebuilt from the formulas file on each run.** Ids are positional: `p<page>-formula-<n>` (math fonts or images), `p<page>-symbol-<n>` (tiny symbol images), `p<page>-text-<n>` (formulas in ordinary fonts). Because they are positional, changing the detection code can renumber them. So finish any script changes before hand-correcting drafts, and watch the `WARNING: ... ids ... not found in the PDF` line, which means ids drifted.
@@ -42,7 +31,7 @@ Read `CLAUDE.md` first: it holds the vault rules this skill must respect (folder
    - the regulation's full name (e.g. "Regulation (EU) No 575/2013"), common name and acronym;
    - whether it is a EUR-Lex consolidated text: page header like `02013R0575 — EN — 01.01.2027 — ...`, amendment markers `▼M8` in the margin, centred italic `Article N` headings with a bold title below. The script relies on this layout. If the layout differs, tell the user before going further: the script will likely need adapting.
    - The CELEX number and version date come from the file name `CELEX_<celex>-<yyyymmdd>_...` when present.
-2. Propose to the user, with AskUserQuestion, and **wait for confirmation** (CLAUDE.md requires it before creating the subdirectory):
+2. Propose to the user, with AskUserQuestion, and **wait for confirmation** before creating the subdirectory:
    - folder name: kebab-case of the regulation's common title, e.g. `capital-requirements-regulation`;
    - short name used in file names and frontmatter, e.g. `CRR` (files become `crr-article-92a.md`).
 3. If the folder already exists (a re-extraction), say so and confirm that its article files will be regenerated.
@@ -148,16 +137,12 @@ Then read a handful of articles end to end against the PDF: the first article, o
 
 ## Step 6: Log and report
 
-Add an entry at the top of `log.md`, directly under `# Log` (newest first, format required by CLAUDE.md; take the local time from the system clock):
-
-```
-## [YYYY-MM-DD HH:MM] ingest | <SHORT> articles from <pdf name>
+Add an entry to `log.md` with operation `ingest` and subject `<SHORT> articles from <pdf name>`. Take the local time from the system clock. The entry lists:
 
 - Source, regulation name, consolidated version.
 - Output: number of articles, folder, what was not extracted (annexes).
 - Formulas: counts by id type, how they were checked, number corrected by hand.
 - Verifier result.
-```
 
 Report to the user: what was created, the verifier result, what you checked by eye and what you did not, known limitations, and the review page path so they can check formulas visually.
 
