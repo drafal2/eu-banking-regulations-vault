@@ -1,12 +1,13 @@
 # CLAUDE.md
 
-This folder is a European Union banking regulations knowledge vault. It follows the Open Knowledge Format (OKF). Knowledge is stored as plain markdown, one concept per file. The folder is also an Obsidian vault (`.obsidian/`).
+This folder is a European Union banking regulations knowledge vault. It follows the Open Knowledge Format (OKF). Knowledge is stored as plain markdown, one concept per file. The repo is a git repo. The Obsidian vault is the `banking-regulations-graph/` folder (`banking-regulations-graph/.obsidian/`), which holds only what the notes link to: `concepts/` and `sources/`. Everything else (formulas, raw files, skills, log) stays outside the vault. Wikilinks are written from the vault root, for example `[[sources/...]]`. In this file and in the skills, `concepts/` and `sources/` mean `banking-regulations-graph/concepts/` and `banking-regulations-graph/sources/`.
 
 ## Structure
 
-- `concepts/` - One concept per file. Filename is the concept in kebab-case, for example `market-risk.md`.
-- `concepts/index.md` - Reserved OKF file. A map that links to concepts.
-- `sources/` - Regulation articles, immutable. One subfolder per regulation, named after the regulatory title in kebab-case, for example `sources/capital-requirements-regulation/`.
+- `banking-regulations-graph/` - The Obsidian vault. Open this folder in Obsidian.
+- `banking-regulations-graph/concepts/` - One concept per file. Filename is the concept in kebab-case, for example `market-risk.md`.
+- `banking-regulations-graph/concepts/index.md` - Reserved OKF file. A map that links to concepts.
+- `banking-regulations-graph/sources/` - Regulation articles, immutable. One subfolder per regulation, named after the regulatory title in kebab-case, for example `sources/capital-requirements-regulation/`.
     - `sources/index.md` - Generated table of all onboarded regulations.
     - `sources/<regulation>/index.md` - Generated list of the regulation's articles grouped by part, title, chapter and section.
     - `sources/<regulation>/<short>-article-<n>.md` - One article per file, for example `crr-article-1.md`, `crr-article-104a.md`.
