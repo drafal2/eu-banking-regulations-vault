@@ -1,7 +1,8 @@
 */__pycache__/*
 *.pyc
-banking-regulations-graph/.obsidian/workspace.json
+banking-regulations-graph/.obsidian/*
 raw-files/*
 to-do.md
 priv-notes
-settings.json
+.vscode
+.claude/settings.local.json
