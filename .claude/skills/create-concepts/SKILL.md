@@ -3,8 +3,6 @@ name: create-concepts
 description: Create or extend concept notes in this vault's concepts/ folder from the onboarded regulation articles in sources/. Use this whenever the user asks to write, create, add, draft or extend concepts or concept notes, to "cover" a part, title, chapter or section of a regulation (for example "make concepts for CRR market risk"), to pick the next batch of concepts, to check concept coverage or the concept backlog, or to lint or fix the concept notes.
 ---
 
-> Paths: `concepts/` and `sources/` live in the Obsidian vault folder, `banking-regulations-graph/concepts/` and `banking-regulations-graph/sources/`, relative to the repo root. Wikilinks stay relative to the vault root (`[[sources/...]]`).
-
 # Create concepts
 
 This skill builds the concept graph in `concepts/` top-down from the regulation's own structure, **one batch at a time**. A batch is one chapter or section of a regulation. Articles are not concepts: one concept draws on many articles, and one article (for example CRR Art. 4) feeds many concepts. So never write one note per article.
@@ -17,14 +15,12 @@ Three scripts in `.claude/skills/create-concepts/scripts/` support the work (all
 | `concept_coverage.py` | how many source articles are cited by a concept, per part, title or chapter; `--filter "PART THREE/TITLE IV" --uncited` lists the gaps |
 | `lint_concepts.py` | checks the notes (links, sections, two-way Related, index, em dashes, LaTeX delimiters); exit code 1 on errors |
 
-Shared helpers (vault paths, frontmatter reader, article order, link extraction) come from `.claude/lib/vault_lib.py`, which is shared with the other skills. Do not import from another skill's scripts; read the module's docstring before changing it.
-
 ## Ground rules (why they matter)
 
 - **Never invent facts.** Every statement in a concept must be traceable to a source article listed in its `Source articles`. The vault is a reference: a plausible but unsourced sentence is worse than a gap.
 - **The user confirms the concept list of a batch before any note is written.** Names and granularity shape the whole graph and are hard to change once links point to them.
-- **Ask when two notes might be the same idea**. Check the existing notes, their `aliases` and the backlog before proposing a new note.
-- **Formulas are copied word for word from the markdown article text** (which is built from `formulas/`), never retyped from memory. LaTeX only, as `$...$` and `$$...$$`.
+- **Prefer extending an existing note over creating a duplicate, and ask when two notes might be the same idea.** Check the existing notes, their `aliases` and the backlog before proposing a new note.
+- **Formulas are copied word for word from the markdown article text** (which is built from `formulas/`), never retyped from memory. LaTeX only, as `$...$` and `$$...$$`. Write notes with the Write/Edit tools, never with shell heredocs: they collapse `\\` to `\`.
 - **Use the regulation's own terms.** For example "alternative standardised approach", not "FRTB-SA". Industry names go in `aliases`.
 
 ## Conventions
@@ -81,7 +77,7 @@ Detail with formulas, copied from the source article text.
 - resource: "[[sources/capital-requirements-regulation/crr-article-325f.md]]" - delta and vega
 ```
 
-- Frontmatter values are JSON style (quoted strings, `["lists"]`), like the article files. Required: `title`, `description`, `tags`, `timestamp`. `aliases` is optional and is used by Obsidian and by the backlog.
+- Frontmatter is one `key: value` per line with JSON-style values (quoted strings, `["lists"]`), like the article files. The shared parser does not read multi-line YAML. Required: `title`, `description`, `tags`, `timestamp`. `aliases` is optional and is used by Obsidian and by the backlog.
 - Tags: `concept`, the tier, a topic tag (`market-risk`, `own-funds`, ...), and the regulation short names in lower case.
 - The detail section can have any heading or headings. `## Related` and `## Source articles` are fixed names (the linter looks for them).
 - Every `Related` entry says how the concepts relate (parent, component, input to, alternative to, ...). Related links are **two-way**: if A lists B, B lists A.
@@ -99,11 +95,13 @@ The reserved OKF map. Grouped by tier-1 framework (`## Market risk`), with tier-
 4. **Write the notes** from the template. Facts and formulas come from the sources only.
 5. **Link them in.** Add the reciprocal `Related` entries in existing notes and update `concepts/index.md`.
 6. **Check.** Run `lint_concepts.py` until it is clean. Rerun `build_concept_backlog.py` and `concept_coverage.py` and report the coverage change to the user.
-7. **Log.** Add an entry at the top of `log.md`: `## [YYYY-MM-DD HH:MM] create | concepts: <batch>`, listing the notes created and extended.
+7. **Log.** Add a `log.md` entry `## [YYYY-MM-DD HH:MM] create | concepts: <batch>`, listing the notes created and extended.
+
+A small edit outside a batch (fixing or extending one note) skips steps 1 to 3 but still follows 4 to 6: sources only, reciprocal `Related` and index links, `lint_concepts.py` clean.
 
 ## Commands
 
-From the vault root:
+From the repo root:
 
 ```
 python .claude/skills/create-concepts/scripts/build_concept_backlog.py --top 30

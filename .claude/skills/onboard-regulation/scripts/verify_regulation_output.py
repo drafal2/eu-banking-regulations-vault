@@ -45,7 +45,7 @@ from pathlib import Path
 # ARTICLE_FILE matches e.g. crr-article-92a.md; group 3 is set for a "-2"
 # ending, which means a duplicate article.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
-from vault_lib import ARTICLE_FILE, parse_frontmatter
+from vault_lib import ARTICLE_FILE, parse_frontmatter, utf8_stdout
 
 # Text patterns ("regular expressions") used by the checks:
 # odd characters that appear when math fonts from the PDF are read as normal text
@@ -81,6 +81,7 @@ def braces_ok(tex: str) -> bool:
 
 
 def main(argv=None) -> int:
+    utf8_stdout()
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("folder", type=Path, help="folder with the article files")

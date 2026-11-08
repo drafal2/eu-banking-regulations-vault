@@ -31,7 +31,13 @@ from __future__ import annotations
 
 import argparse          # reads the options typed on the command line
 import re                # pattern matching on text
+import sys               # lets us tell Python where the shared module is
 from pathlib import Path  # handling of file and folder paths
+
+# Shared vault helpers live in .claude/lib/vault_lib.py (read its docstring
+# before changing them): UTF-8 console output.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
+from vault_lib import utf8_stdout
 
 # PIL (Pillow) is an image library: open, resize, draw on and save pictures.
 from PIL import Image, ImageDraw, ImageFont
@@ -48,6 +54,7 @@ def sort_key(p: Path):
 
 
 def main(argv=None) -> int:
+    utf8_stdout()
     # Command-line options (see the Usage text at the top).
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)

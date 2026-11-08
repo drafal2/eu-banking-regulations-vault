@@ -71,7 +71,7 @@ import fitz  # PyMuPDF
 # Shared vault helpers live in .claude/lib/vault_lib.py (read its docstring
 # before changing them): the article file name convention.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
-from vault_lib import article_stem
+from vault_lib import article_stem, utf8_stdout
 
 # --------------------------------------------------------------------------
 # Patterns
@@ -1193,6 +1193,7 @@ def write_review(path: Path, args) -> None:
 def main(argv=None) -> int:
     """Starting point: read the options, parse the PDF, write the files and
     print a summary of what still needs attention."""
+    utf8_stdout()
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pdf", type=Path, help="EUR-Lex consolidated PDF")

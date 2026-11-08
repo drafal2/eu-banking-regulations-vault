@@ -5,8 +5,6 @@ description: Onboard a new EU regulatory PDF (EUR-Lex consolidated text) into th
 
 # Onboard a regulatory PDF
 
-> Paths: `concepts/` and `sources/` live in the Obsidian vault folder, `banking-regulations-graph/concepts/` and `banking-regulations-graph/sources/`, relative to the repo root. Wikilinks stay relative to the vault root (`[[sources/...]]`).
-
 This skill turns a EUR-Lex consolidated PDF in `raw-files/` (input, immutable) into vault sources. Besides the vault files it generates `raw-files/<pdf-stem>.formulas-review.md`, a page rendering every formula, for checking.
 
 The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/` (all have `--help`):
@@ -18,16 +16,15 @@ The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/`
 | `verify_regulation_output.py` | checks the article files; exit code 1 on errors |
 | `build_sources_index.py` | rebuilds `sources/index.md` and `sources/<folder>/index.md` |
 
-`extract_regulation_articles.py` takes the article file name (`article_stem`), and `build_sources_index.py` and `verify_regulation_output.py` take the article file pattern, the legal article order and the frontmatter reader, from `.claude/lib/vault_lib.py`, which is shared with the other skills. Do not import from another skill's scripts; read the module's docstring before changing it.
-
 ## Ground rules (why they matter)
 
 - **Never create a regulation folder in `sources/` without the user's confirmation.** Always propose the folder name (the regulatory title) and wait for the answer: the folder name is how the user finds the regulation in the vault.
 - **Nothing is written into `sources/` until the output has been verified.** Extract into the scratchpad, check, then copy. `sources/` is meant to be immutable and the user wants to know before anything there is replaced or deleted: say which files will be overwritten before doing it.
+- **Article files are never edited by hand.** They are rebuilt on every run, so a hand edit is lost. Fix the formulas file or the script and re-run.
 - **Formulas are LaTeX only, never images, never OCR.** The user wants machine-readable, professional-looking sources. You transcribe formulas yourself by reading crop images. Crops and sheets stay in the scratchpad.
 - **Every formula has an id, and the article text is rebuilt from the formulas file on each run.** Ids are positional: `p<page>-formula-<n>` (math fonts or images), `p<page>-symbol-<n>` (tiny symbol images), `p<page>-text-<n>` (formulas in ordinary fonts). Because they are positional, changing the detection code can renumber them. So finish any script changes before hand-correcting drafts, and watch the `WARNING: ... ids ... not found in the PDF` line, which means ids drifted.
 - **Write the formulas file with the Write/Edit tools or a Python script created with Write, never with shell heredocs.** In this environment heredocs collapse `\\` to `\`, which silently breaks LaTeX (`\\` row separators in `cases`) and Python patches.
-- On Windows prefix Python runs with `PYTHONIOENCODING=utf-8` (the text has Greek letters and math symbols). A full extraction of ~900 pages takes 2 to 3 minutes: use a long timeout.
+- A full extraction of ~900 pages takes 2 to 3 minutes: use a long timeout.
 
 ## Step 1: Inspect the PDF and propose names
 
@@ -44,7 +41,7 @@ The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/`
 
 ```bash
 S=<scratchpad>
-PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulations-graph/sources/<folder> \
+python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulations-graph/sources/<folder> \
   --regulation "<full name>" --short <SHORT> \
   --formulas formulas/<pdf-stem>.formulas.txt \
   --crops-dir "$S/crops" --dry-run
@@ -95,7 +92,7 @@ Append the entries to the formulas file (Write/Edit tool). Rerun the dry run unt
 These are detected automatically (italic or subscripted equations, "symbol = definition" lines, symbols with sub/superscripts in sentences). The script drafts their LaTeX; store the drafts in the file so they can be corrected:
 
 ```bash
-PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py ... --formulas formulas/<pdf-stem>.formulas.txt \
+python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py ... --formulas formulas/<pdf-stem>.formulas.txt \
   --draft-text-formulas --crops-dir "$S/crops" --dry-run
 ```
 
@@ -111,9 +108,9 @@ If a review shows a systematic problem, fix the code first, then remove the `p*-
 ## Step 4: Extract and verify
 
 ```bash
-PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> "$S/out" \
+python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> "$S/out" \
   --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt
-PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/verify_regulation_output.py "$S/out"
+python .claude/skills/onboard-regulation/scripts/verify_regulation_output.py "$S/out"
 ```
 
 The verifier must report **0 errors**. Then judge the warnings:
@@ -133,15 +130,15 @@ Then read a handful of articles end to end against the PDF: the first article, o
 3. Check the copy: `diff -rq "$S/out" banking-regulations-graph/sources/<folder>` should only list `index.md` as extra.
 4. Rebuild the indexes and the formula review page:
    ```bash
-   PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/build_sources_index.py
-   PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulations-graph/sources/<folder> \
+   python .claude/skills/onboard-regulation/scripts/build_sources_index.py
+   python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulations-graph/sources/<folder> \
      --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt \
      --review raw-files/<pdf-stem>.formulas-review.md --dry-run
    ```
 
 ## Step 6: Log and report
 
-Add an entry to `log.md` at the top, directly under the `# Log` heading (newest first), with the heading `## [YYYY-MM-DD HH:MM] ingest | <SHORT> articles from <pdf name>`. Take the local time from the system clock. The entry lists:
+Add a `log.md` entry `## [YYYY-MM-DD HH:MM] ingest | <SHORT> articles from <pdf name>`. It lists:
 
 - Source, regulation name, consolidated version.
 - Output: number of articles, folder, what was not extracted (annexes).
@@ -152,7 +149,7 @@ Report to the user: what was created, the verifier result, what you checked by e
 
 ## Article file metadata
 
-Produced by the script; do not hand-edit, fix the script or the formulas file instead.
+Produced by the script:
 
 ```yaml
 regulation: "Regulation (EU) No 575/2013"      # required

@@ -38,7 +38,7 @@ from pathlib import Path  # convenient handling of file and folder paths
 # Shared vault helpers live in .claude/lib/vault_lib.py (read its docstring
 # before changing them): the header reader and the article file order.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
-from vault_lib import SOURCES_DIR, read_frontmatter, regulation_articles
+from vault_lib import SOURCES_DIR, read_frontmatter, regulation_articles, utf8_stdout
 
 # The levels of the regulation's structure, from biggest to smallest.
 LEVELS = ["part", "title", "chapter", "section", "sub_section"]
@@ -133,6 +133,7 @@ def build_sources_index(sources: Path, entries: list[dict], today: str) -> None:
 
 def main(argv=None) -> int:
     """Starting point: read the command-line options and run everything."""
+    utf8_stdout()
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("sources", type=Path, nargs="?", default=SOURCES_DIR,

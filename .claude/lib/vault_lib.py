@@ -43,7 +43,8 @@ folder is three levels above the script's folder::
 Current users
 ~~~~~~~~~~~~~
 * ``onboard-regulation``: ``extract_regulation_articles.py``,
-  ``build_sources_index.py``, ``verify_regulation_output.py``
+  ``build_sources_index.py``, ``verify_regulation_output.py``,
+  ``make_formula_sheets.py``
 * ``create-concepts``: ``build_concept_backlog.py``, ``concept_coverage.py``,
   ``lint_concepts.py``
 
@@ -51,7 +52,7 @@ Keep this list up to date when a script starts or stops importing the module.
 
 Verifying a change
 ~~~~~~~~~~~~~~~~~~
-Run from the repo root, with ``PYTHONIOENCODING=utf-8`` on Windows::
+Run from the repo root:
 
     python .claude/skills/onboard-regulation/scripts/verify_regulation_output.py banking-regulations-graph/sources/<regulation>
     python .claude/skills/onboard-regulation/scripts/build_sources_index.py
