@@ -21,7 +21,7 @@ WARNINGS (to look at, may be legitimate)
 
 Usage
 -----
-python .claude/skills/onboard-regulation/scripts/verify_regulation_output.py sources/<regulation-folder>
+python .claude/skills/onboard-regulation/scripts/verify_regulation_output.py banking-regulations-graph/sources/<regulation-folder>
 """
 
 # --- What this script does, in plain words -------------------------------
@@ -36,14 +36,18 @@ from __future__ import annotations
 
 import argparse      # reads the options typed on the command line
 import collections   # handy counting/grouping containers
-import json          # decodes values like "text" or ["a", "b"]
 import re            # pattern matching on text
 import sys
 from pathlib import Path
 
+# Shared vault helpers live in .claude/lib/vault_lib.py (read its docstring
+# before changing them): article file names and the header (frontmatter) reader.
+# ARTICLE_FILE matches e.g. crr-article-92a.md; group 3 is set for a "-2"
+# ending, which means a duplicate article.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
+from vault_lib import ARTICLE_FILE, parse_frontmatter
+
 # Text patterns ("regular expressions") used by the checks:
-# article file names, e.g. crr-article-92a.md (a "-2" ending = duplicate)
-ARTICLE_FILE = re.compile(r"-article-(\d+)([a-z]*)(-\d+)?\.md$")
 # odd characters that appear when math fonts from the PDF are read as normal text
 TEX_GARBAGE = re.compile(r"[¼½ÄÍÎþðÞâ]")
 # PDF page header ("02013R0575 — EN —"), amendment arrows, invisible soft hyphen
@@ -54,23 +58,6 @@ MATH_LEFT = re.compile(r"[αβγδεθλμρσψΔΣ√≤≥∈×··]")
 REQUIRED = ["regulation", "article", "timestamp"]
 # structure fields that most articles have
 STRUCTURE = ["part", "title", "chapter"]
-
-
-def split(path: Path) -> tuple[dict, str]:
-    """Split a file into its header block (as a dictionary) and its body text."""
-    text = path.read_text(encoding="utf-8")
-    if not text.startswith("---\n") or "\n---" not in text[4:]:
-        return {}, text  # no header block
-    end = text.index("\n---", 4)
-    meta = {}
-    for line in text[4:end].splitlines():
-        key, sep, value = line.partition(":")
-        if sep:
-            try:
-                meta[key.strip()] = json.loads(value.strip())
-            except json.JSONDecodeError:
-                meta[key.strip()] = value.strip()
-    return meta, text[end + 4:]
 
 
 def braces_ok(tex: str) -> bool:
@@ -115,8 +102,13 @@ def main(argv=None) -> int:
 
     # ---- Check each file ----
     for f in files:
-        meta, body = split(f)
+        # Header as a dictionary, and the text below it.
+        full = f.read_text(encoding="utf-8")
+        meta, body = parse_frontmatter(full)
         metas[f] = meta
+        # The body is the end of the file, so the lines above it (the header)
+        # are added to body line numbers to report real file line numbers.
+        header_lines = full.count("\n") - body.count("\n")
         m = ARTICLE_FILE.search(f.name)
         numbers.append(int(m.group(1)))
         if m.group(3):  # name ends with "-2", "-3": same article extracted twice
@@ -138,10 +130,12 @@ def main(argv=None) -> int:
         for tex in display:
             if not braces_ok(tex):
                 errors["unbalanced braces in $$ block"].append(f"{f.name}: {tex[:60]}")
-        text = re.sub(r"\$\$\n.*?\n\$\$", "", body, flags=re.S)
+        # Each block is replaced by as many empty lines as it had, so the line
+        # numbers below still match the file.
+        text = re.sub(r"\$\$\n.*?\n\$\$", lambda b: "\n" * b.group(0).count("\n"), body, flags=re.S)
 
         # Check the remaining text line by line.
-        for n, line in enumerate(text.split("\n"), 1):
+        for n, line in enumerate(text.split("\n"), header_lines + 1):
             where = f"{f.name}:{n}: {line[:90]}"  # file:line: start of the line
             if "LaTeX not transcribed" in line:
                 errors["formula without LaTeX"].append(where)

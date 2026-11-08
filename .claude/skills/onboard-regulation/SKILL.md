@@ -5,6 +5,8 @@ description: Onboard a new EU regulatory PDF (EUR-Lex consolidated text) into th
 
 # Onboard a regulatory PDF
 
+> Paths: `concepts/` and `sources/` live in the Obsidian vault folder, `banking-regulations-graph/concepts/` and `banking-regulations-graph/sources/`, relative to the repo root. Wikilinks stay relative to the vault root (`[[sources/...]]`).
+
 This skill turns a EUR-Lex consolidated PDF in `raw-files/` (input, immutable) into vault sources. Besides the vault files it generates `raw-files/<pdf-stem>.formulas-review.md`, a page rendering every formula, for checking.
 
 The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/` (all have `--help`):
@@ -15,6 +17,8 @@ The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/`
 | `make_formula_sheets.py` | tiles formula crops into labelled sheets you can read and transcribe |
 | `verify_regulation_output.py` | checks the article files; exit code 1 on errors |
 | `build_sources_index.py` | rebuilds `sources/index.md` and `sources/<folder>/index.md` |
+
+`extract_regulation_articles.py` takes the article file name (`article_stem`), and `build_sources_index.py` and `verify_regulation_output.py` take the article file pattern, the legal article order and the frontmatter reader, from `.claude/lib/vault_lib.py`, which is shared with the other skills. Do not import from another skill's scripts; read the module's docstring before changing it.
 
 ## Ground rules (why they matter)
 
@@ -40,7 +44,7 @@ The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/`
 
 ```bash
 S=<scratchpad>
-PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> sources/<folder> \
+PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulations-graph/sources/<folder> \
   --regulation "<full name>" --short <SHORT> \
   --formulas formulas/<pdf-stem>.formulas.txt \
   --crops-dir "$S/crops" --dry-run
@@ -125,19 +129,19 @@ Then read a handful of articles end to end against the PDF: the first article, o
 ## Step 5: Install into sources
 
 1. Tell the user what will be written (new folder, or which existing files get replaced).
-2. Copy the article files: `cp "$S"/out/<short>-article-*.md sources/<folder>/`. On a re-extraction remove the old `<short>-article-*.md` files first, so deleted articles do not linger; never touch other files in the folder.
-3. Check the copy: `diff -rq "$S/out" sources/<folder>` should only list `index.md` as extra.
+2. Copy the article files: `cp "$S"/out/<short>-article-*.md banking-regulations-graph/sources/<folder>/`. On a re-extraction remove the old `<short>-article-*.md` files first, so deleted articles do not linger; never touch other files in the folder.
+3. Check the copy: `diff -rq "$S/out" banking-regulations-graph/sources/<folder>` should only list `index.md` as extra.
 4. Rebuild the indexes and the formula review page:
    ```bash
-   PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/build_sources_index.py sources
-   PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> sources/<folder> \
+   PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/build_sources_index.py
+   PYTHONIOENCODING=utf-8 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulations-graph/sources/<folder> \
      --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt \
      --review raw-files/<pdf-stem>.formulas-review.md --dry-run
    ```
 
 ## Step 6: Log and report
 
-Add an entry to `log.md` with operation `ingest` and subject `<SHORT> articles from <pdf name>`. Take the local time from the system clock. The entry lists:
+Add an entry to `log.md` at the top, directly under the `# Log` heading (newest first), with the heading `## [YYYY-MM-DD HH:MM] ingest | <SHORT> articles from <pdf name>`. Take the local time from the system clock. The entry lists:
 
 - Source, regulation name, consolidated version.
 - Output: number of articles, folder, what was not extracted (annexes).

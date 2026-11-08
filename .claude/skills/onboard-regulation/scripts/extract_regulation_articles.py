@@ -68,6 +68,11 @@ from pathlib import Path
 
 import fitz  # PyMuPDF
 
+# Shared vault helpers live in .claude/lib/vault_lib.py (read its docstring
+# before changing them): the article file name convention.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
+from vault_lib import article_stem
+
 # --------------------------------------------------------------------------
 # Patterns
 # --------------------------------------------------------------------------
@@ -1120,7 +1125,7 @@ def _fid_key(fid: str):
     return (int(m.group(1)), m.group(2), int(m.group(3))) if m else (0, "", 0)
 
 
-def write_review(path: Path, args, prefix: str) -> None:
+def write_review(path: Path, args) -> None:
     """Write a markdown page that renders every formula of the formula file.
 
     Formulas are grouped by the article they were placed in, in page order.
@@ -1167,8 +1172,8 @@ def write_review(path: Path, args, prefix: str) -> None:
         art = article_of[fid]
         if art != current:
             current = art
-            lines += [f"## Article {art}", "",
-                      f"[{prefix}-{art}]({rel_out}/{prefix}-{art}.md)", ""]
+            stem = article_stem(args.short, art)
+            lines += [f"## Article {art}", "", f"[{stem}]({rel_out}/{stem}.md)", ""]
         page = _fid_key(fid)[0]
         tex = FORMULAS[fid].strip()
         lines += [f"### {fid}", "", f"[PDF page {page}]({rel_pdf}#page={page})", ""]
@@ -1182,7 +1187,7 @@ def write_review(path: Path, args, prefix: str) -> None:
             lines += ["$$", tex, "$$", ""]
             body = tex
         lines += ["```latex", body, "```", ""]
-    path.write_text("\n".join(lines), encoding="utf-8")
+    path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
 def main(argv=None) -> int:
@@ -1195,7 +1200,6 @@ def main(argv=None) -> int:
     ap.add_argument("--regulation", required=True,
                     help='full name, e.g. "Regulation (EU) No 575/2013"')
     ap.add_argument("--short", required=True, help="short name, e.g. CRR")
-    ap.add_argument("--prefix", help="file name prefix (default: <short>-article)")
     ap.add_argument("--celex", help="CELEX number of the consolidated text")
     ap.add_argument("--version-date", help="consolidated version date, YYYY-MM-DD")
     ap.add_argument("--first-page", type=int, default=1)
@@ -1217,7 +1221,6 @@ def main(argv=None) -> int:
     if m:
         args.celex = args.celex or m.group(1)
         args.version_date = args.version_date or f"{m.group(2)}-{m.group(3)}-{m.group(4)}"
-    prefix = args.prefix or f"{slug(args.short)}-article"
 
     if args.formulas and args.formulas.exists():
         FORMULAS.update(load_formulas(args.formulas))
@@ -1233,13 +1236,13 @@ def main(argv=None) -> int:
     for art in articles:
         n = seen.get(art.number, 0) + 1
         seen[art.number] = n
-        name = f"{prefix}-{art.number}" + (f"-{n}" if n > 1 else "")
+        name = article_stem(args.short, art.number, n)
         if n > 1:
             print(f"warning: duplicate Article {art.number} (page {art.first_page}) "
                   f"written as {name}.md", file=sys.stderr)
         if not args.dry_run:
             (args.outdir / f"{name}.md").write_text(
-                render(art, footnotes, args, today), encoding="utf-8")
+                render(art, footnotes, args, today), encoding="utf-8", newline="\n")
     # Final report: formula ids in the file that no longer match the PDF,
     # automatic drafts, the review page, and formulas still without LaTeX.
     stale = sorted(FILE_IDS - SEEN, key=_fid_key)
@@ -1260,7 +1263,7 @@ def main(argv=None) -> int:
             print(f"{len(AUTO)} text formulas use automatic drafts "
                   "(add --draft-text-formulas to store them in the formulas file)")
     if args.review:
-        write_review(args.review, args, prefix)
+        write_review(args.review, args)
         print(f"formula review written to {args.review}")
     if MISSING:
         print(f"{len(set(MISSING))} formulas without LaTeX (see --crops-dir images): "

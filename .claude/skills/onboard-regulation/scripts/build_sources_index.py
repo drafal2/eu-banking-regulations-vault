@@ -10,8 +10,11 @@ Both files are generated: do not edit them by hand, rerun this script after
 
 Usage
 -----
-python .claude/skills/onboard-regulation/scripts/build_sources_index.py sources            # all regulations
-python .claude/skills/onboard-regulation/scripts/build_sources_index.py sources --only capital-requirements-regulation
+python .claude/skills/onboard-regulation/scripts/build_sources_index.py            # all regulations
+python .claude/skills/onboard-regulation/scripts/build_sources_index.py --only capital-requirements-regulation
+
+The sources folder defaults to the vault's (``SOURCES_DIR`` in vault_lib.py);
+pass a path as the first argument to index another folder.
 """
 
 # --- What this script does, in plain words -------------------------------
@@ -28,52 +31,17 @@ from __future__ import annotations  # lets newer type hints work on older Python
 
 import argparse          # reads the options typed on the command line
 import datetime as dt    # gives today's date
-import json              # reads/writes values like "text" or ["a", "b"]
-import re                # "regular expressions": pattern matching on text
+import json              # writes values like "text" or ["a", "b"]
+import sys               # lets us tell Python where the shared module is
 from pathlib import Path  # convenient handling of file and folder paths
+
+# Shared vault helpers live in .claude/lib/vault_lib.py (read its docstring
+# before changing them): the header reader and the article file order.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
+from vault_lib import SOURCES_DIR, read_frontmatter, regulation_articles
 
 # The levels of the regulation's structure, from biggest to smallest.
 LEVELS = ["part", "title", "chapter", "section", "sub_section"]
-
-# A text pattern that recognises article file names and pulls out the number.
-# For "crr-article-104a.md" it captures 104 (number) and "a" (letter suffix).
-# A trailing "-2" would mean a duplicate article (see the verify script).
-ARTICLE_FILE = re.compile(r"-article-(\d+)([a-z]*)(?:-(\d+))?\.md$")
-
-
-def read_frontmatter(path: Path) -> dict:
-    """Read the header block of a markdown file into a dictionary
-    (a list of "name -> value" pairs, e.g. "article" -> "92")."""
-    text = path.read_text(encoding="utf-8")
-    # No header block at the top: return an empty result.
-    if not text.startswith("---\n"):
-        return {}
-    # Take the text between the opening "---" and the closing "---".
-    block = text[4:text.index("\n---", 4)]
-    meta = {}
-    for line in block.splitlines():
-        # Split each line "key: value" at the first colon.
-        key, sep, value = line.partition(":")
-        if not sep:  # line has no colon, skip it
-            continue
-        value = value.strip()
-        # Values are stored in JSON style ("text", [list]); try to decode them,
-        # and if that fails keep the raw text as it is.
-        try:
-            meta[key.strip()] = json.loads(value)
-        except json.JSONDecodeError:
-            meta[key.strip()] = value
-    return meta
-
-
-def article_key(path: Path):
-    """Sorting key so that articles come out in legal order:
-    92, 92a, 92b, 93 ... instead of alphabetical order (1, 10, 100, 2 ...)."""
-    m = ARTICLE_FILE.search(path.name)
-    if not m:
-        return (10 ** 9, 0, "", 0)  # unknown names go to the very end
-    # (number, length of letter suffix, letter suffix, duplicate number)
-    return (int(m.group(1)), len(m.group(2)), m.group(2), int(m.group(3) or 0))
 
 
 def heading(meta: dict, level: str) -> str:
@@ -86,7 +54,7 @@ def build_regulation_index(folder: Path, today: str) -> dict | None:
     """Write sources/<regulation>/index.md and return a short summary of the
     regulation (used later for the overall sources/index.md table)."""
     # Find all article files in the folder and put them in legal order.
-    files = sorted((f for f in folder.glob("*.md") if ARTICLE_FILE.search(f.name)), key=article_key)
+    files = regulation_articles(folder)
     if not files:
         return None  # not a regulation folder (no articles)
     # Read the header of every article once.
@@ -134,7 +102,7 @@ def build_regulation_index(folder: Path, today: str) -> dict | None:
         label = f"Article {meta.get('article', '?')}" + (f" - {title}" if title else "")
         lines.append(f"- [{label}]({f.name})")
     # Save the page.
-    (folder / "index.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (folder / "index.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     # Return the summary for the overall table.
     return {"folder": folder.name, "regulation": reg, "short": short,
             "celex": first.get("celex", ""), "version": first.get("consolidated_version", ""),
@@ -160,14 +128,15 @@ def build_sources_index(sources: Path, entries: list[dict], today: str) -> None:
     for e in sorted(entries, key=lambda e: e["regulation"]):
         lines.append(f"| [{e['regulation']}]({e['folder']}/index.md) | {e['short']} | {e['celex']} "
                      f"| {e['version']} | {e['articles']} | {e['source_file']} |")
-    (sources / "index.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (sources / "index.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def main(argv=None) -> int:
     """Starting point: read the command-line options and run everything."""
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("sources", type=Path, help="the vault's sources folder")
+    ap.add_argument("sources", type=Path, nargs="?", default=SOURCES_DIR,
+                    help="the vault's sources folder (default: banking-regulations-graph/sources)")
     ap.add_argument("--only", help="rebuild only this regulation folder's index")
     args = ap.parse_args(argv)
     today = dt.date.today().isoformat()  # e.g. "2026-11-06"
