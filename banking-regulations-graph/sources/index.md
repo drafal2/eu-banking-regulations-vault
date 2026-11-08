@@ -2,8 +2,9 @@
 title: "Sources index"
 description: "Regulations onboarded into the vault, one folder per regulation"
 tags: ["index", "sources"]
-timestamp: 2026-11-06
+timestamp: 2026-11-07
 ---
+
 # Sources
 
 | Regulation | Short name | CELEX | Consolidated version | Articles | Source file |
