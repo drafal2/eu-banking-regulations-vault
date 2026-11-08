@@ -138,14 +138,14 @@ Then read a handful of articles end to end against the PDF: the first article, o
 
 ## Step 6: Log and report
 
-Add a `log.md` entry `## [YYYY-MM-DD HH:MM] ingest | <SHORT> articles from <pdf name>`. It lists:
+Add a `log.md` entry. It lists:
 
-- Source, regulation name, consolidated version.
-- Output: number of articles, folder, what was not extracted (annexes).
-- Formulas: counts by id type, how they were checked, number corrected by hand.
-- Verifier result.
+- Source: regulation name and consolidated version.
+- Output: number of articles, folder, range covered, what was not extracted.
 
-Report to the user: what was created, the verifier result, what you checked by eye and what you did not, known limitations, and the review page path so they can check formulas visually.
+Keep formula counts, how they were checked, the verifier result and the tools used out of the log.
+
+Report to the user: what was created, formula counts by id type and how many were corrected by hand, the verifier result, what you checked by eye and what you did not, known limitations, and the review page path so they can check formulas visually.
 
 ## Article file metadata
 

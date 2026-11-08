@@ -96,7 +96,7 @@ __all__ = [
 
 # ---- Paths ----------------------------------------------------------------
 # This file is <repo>/.claude/lib/vault_lib.py, so the repo root is two
-# folders up. The Obsidian vault (concepts/ and sources/) is the
+# folders up. The Obsidian vault (concepts/, sources/ and log.md) is the
 # banking-regulations-graph/ folder inside it.
 REPO_ROOT = Path(__file__).resolve().parents[2]
 VAULT_ROOT = REPO_ROOT / "banking-regulations-graph"

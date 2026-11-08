@@ -95,7 +95,7 @@ The reserved OKF map. Grouped by tier-1 framework (`## Market risk`), with tier-
 4. **Write the notes** from the template. Facts and formulas come from the sources only.
 5. **Link them in.** Add the reciprocal `Related` entries in existing notes and update `concepts/index.md`.
 6. **Check.** Run `lint_concepts.py` until it is clean. Rerun `build_concept_backlog.py` and `concept_coverage.py` and report the coverage change to the user.
-7. **Log.** Add a `log.md` entry `## [YYYY-MM-DD HH:MM] create | concepts: <batch>`, listing the notes created and extended.
+7. **Log.** Add a `log.md` entry, listing the scope the batch covers and the notes created and extended. Lint, coverage and backlog results, script changes and source defects you noticed go in the report to the user, not in the log.
 
 A small edit outside a batch (fixing or extending one note) skips steps 1 to 3 but still follows 4 to 6: sources only, reciprocal `Related` and index links, `lint_concepts.py` clean.
 

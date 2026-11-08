@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This folder is a European Union banking regulations knowledge vault following the Open Knowledge Format (OKF): plain markdown, one concept per file. The repo is a git repo. The Obsidian vault is the `banking-regulations-graph/` folder (`banking-regulations-graph/.obsidian/`) and holds only what the notes link to, `concepts/` and `sources/`. Everything else (raw files, formulas, skills, log) stays outside it. In this file and in the skills, `concepts/` and `sources/` mean `banking-regulations-graph/concepts/` and `banking-regulations-graph/sources/`. Wikilinks are written from the vault root, for example `[[sources/...]]`. Run commands from the repo root.
+This folder is a European Union banking regulations knowledge vault following the Open Knowledge Format (OKF): plain markdown, one concept per file. The repo is a git repo. The Obsidian vault is the `banking-regulations-graph/` folder (`banking-regulations-graph/.obsidian/`) and holds the knowledge itself: `concepts/`, `sources/` and `log.md`. Everything else (raw files, formulas, skills) stays outside it. In this file and in the skills, `concepts/`, `sources/` and `log.md` mean `banking-regulations-graph/concepts/`, `banking-regulations-graph/sources/` and `banking-regulations-graph/log.md`. Wikilinks are written from the vault root, for example `[[sources/...]]`. Run commands from the repo root.
 
 ## Structure
 
@@ -13,7 +13,7 @@ This folder is a European Union banking regulations knowledge vault following th
     - `sources/<regulation>/<short>-article-<n>.md` - One article per file, for example `crr-article-1.md`, `crr-article-104a.md`.
 - `formulas/` - `<pdf-stem>.formulas.txt` files with the LaTeX transcription of every formula of a regulation, keyed by formula id. Source of truth for formulas in the articles.
 - `concept-backlog.md` - Generated list of defined terms of the regulations, ranked by how many articles mention them, with the concept covering each. Candidates for new concepts.
-- `log.md` - Reserved OKF file. Chronological capture and changes, see "Log".
+- `log.md` - Reserved OKF file. Chronological capture and changes of the knowledge in the vault, see "Log".
 - `to-do.md` - A place to store ideas that may be implemented in the vault or for improvement of the agent that operates in the vault.
 - `.claude/lib/vault_lib.py` - Shared Python module for all skill scripts. Read its docstring before writing or changing any skill script: it holds the rules and how to verify a change.
 
@@ -26,3 +26,9 @@ Use plain punctuation, no em dashes, in every file you write.
 ## Log
 
 Start each entry of `log.md` with `## [YYYY-MM-DD HH:MM] <operation> | <subject>` so the log stays parseable, with the local time from the system clock. Entries are in descending order: add each new entry at the top, directly under the `# Log` heading, so the newest is always first.
+
+The log records only changes to the knowledge in the vault, as a short account of what was added or changed:
+
+- `ingest`: a regulation captured into `sources/`. Give the regulation, its consolidated version, where the articles are, how many, the range covered, what was not extracted, and what each article file carries.
+- `create`: concepts or indexes created or extended. Give the scope the batch covers (part, title, chapter), the notes created and extended, and the indexes written.
+- `update`: a correction to existing notes in the vault, for example a fixed article title.
