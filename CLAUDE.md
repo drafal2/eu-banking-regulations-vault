@@ -28,8 +28,8 @@ Use plain punctuation, no em dashes, in everything you write yourself. Text extr
 
 Start each entry of `log.md` with `## [YYYY-MM-DD HH:MM] <operation> | <subject>` so the log stays parseable, with the local time from the system clock. Entries are in descending order: add each new entry at the top, directly under the `# Log` heading, so the newest is always first.
 
-The log records only changes to the knowledge in the vault, as a short account of what was added or changed:
+The log records only changes to the knowledge in the vault, as a short account of what was added or changed. What each entry lists is defined in the skill that makes the change. Operations:
 
-- `ingest`: a regulation captured into `sources/`. Give the regulation, its consolidated version, where the articles are, how many, the range covered, what was not extracted, and what each article file carries.
-- `create`: concepts or indexes created or extended. Give the scope the batch covers (part, title, chapter), the notes created and extended, and the indexes written.
-- `update`: a correction to existing notes in the vault, for example a fixed article title.
+- `ingest`: a regulation captured into `sources/`.
+- `create`: concepts or indexes created or extended.
+- `update`: a correction to existing notes, or a re-extraction of a regulation.

@@ -139,10 +139,12 @@ Then read a handful of articles end to end against the PDF: the first article, o
 
 ## Step 6: Log and report
 
-Add a `log.md` entry. It lists:
+Add a `log.md` entry. A first extraction is an `ingest` entry; it lists:
 
 - Source: regulation name and consolidated version.
-- Output: number of articles, folder, range covered, what was not extracted.
+- Output: the folder where the articles are, how many, the range covered, what was not extracted, and what each article file carries (for example text, tables, footnotes, formulas as LaTeX, frontmatter fields).
+
+A re-extraction of an already onboarded regulation is an `update` entry; it lists what changed and why, and which articles.
 
 Keep formula counts, how they were checked, the verifier result and the tools used out of the log.
 
