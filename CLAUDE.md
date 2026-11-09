@@ -22,7 +22,7 @@ Files marked generated are rebuilt by skill scripts; never edit them by hand.
 
 ## Writing
 
-Use plain punctuation, no em dashes, in every file you write.
+Use plain punctuation, no em dashes, in everything you write yourself. Text extracted or quoted from a regulation keeps the regulation's own punctuation, em dashes included.
 
 ## Log
 
