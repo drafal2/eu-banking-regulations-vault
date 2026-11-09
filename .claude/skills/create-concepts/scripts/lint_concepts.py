@@ -10,12 +10,12 @@ Errors
 * a ``## Related`` link that is not returned: A lists B, but B does not list A;
 * a concept that ``concepts/index.md`` does not link to;
 * an em dash;
-* an odd number of ``$$`` or of inline ``$`` (unbalanced LaTeX).
+* an odd number of ``$$`` or of inline ``$`` (unbalanced LaTeX);
+* no tier tag, or more than one (exactly one of ``tier-1``, ``tier-2``, ``tier-3``).
 
 Warnings (do not fail the run)
 ------------------------------
-* en dash in the text;
-* the note has no tier tag (``tier-1``, ``tier-2`` or ``tier-3``).
+* en dash in the text.
 
 Usage
 -----
@@ -112,8 +112,12 @@ def main(argv=None) -> int:
             if meta and not meta.get(key):
                 err(p, f"frontmatter field '{key}' missing or empty")
         tags = meta.get("tags", []) if isinstance(meta.get("tags"), list) else []
-        if meta and not TIERS & set(tags):
-            warnings.append(f"{p.name}: no tier tag (tier-1/tier-2/tier-3)")
+        if meta:
+            tiers = sorted(TIERS & set(tags))
+            if not tiers:
+                err(p, "no tier tag (tier-1/tier-2/tier-3)")
+            elif len(tiers) > 1:
+                err(p, f"several tier tags: {', '.join(tiers)}")
 
         sources = [w for w in wikilinks(section(body, "Source articles")) if w.startswith("sources/")]
         if not section(body, "Source articles").strip():

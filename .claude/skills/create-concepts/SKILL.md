@@ -94,7 +94,7 @@ The reserved OKF map. Grouped by tier-1 framework (`## Market risk`), with tier-
 3. **Propose the concept list** to the user and wait for confirmation. Give the file name, tier, parent, source articles, and whether it has formulas. Mark which entries extend an existing note instead of creating one, and ask about possible duplicates.
 4. **Write the notes** from the template. Facts and formulas come from the sources only.
 5. **Link them in.** Add the reciprocal `Related` entries in existing notes and update `concepts/index.md`.
-6. **Check.** Run `lint_concepts.py` until it is clean. Rerun `build_concept_backlog.py` and `concept_coverage.py` and report the coverage change to the user.
+6. **Check.** Run `lint_concepts.py` until it is clean (0 errors and 0 warnings). Rerun `build_concept_backlog.py` and `concept_coverage.py` and report the coverage change to the user.
 7. **Log.** Add a `log.md` entry. A batch is a `create` entry; it lists the scope the batch covers (part, title, chapter), the notes created and extended, and the indexes written. A correction to existing notes is an `update` entry; it lists the notes corrected and what was corrected. Lint, coverage and backlog results, script changes and source defects you noticed go in the report to the user, not in the log.
 
 A small edit outside a batch (fixing or extending one note) skips steps 1 to 3 but still follows 4 to 7: sources only, reciprocal `Related` and index links, `lint_concepts.py` clean, and a log entry. A correction is logged as `update`, an extension as `create`.
