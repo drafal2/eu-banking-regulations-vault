@@ -72,6 +72,7 @@ md:point (a) of paragraph 1, $SF_{k,l}^{Credit}$ shall be mapped to one of the
 - Plain value: a standalone formula, written as a `$$` block.
 - `md:` value: markdown with inline `$...$`, used when the crop holds words around the math. It joins the surrounding paragraph. An `md:` value may contain a `$$` block followed by text (e.g. `where:`).
 - `-`: the crop is a piece of a formula transcribed under a neighbouring id (e.g. one case of a piecewise `\begin{cases}`).
+- Lines starting with `#` are comments anywhere in the file. A value never starts a line with `#`.
 
 ### 3a. Formulas in math fonts and images
 

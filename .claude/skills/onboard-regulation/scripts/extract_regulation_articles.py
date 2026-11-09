@@ -246,8 +246,9 @@ def load_formulas(path: Path) -> dict[str, str]:
     and inline ``$...$`` math, used when a crop holds text around the math.
     A value of ``-`` means the crop is part of a formula transcribed under a
     neighbouring id (for example one case of a piecewise definition).
-    Lines starting with ``#`` before the first id are comments. A ``.json``
-    file mapping ids to LaTeX is also accepted.
+    Lines starting with ``#`` are comments anywhere in the file, so a value
+    never starts a line with ``#``. A ``.json`` file mapping ids to LaTeX is
+    also accepted.
     """
     text = path.read_text(encoding="utf-8")
     if path.suffix == ".json":
@@ -261,6 +262,8 @@ def load_formulas(path: Path) -> dict[str, str]:
             if fid:
                 out[fid] = "\n".join(buf).strip()
             fid, buf = m.group(1), []
+        elif line.startswith("#"):
+            continue
         elif fid:
             buf.append(line)
     if fid:

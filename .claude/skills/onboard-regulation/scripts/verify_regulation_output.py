@@ -11,6 +11,8 @@ ERRORS (exit code 1)
   * leftovers of the PDF layout: page headers, amendment markers, soft hyphens
   * definition lines that lost their symbol (lines starting with ``= ``)
   * unbalanced ``$`` or braces in LaTeX
+  * body lines starting with ``#`` other than the ``# Article`` title (also
+    inside ``$$`` blocks), e.g. a formulas-file comment that leaked in
 
 WARNINGS (to look at, may be legitimate)
   * math characters left in plain text (Greek letters, operators)
@@ -124,6 +126,13 @@ def main(argv=None) -> int:
             warnings["article without title"].append(f.name)
         if "_No text in source._" in body:
             warnings["article without text"].append(f.name)
+
+        # Only the "# Article ..." title may start with "#". Checked before the
+        # "$$" blocks are blanked, so comments leaked into a block are found too.
+        for n, line in enumerate(body.split("\n"), header_lines + 1):
+            if line.startswith("#") and not line.startswith("# Article "):
+                errors["line starting with '#' (leaked comment?)"].append(
+                    f"{f.name}:{n}: {line[:90]}")
 
         # Standalone formulas are written between "$$" lines. Check their braces,
         # then remove them so the line checks below look only at normal text.

@@ -20,7 +20,7 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-1", "section-3", "sub-s
 amended_by: ["M4", "M11"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "768-775"
-timestamp: 2026-11-06
+timestamp: 2026-11-09
 ---
 
 # Article 473a - Introduction of IFRS 9
@@ -179,9 +179,7 @@ Institutions may choose only once whether to use the calculation set out in poin
 
 9. An institution shall decide whether to apply the arrangements set out in this Article during the transitional period and shall inform the competent authority of its decision by 1 February 2018. Where an institution has received the prior permission of the competent authority, it may reverse its decision during the transitional period. Institutions shall publicly disclose any decision taken in accordance with this subparagraph.
 
-An institution that has decided to apply the transitional arrangements set out in this Article may decide not to apply paragraph 4 in which case it shall inform the competent authority of its decision by 1 February 2018. In such a case, the institution shall set $A_{4, SA}$, A 4,IRB, $A_{SA}^{old}$
-
-# Formulas written in ordinary fonts: automatic drafts added 2026-11-06, review against the PDF, $A_{IRB}^{old}$,, t 2 and t 3 referred to in paragraph 1 as equal to zero. Where an institution has received the prior permission of the competent authority, it may reverse its decision during the transitional period. Institutions shall publicly disclose any decision taken in accordance with this subparagraph.
+An institution that has decided to apply the transitional arrangements set out in this Article may decide not to apply paragraph 4 in which case it shall inform the competent authority of its decision by 1 February 2018. In such a case, the institution shall set $A_{4, SA}$, A 4,IRB, $A_{SA}^{old}$, $A_{IRB}^{old}$,, t 2 and t 3 referred to in paragraph 1 as equal to zero. Where an institution has received the prior permission of the competent authority, it may reverse its decision during the transitional period. Institutions shall publicly disclose any decision taken in accordance with this subparagraph.
 
 An institution that has decided to apply the transitional arrangements set out in this Article may decide not to apply paragraph 2 in which case it shall inform the competent authority of its decision without delay. In such a case, the institution shall set $A_{2, SA}$, $A_{2, IRB}$ and $t_{1}$ referred to in paragraph 1 as equal to zero. An institution may reverse its decision during the transitional period provided it has received the prior permission of the competent authority.
 
