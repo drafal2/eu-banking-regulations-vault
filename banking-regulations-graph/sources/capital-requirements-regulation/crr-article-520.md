@@ -14,7 +14,7 @@ tags: ["crr", "article", "part-ten", "title-iii"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "844-850"
-timestamp: 2026-11-06
+timestamp: 2026-11-09
 ---
 
 # Article 520 - Amendment of Regulation (EU) No 648/2012
@@ -151,8 +151,6 @@ $$
 
 $$
 \beta = \frac{PCE_{red,1} + PCE_{red,2}}{\sum_{i} PCE_{red,i}}
-
-# Symbols embedded as very small images
 $$
 
 where:

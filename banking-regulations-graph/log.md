@@ -1,5 +1,9 @@
 # Log
 
+## [2026-11-09 22:30] update | CRR Articles 473a and 520, formulas-file comments removed
+
+- Removed two lines of formulas-file comments that had leaked into the article text: a heading line inside a paragraph of `sources/capital-requirements-regulation/crr-article-473a.md` and a comment line inside the formula block of `crr-article-520.md`.
+
 ## [2026-11-07 00:48] create | concepts: CRR market risk, alternative standardised approach (pilot batch)
 
 - First concept batch, from CRR Part Three, Title IV, Chapter 1 (Art. 325 to 325b), Chapter 1a (Art. 325c to 325ay) and Art. 325az.
