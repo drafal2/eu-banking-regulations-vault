@@ -4,7 +4,8 @@ This folder is a European Union banking regulations knowledge vault following th
 
 ## Structure
 
-- `raw-files/` - Input regulation PDFs, immutable. Also holds the generated `<pdf-stem>.formulas-review.md` pages.
+- `raw-files/` - Input regulation PDFs, immutable.
+- `formula-reviews/` - Generated `<pdf-stem>.formulas-review.md` pages rendering every formula of a regulation, for human validation againts the input PDF.
 - `concepts/` - One concept per file. Filename is the concept in kebab-case, for example `market-risk.md`.
     - `concepts/index.md` - Reserved OKF file. A map that links every concept.
 - `sources/` - Regulation articles, generated from the PDFs and `formulas/`. One subfolder per regulation, named after the regulatory title in kebab-case, for example `sources/capital-requirements-regulation/`.
@@ -21,14 +22,14 @@ Files marked generated are rebuilt by skill scripts; never edit them by hand.
 
 ## Writing
 
-Use plain punctuation, no em dashes, in every file you write.
+Use plain punctuation, no em dashes, in everything you write yourself. Text extracted or quoted from a regulation keeps the regulation's own punctuation, em dashes included.
 
 ## Log
 
 Start each entry of `log.md` with `## [YYYY-MM-DD HH:MM] <operation> | <subject>` so the log stays parseable, with the local time from the system clock. Entries are in descending order: add each new entry at the top, directly under the `# Log` heading, so the newest is always first.
 
-The log records only changes to the knowledge in the vault, as a short account of what was added or changed:
+The log records only changes to the knowledge in the vault, as a short account of what was added or changed. What each entry lists is defined in the skill that makes the change. Operations:
 
-- `ingest`: a regulation captured into `sources/`. Give the regulation, its consolidated version, where the articles are, how many, the range covered, what was not extracted, and what each article file carries.
-- `create`: concepts or indexes created or extended. Give the scope the batch covers (part, title, chapter), the notes created and extended, and the indexes written.
-- `update`: a correction to existing notes in the vault, for example a fixed article title.
+- `ingest`: a regulation captured into `sources/`.
+- `create`: concepts or indexes created or extended.
+- `update`: a correction to existing notes, or a re-extraction of a regulation.
