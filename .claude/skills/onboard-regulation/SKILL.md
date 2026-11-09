@@ -5,7 +5,7 @@ description: Onboard a new EU regulatory PDF (EUR-Lex consolidated text) into th
 
 # Onboard a regulatory PDF
 
-This skill turns a EUR-Lex consolidated PDF in `raw-files/` (input, immutable) into vault sources. Besides the vault files it generates `raw-files/<pdf-stem>.formulas-review.md`, a page rendering every formula, for checking.
+This skill turns a EUR-Lex consolidated PDF in `raw-files/` (input, immutable) into vault sources. Besides the vault files it generates `formula-reviews/<pdf-stem>.formulas-review.md`, a page rendering every formula, for checking.
 
 The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/` (all have `--help`):
 
@@ -19,7 +19,7 @@ The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/`
 ## Ground rules (why they matter)
 
 - **Never create a regulation folder in `sources/` without the user's confirmation.** Always propose the folder name (the regulatory title) and wait for the answer: the folder name is how the user finds the regulation in the vault.
-- **Nothing is written into `sources/` until the output has been verified.** Extract into the scratchpad, check, then copy. `sources/` is meant to be immutable and the user wants to know before anything there is replaced or deleted: say which files will be overwritten before doing it.
+- **Nothing is written into `sources/` until the output has been verified.** Extract into the scratchpad, check, then copy. `sources/` is generated output: only these scripts replace its files, and only after the user confirms which files will be overwritten or deleted.
 - **Article files are never edited by hand.** They are rebuilt on every run, so a hand edit is lost. Fix the formulas file or the script and re-run.
 - **Formulas are LaTeX only, never images, never OCR.** The user wants machine-readable, professional-looking sources. You transcribe formulas yourself by reading crop images. Crops and sheets stay in the scratchpad.
 - **Every formula has an id, and the article text is rebuilt from the formulas file on each run.** Ids are positional: `p<page>-formula-<n>` (math fonts or images), `p<page>-symbol-<n>` (tiny symbol images), `p<page>-text-<n>` (formulas in ordinary fonts). Because they are positional, changing the detection code can renumber them. So finish any script changes before hand-correcting drafts, and watch the `WARNING: ... ids ... not found in the PDF` line, which means ids drifted.
@@ -134,7 +134,7 @@ Then read a handful of articles end to end against the PDF: the first article, o
    python .claude/skills/onboard-regulation/scripts/build_sources_index.py
    python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulations-graph/sources/<folder> \
      --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt \
-     --review raw-files/<pdf-stem>.formulas-review.md --dry-run
+     --review formula-reviews/<pdf-stem>.formulas-review.md --dry-run
    ```
 
 ## Step 6: Log and report

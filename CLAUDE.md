@@ -4,7 +4,8 @@ This folder is a European Union banking regulations knowledge vault following th
 
 ## Structure
 
-- `raw-files/` - Input regulation PDFs, immutable. Also holds the generated `<pdf-stem>.formulas-review.md` pages.
+- `raw-files/` - Input regulation PDFs, immutable.
+- `formula-reviews/` - Generated `<pdf-stem>.formulas-review.md` pages rendering every formula of a regulation, for human validation againts the input PDF.
 - `concepts/` - One concept per file. Filename is the concept in kebab-case, for example `market-risk.md`.
     - `concepts/index.md` - Reserved OKF file. A map that links every concept.
 - `sources/` - Regulation articles, generated from the PDFs and `formulas/`. One subfolder per regulation, named after the regulatory title in kebab-case, for example `sources/capital-requirements-regulation/`.
