@@ -1,5 +1,10 @@
 # Log
 
+## [2026-11-11 22:00] update | CRR Articles 263, 279a, 281, 325ac and 325f, minus-sign formulas as LaTeX
+
+- Formulas printed in ordinary fonts that were still partly plain text are now written as LaTeX, with the minus sign inside the math: the tranche thickness `D - A` in Art. 263, the `sign` and `type` values in Art. 279a, the supervisory duration factor `E - S` in Art. 281, the attachment point in Art. 325ac and the alternative specification of `S_b` and `S_c` with `max` and `min` in Art. 325f(8).
+- Re-extracted from the PDF; only these five articles changed.
+
 ## [2026-11-09 22:30] update | CRR Articles 473a and 520, formulas-file comments removed
 
 - Removed two lines of formulas-file comments that had leaked into the article text: a heading line inside a paragraph of `sources/capital-requirements-regulation/crr-article-473a.md` and a comment line inside the formula block of `crr-article-520.md`.

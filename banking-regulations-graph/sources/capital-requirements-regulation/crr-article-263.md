@@ -20,7 +20,7 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-5", "section-3", "su
 amended_by: ["M5"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "364-366"
-timestamp: 2026-11-06
+timestamp: 2026-11-11
 ---
 
 # Article 263 - Calculation of risk-weighted exposure amounts under the External Ratings Based Approach (SEC-ERBA)
@@ -71,7 +71,7 @@ $$
 RW = \left[RW\ \text{after adjusting for maturity according to paragraph 4}\right] \cdot \left[1 - \min(T;\ 50\,\%)\right]
 $$
 
-where $T$ = tranche thickness measured as D – A
+where $T$ = tranche thickness measured as $D - A$
 
 where D is the detachment point as determined in accordance with Article 256
 

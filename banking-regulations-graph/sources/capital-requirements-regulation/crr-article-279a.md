@@ -18,7 +18,7 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-6", "section-3"]
 amended_by: ["C7", "M8", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "396-399"
-timestamp: 2026-11-06
+timestamp: 2026-11-11
 ---
 
 # Article 279a - Supervisory delta
@@ -35,11 +35,13 @@ where:
 
 $\delta$ = the supervisory delta;
 
-sign = – 1 where the transaction is a sold call option or a bought put option; sign = + 1 where the transaction is a bought call option or sold put option;
+$\text{sign} = -1$ where the transaction is a sold call option or a bought put option;
 
-type = – 1 where the transaction is a put option;
+$\text{sign} = +1$ where the transaction is a bought call option or sold put option;
 
-type = + 1 where the transaction is a call option;
+$\text{type} = -1$ where the transaction is a put option;
+
+$\text{type} = +1$ where the transaction is a call option;
 
 $N (x)$ = the cumulative distribution function for a standard normal random variable meaning the probability that a normal random variable with mean zero and variance of one is less than or equal to x;
 
