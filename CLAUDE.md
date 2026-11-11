@@ -26,6 +26,13 @@ Use plain punctuation, no em dashes, in everything you write yourself. Text extr
 
 Write files with the Write/Edit tools or a Python script created with Write, never with shell heredocs: in this environment heredocs (quoted ones too) collapse `\\` to `\`, which breaks LaTeX and Python.
 
+## Checks
+
+Both must report 0 errors:
+
+- `python .claude/skills/create-concepts/scripts/lint_concepts.py`
+- `python .claude/skills/onboard-regulation/scripts/verify_regulation_output.py banking-regulations-graph/sources/<regulation>` (once per onboarded regulation folder)
+
 ## Log
 
 Start each entry of `log.md` with `## [YYYY-MM-DD HH:MM] <operation> | <subject>` so the log stays parseable, with the local time from the system clock. Entries are in descending order: add each new entry at the top, directly under the `# Log` heading, so the newest is always first.
