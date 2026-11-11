@@ -1583,7 +1583,7 @@ md:$p = 0{,}5$
 md:shall apply, adjusted as applicable for tranche maturity ($M_{T}$) in
 
 === p365-text-1
-md:$T$ = tranche thickness measured as D – A
+md:$T$ = tranche thickness measured as $D - A$
 
 === p367-text-1
 md:with Table 4, adjusted for tranche maturity ($M_{T}$) in accordance with
@@ -1759,25 +1759,25 @@ md:$MF$ = the maturity factor of the transaction calculated in
 === p396-text-8
 md:$\delta$ = the supervisory delta;
 
-=== p397-text-1
+=== p397-text-4
 md:$N ( x )$ = the cumulative distribution function for a standard
 
-=== p397-text-2
+=== p397-text-5
 md:$P$ = the spot or forward price of the underlying instrument
 
-=== p397-text-3
+=== p397-text-6
 md:$K$ = the strike price of the option;
 
-=== p397-text-4
+=== p397-text-7
 md:$T$ = the period between the expiry date of the option ($T_{\exp}$)
 
-=== p397-text-5
+=== p397-text-8
 md:exercised at one future date only, $T_{\exp}$ is equal to that
 
-=== p397-text-6
+=== p397-text-9
 md:future dates, $T_{\exp}$ is equal to the latest of those dates;
 
-=== p397-text-7
+=== p397-text-10
 md:$\sigma$ = the supervisory volatility of the option determined in
 
 === p398-text-1
@@ -2017,22 +2017,22 @@ md:$AddOn^{( a )}$ = the add-on for risk category a;
 === p414-text-1
 md:$\delta$ = the supervisory delta;
 
-=== p414-text-2
+=== p414-text-3
 md:$E$ = the period between the end date of a transaction and the
 
-=== p414-text-3
+=== p414-text-4
 md:$S$ = the period between the start date of a transaction and the
 
-=== p414-text-4
+=== p414-text-5
 md:$EffNot^{IR}_{j}$ = the effective notional amount of hedging set j; and
 
-=== p414-text-5
+=== p414-text-6
 md:$D_{j , k}$ = the effective notional amount of bucket k of hedging
 
-=== p414-text-6
+=== p414-text-7
 md:$AddOn^{\text{Credit}}_{j}$ = the credit risk category add-on for hedging set
 
-=== p414-text-7
+=== p414-text-8
 md:$AddOn ( \text{Entity}_{k} )$ = the add-on for the credit reference entity k;
 
 === p415-text-1
@@ -2207,10 +2207,10 @@ md:$S_{b}$ = $\sum_{k} WS_{k}$ for all risk factors in bucket b and $S_{c}$ = $\
 md:bucket c; where those values for $S_{b}$ and $S_{c}$ produce a negative
 
 === p475-text-3
-md:$S_{b}$ = max [min ($\sum_{k} WS_{k}$, $K_{b}$), – $K_{b}$ ] for all risk factors in bucket b and
+md:$S_{b} = \max\left[\min\left(\sum_{k} WS_{k}, K_{b}\right), -K_{b}\right]$ for all risk factors in bucket b and
 
 === p475-text-4
-md:$S_{c}$ = max [min ($\sum_{k} WS_{k}$, $K_{c}$), – $K_{c}$ ] for all risk factors in bucket c.
+md:$S_{c} = \max\left[\min\left(\sum_{k} WS_{k}, K_{c}\right), -K_{c}\right]$ for all risk factors in bucket c.
 
 === p476-text-1
 md:$i$ = the index that denotes all the positions of instruments
@@ -3240,3 +3240,23 @@ md:$PCE_{red , 2}$ = the reduced figure for potential future credit
 
 === p849-text-6
 md:largest $PCE_{red}$ value.
+
+# Formulas written in ordinary fonts: automatic drafts added 2026-11-11, review against the PDF
+
+=== p396-text-9
+md:$\text{sign} = -1$ where the transaction is a sold call option or a
+
+=== p397-text-1
+md:$\text{sign} = +1$ where the transaction is a bought call option or sold
+
+=== p397-text-2
+md:$\text{type} = -1$ where the transaction is a put option;
+
+=== p397-text-3
+md:$\text{type} = +1$ where the transaction is a call option;
+
+=== p414-text-2
+md:$\text{supervisory duration factor} = E - S$
+
+=== p507-text-1
+md:(a) $\text{attachment point} = (N - 1) / \text{Total Names}$;
