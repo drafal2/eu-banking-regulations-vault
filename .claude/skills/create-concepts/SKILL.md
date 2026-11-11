@@ -20,7 +20,7 @@ Three scripts in `.claude/skills/create-concepts/scripts/` support the work (all
 - **Never invent facts.** Every statement in a concept must be traceable to a source article listed in its `Source articles`. The vault is a reference: a plausible but unsourced sentence is worse than a gap.
 - **The user confirms the concept list of a batch before any note is written.** Names and granularity shape the whole graph and are hard to change once links point to them.
 - **Prefer extending an existing note over creating a duplicate, and ask when two notes might be the same idea.** Check the existing notes, their `aliases` and the backlog before proposing a new note.
-- **Formulas are copied word for word from the markdown article text** (which is built from `formulas/`), never retyped from memory. LaTeX only, as `$...$` and `$$...$$`. Write notes with the Write/Edit tools, never with shell heredocs: they collapse `\\` to `\`.
+- **Formulas are copied word for word from the markdown article text** (which is built from `formulas/`), never retyped from memory. LaTeX only, as `$...$` and `$$...$$`.
 - **Use the regulation's own terms.** For example "alternative standardised approach", not "FRTB-SA". Industry names go in `aliases`.
 
 ## Conventions

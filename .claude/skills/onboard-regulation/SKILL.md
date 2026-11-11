@@ -23,7 +23,6 @@ The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/`
 - **Article files are never edited by hand.** They are rebuilt on every run, so a hand edit is lost. Fix the formulas file or the script and re-run.
 - **Formulas are LaTeX only, never images, never OCR.** The user wants machine-readable, professional-looking sources. You transcribe formulas yourself by reading crop images. Crops and sheets stay in the scratchpad.
 - **Every formula has an id, and the article text is rebuilt from the formulas file on each run.** Ids are positional: `p<page>-formula-<n>` (math fonts or images), `p<page>-symbol-<n>` (tiny symbol images), `p<page>-text-<n>` (formulas in ordinary fonts). Because they are positional, changing the detection code can renumber them. So finish any script changes before hand-correcting drafts, and watch the `WARNING: ... ids ... not found in the PDF` line, which means ids drifted.
-- **Write the formulas file with the Write/Edit tools or a Python script created with Write, never with shell heredocs.** In this environment heredocs collapse `\\` to `\`, which silently breaks LaTeX (`\\` row separators in `cases`) and Python patches.
 - A full extraction of ~900 pages takes 2 to 3 minutes: use a long timeout.
 
 ## Step 1: Inspect the PDF and propose names
