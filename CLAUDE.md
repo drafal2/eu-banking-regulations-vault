@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This folder is a European Union banking regulations knowledge vault following the Open Knowledge Format (OKF): plain markdown, one concept per file. The repo is a git repo. The Obsidian vault is the `banking-regulations-graph/` folder (`banking-regulations-graph/.obsidian/`) and holds the knowledge itself: `concepts/`, `sources/` and `log.md`. Everything else (raw files, formulas, skills) stays outside it. In this file and in the skills, `concepts/`, `sources/` and `log.md` mean `banking-regulations-graph/concepts/`, `banking-regulations-graph/sources/` and `banking-regulations-graph/log.md`. Wikilinks are written from the vault root, for example `[[sources/...]]`. Run commands from the repo root.
+This folder is a European Union banking regulations knowledge vault following the Open Knowledge Format (OKF): plain markdown, one concept per file. The Obsidian vault is the `banking-regulations-graph/` folder (`banking-regulations-graph/.obsidian/`) and holds the knowledge itself: `concepts/`, `sources/` and `log.md`. Everything else (raw files, formulas, skills) stays outside it. In this file and in the skills, `concepts/`, `sources/` and `log.md` mean `banking-regulations-graph/concepts/`, `banking-regulations-graph/sources/` and `banking-regulations-graph/log.md`. Wikilinks are written from the vault root, for example `[[sources/...]]`. Run commands from the repo root.
 
 ## Structure
 
