@@ -1,5 +1,9 @@
 # Log
 
+## [2026-11-11 22:10] update | concepts: sensitivities-based-method, alternative specification as LaTeX
+
+- `sensitivities-based-method` now carries the alternative specification of `S_b` and `S_c` (Art. 325f(8)) as LaTeX, copied word for word from the corrected article, replacing the version with the minus sign as plain text.
+
 ## [2026-11-11 22:00] update | CRR Articles 263, 279a, 281, 325ac and 325f, minus-sign formulas as LaTeX
 
 - Formulas printed in ordinary fonts that were still partly plain text are now written as LaTeX, with the minus sign inside the math: the tranche thickness `D - A` in Art. 263, the `sign` and `type` values in Art. 279a, the supervisory duration factor `E - S` in Art. 281, the attachment point in Art. 325ac and the alternative specification of `S_b` and `S_c` with `max` and `min` in Art. 325f(8).
