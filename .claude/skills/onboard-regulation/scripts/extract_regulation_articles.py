@@ -447,8 +447,49 @@ def _split_math_punct(tex: str) -> tuple[str, str]:
     return m.group(1), m.group(2)
 
 
+MINUS_CHARS = "–−"
+# "sign = – 1 where ..." : a worded variable set to a signed number
+_SIGNED_VALUE_RE = re.compile(r"^[–−+]\s?\d+\s+where\b")
+
+
+def _worded_minus_definition(plain: str) -> str | None:
+    """Draft for "worded name = expression" lines whose expression uses the
+    printed minus sign, e.g. "supervisory duration factor = E – S" or
+    "(a) attachment point = (N – 1) / Total Names;". Also "sign = – 1 where ...".
+    Narrow on purpose: lowercase words on the left, no prose words, and a
+    minus sign on the right between operands or as the sign of a number."""
+    m = re.fullmatch(r"\s*(\([a-z]\)\s+)?([a-z]+(?: [a-z]+){0,3})\s*=\s*(\S.*?)\s*", plain)
+    if not m:
+        return None
+    enum, left, right = m.group(1) or "", m.group(2), m.group(3)
+    if _prose_words(left):
+        return None
+    if _SIGNED_VALUE_RE.match(right):
+        # the line may hold several definitions: "sign = – 1 where ...; sign = + 1 where ..."
+        value, _, rest = right.partition(" where")
+        return f"md:{enum}${tex_from_text(left)} = {tex_from_text(value)}$ where{rest}"
+    if _prose_words(right) or not any(c in right for c in MINUS_CHARS):
+        return None
+    if not re.search(r"[\w)]\s[–−]\s[\w(]", right):
+        return None
+    right, punct = _split_math_punct(right)
+    return f"md:{enum}${tex_from_text(left)} = {tex_from_text(right)}${punct}"
+
+
 def text_formula(spans: list[dict], text: str, size: float):
-    """Classify a row written in ordinary fonts.
+    """Classify a row written in ordinary fonts: the general rules first, then
+    the worded minus definitions that they leave as prose."""
+    tf = _text_formula(spans, text, size)
+    if tf is None and size >= 8.5 and "[^" not in text:
+        plain = "".join(t for _, t in _span_roles(spans))
+        wd = _worded_minus_definition(plain)
+        if wd:
+            return "inline", wd
+    return tf
+
+
+def _text_formula(spans: list[dict], text: str, size: float):
+    """Classify a row written in ordinary fonts by the general rules.
 
     Returns (kind, draft) with kind "display" (standalone formula, LaTeX) or
     "inline" (markdown with $...$), or None when the row is plain prose.
