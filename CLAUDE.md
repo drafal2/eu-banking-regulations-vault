@@ -24,7 +24,7 @@ Generated files are never edited by hand: fix the script or its input and rerun 
 
 Use plain punctuation, no em dashes, in everything you write yourself. Text extracted or quoted from a regulation keeps the regulation's own punctuation, em dashes included.
 
-Write files with the Write/Edit tools or a Python script created with Write, never with shell heredocs: in this environment heredocs (quoted ones too) collapse `\\` to `\`, which breaks LaTeX and Python.
+Write files with the Write/Edit tools or a Python script created with Write, never with shell heredocs.
 
 ## Checks
 
