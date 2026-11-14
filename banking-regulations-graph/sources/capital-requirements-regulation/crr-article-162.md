@@ -34,10 +34,6 @@ $$
 M = \max\left\{ 1, \min\left\{ \frac{\sum_{t} t \cdot CF_{t}}{\sum_{t} CF_{t}}, 5 \right\} \right\}
 $$
 
-$$
-M = \max\left\{ 1, \min\left\{ \frac{\sum_{t} t \cdot CF_{t}}{\sum_{t} CF_{t}}, 5 \right\} \right\}
-$$
-
 where $CF_{t}$ denotes the cash flows (principal, interest payments and fees) contractually payable by the obligor in period t;
 
 (b) for derivatives subject to a master netting agreement, M shall be the weighted average remaining maturity of the exposure, where M shall be at least 1 year, and the notional amount of each exposure shall be used for weighting the maturity;

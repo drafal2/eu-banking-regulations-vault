@@ -23,10 +23,8 @@ RENDER   problems that stop or break rendering in Obsidian
   R3 empty math                              R7 ``$$`` in the middle of a line
   R4 sub/superscript with no base            R8 pdflatex error (needs pdflatex)
 LOST     a formula or symbol went missing or was doubled
-  L1 definition sign that lost its symbol (``; = ``, or a concept line
-     starting ``= ``)
-  L2 empty brackets ``()`` in plain text
-  L5 the same ``$$`` block twice in a row, with only blank lines between
+  L1 definition sign that lost its symbol in a concept note (``; = ``, or a
+     line starting ``= ``); the verifier reports it for articles
 PLAIN    math left as plain text
   P1 definition line whose symbol is plain text (``D is the ...``)
   P2 symbol = value inside a sentence (``PD = 0``)
@@ -88,7 +86,6 @@ PLAIN_MATH = [
     ("star after a symbol (lost ^*)", re.compile(r"\b[A-Za-z]\w*\s\*(?=\s|[,;.)=]|$)")),
 ]
 LOST_SIGN = re.compile(r"[;:,]\s+=\s|^\s*=\s")
-EMPTY_BRACKETS = re.compile(r"\(\s*\)")
 ORDINARY_WORDS = {"It", "This", "That", "There", "Such", "Each", "An", "As", "If", "In", "On", "The",
                   "Where", "These", "They", "Its", "Any", "No", "All", "Both", "Who", "What",
                   "Which", "One"}
@@ -145,7 +142,6 @@ class Scan:
         lines = body.split("\n")
         # display blocks: line ranges they cover, so inline checks skip them
         covered: set[int] = set()
-        blocks = []
         for m in DISPLAY.finditer(body):
             first = body.count("\n", 0, m.start())
             last = body.count("\n", 0, m.end())
@@ -153,16 +149,10 @@ class Scan:
             tex = m.group(1).strip()
             inner = m.start(1) + len(m.group(1)) - len(m.group(1).lstrip())
             n = body.count("\n", 0, inner) + offset + 1  # line of the LaTeX itself
-            blocks.append((n, tex, m.start(), m.end()))
             self.snippets.setdefault(("display", tex), []).append((label, n))
             if not tex:
                 self.add("R3 empty math", label, n, "$$ $$")
             self.latex_checks(tex, label, n)
-        # only blank lines between the two blocks: a formula repeated in a
-        # later paragraph (Arts. 383q, 383t) is printed twice in the PDF too
-        for (_, x, _, end), (b, y, start, _) in zip(blocks, blocks[1:]):
-            if x and x == y and not body[end:start].strip():
-                self.add("L5 same $$ block twice in a row", label, b, x)
         for i, line in enumerate(lines):
             if i in covered or not line.strip():
                 continue
@@ -195,12 +185,10 @@ class Scan:
                 self.add("X6 line break or & in inline math", label, n, f"${tex}$")
             self.latex_checks(tex, label, n)
         plain = plain_of(line, pairs)
+        # verify_regulation_output.py reports these in articles
         for m in LOST_SIGN.finditer(plain):
-            if is_article and m.start() == 0 and line.startswith("= "):
-                continue  # a verify error already
-            self.add(f"L1 definition sign without its symbol [{where}]", label, n, around(plain, m))
-        for m in EMPTY_BRACKETS.finditer(plain):
-            self.add(f"L2 empty brackets in plain {where}", label, n, around(plain, m))
+            if not is_article:
+                self.add(f"L1 definition sign without its symbol [{where}]", label, n, around(plain, m))
         for name, rx in PLAIN_MATH:
             for m in rx.finditer(plain):
                 if name == "unicode" and is_article and where == "text" and MATH_LEFT.match(m.group()):

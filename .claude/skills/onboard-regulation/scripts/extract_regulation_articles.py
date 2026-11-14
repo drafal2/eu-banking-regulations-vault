@@ -348,7 +348,8 @@ def formula_regions(lines: list) -> list[fitz.Rect]:
 
     In plain words: find the lines printed in math fonts, then draw a box
     around each formula (including any normal-font lines that stick into it),
-    so the box can later be saved as a picture."""
+    so the box can later be saved as a picture. Regions that mostly overlap
+    (one formula split into two bands) are merged."""
     # lines that contain at least some math-font text
     seeds = [box for box, spans in lines
              if any(_is_formula_font(s["font"]) and s["text"].strip() for s in spans)]
@@ -376,6 +377,24 @@ def formula_regions(lines: list) -> list[fitz.Rect]:
         x0 = min(b.x0 for b in xs)
         x1 = max(b.x1 for b in xs)
         regions.append(fitz.Rect(x0 - 4, y0 - 3, x1 + 4, y1 + 3))
+    # A fraction can give two bands (numerator and denominator more than 2 pt
+    # apart) that absorb the same lines and grow into one rectangle: merge
+    # regions that mostly overlap, so one formula gets one id. Neighbouring
+    # formulas only touch through their padding and stay apart.
+    merged = True
+    while merged:
+        merged = False
+        for i, a in enumerate(regions):
+            for j in range(i + 1, len(regions)):
+                b = regions[j]
+                inter = a & b
+                if not inter.is_empty and inter.get_area() > 0.5 * min(a.get_area(), b.get_area()):
+                    regions[i] = a | b
+                    del regions[j]
+                    merged = True
+                    break
+            if merged:
+                break
     return regions
 
 
@@ -707,11 +726,14 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
 
     # 3. Formula areas: math-font areas plus embedded pictures.
     fregions = formula_regions(all_lines)
-    # embedded raster images (in EUR-Lex texts these are mostly formulas)
+    # embedded raster images (in EUR-Lex texts these are mostly formulas); an
+    # image already covered by a region is skipped only when its centre lies
+    # inside that region (the padded regions touch images on the next line)
     for info in page.get_image_info():
         box = fitz.Rect(info["bbox"]) & page.rect
+        centre = fitz.Point((box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2)
         if box.width > 15 and box.height > 6 and box.x0 >= MARGIN_X - 10 \
-                and not any(box.intersects(f) for f in fregions):
+                and not any(f.contains(centre) for f in fregions):
             fregions.append(box + (-2, -2, 2, 2))
     fregions.sort(key=lambda r: r.y0)
     # very small embedded images are single symbols inside a line of text;

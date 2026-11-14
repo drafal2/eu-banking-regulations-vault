@@ -10,7 +10,11 @@ ERRORS (exit code 1)
   * garbage glyphs from TeX math fonts (e.g. ``¼``, ``Ä``, ``þ``)
   * leftovers of the PDF layout: page headers, amendment markers, soft hyphens
   * definition lines that lost their symbol (lines starting with ``= ``)
+  * a definition sign that lost its symbol inside a line (``; = ``, ``: = ``,
+    ``, = `` in plain text) and empty brackets ``()`` outside math
   * unbalanced ``$`` or braces in LaTeX
+  * the same ``$$`` block twice in a row, with only blank lines between (one
+    formula cropped twice)
   * a ``,`` ``;`` ``.`` ``:`` or ``=`` doubled at inline math (``$,,``, ``$ = =``)
   * brackets doubled around inline math (``($\left(...\right)$)``)
   * body lines starting with ``#`` other than the ``# Article`` title (also
@@ -64,6 +68,11 @@ DOUBLED_MARK = re.compile(r"\$([,;.:])\1|\$\s*=\s*=|=\s*=\s*\$")
 # brackets doubled around inline math (``($\left(...\right)$)``): the crop
 # shows brackets that are also printed as text
 DOUBLED_BRACKET = re.compile(r"\(\$\\left\(|\\right\)\$\)|\[\$\\left\[|\\right\]\$\]")
+# a definition sign right after a separator in plain text (``k; = the``): the
+# symbol before it (an image or math crop) was dropped
+LOST_SYMBOL = re.compile(r"[;:,] = ")
+# empty brackets in plain text: a symbol that stood between them was dropped
+EMPTY_BRACKETS = re.compile(r"\(\s*\)|\[\s*\]")
 # header fields every article must have
 REQUIRED = ["regulation", "article"]
 # structure fields that most articles have
@@ -148,6 +157,14 @@ def main(argv=None) -> int:
         for tex in display:
             if not braces_ok(tex):
                 errors["unbalanced braces in $$ block"].append(f"{f.name}: {tex[:60]}")
+        # The same block twice with only blank lines between is one formula
+        # cropped twice. A formula repeated in a later paragraph (Arts. 383q,
+        # 383t) has text between the blocks and is fine.
+        blocks = list(re.finditer(r"\$\$\n(.*?)\n\$\$", body, flags=re.S))
+        for a, b in zip(blocks, blocks[1:]):
+            if a.group(1).strip() and a.group(1) == b.group(1) and not body[a.end():b.start()].strip():
+                line_no = header_lines + 1 + body.count("\n", 0, b.start())
+                errors["same $$ block twice in a row"].append(f"{f.name}:{line_no}: {b.group(1)[:80]}")
         # Each block is replaced by as many empty lines as it had, so the line
         # numbers below still match the file.
         text = re.sub(r"\$\$\n.*?\n\$\$", lambda b: "\n" * b.group(0).count("\n"), body, flags=re.S)
@@ -172,6 +189,12 @@ def main(argv=None) -> int:
             for tex in re.findall(r"\$([^$]+)\$", line):
                 if not braces_ok(tex):
                     errors["unbalanced braces in inline math"].append(where)
+            # Inline math replaced by "M": what is left is plain text only.
+            masked = re.sub(r"\$[^$]*\$", "M", line)
+            if LOST_SYMBOL.search(masked):
+                errors["definition sign lost its symbol inside a line"].append(where)
+            if EMPTY_BRACKETS.search(masked):
+                errors["empty brackets outside math"].append(where)
             if DOUBLED_MARK.search(line):
                 errors["doubled , ; . : or = at inline math"].append(where)
             if DOUBLED_BRACKET.search(line):

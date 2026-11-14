@@ -112,4 +112,8 @@ $$
 
 for all risk factors in bucket b;
 
+$$
+S_{c} = \max\left\{ -K_{c};\ \min\left( \sum_{k \in c} WS_{k};\ K_{c} \right) \right\}
+$$
+
 for all risk factors in bucket c.

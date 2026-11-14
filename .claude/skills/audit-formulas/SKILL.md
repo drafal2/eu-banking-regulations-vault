@@ -33,7 +33,7 @@ python .claude/skills/onboard-regulation/scripts/audit_formula_detection.py raw-
 python .claude/skills/onboard-regulation/scripts/audit_formula_markdown.py --out <out>/md [banking-regulations-graph/sources/<regulation> ...]
 ```
 
-- `audit_formula_markdown.py` checks the articles and concept notes as text: rendering problems (R1 to R8, including a pdflatex compile of every unique formula), lost or doubled formulas (L1, L2 and L5; the verifier reports doubled marks and brackets at inline math), math left as plain text (P1 to P4), wrong LaTeX (X1 to X6), and concept formulas missing from the articles (K1). Its docstring lists every code.
+- `audit_formula_markdown.py` checks the articles and concept notes as text: rendering problems (R1 to R8, including a pdflatex compile of every unique formula), lost or doubled formulas (L1 for concept notes; the verifier reports doubled marks and brackets at inline math, lost definition symbols, empty brackets and a repeated `$$` block in articles), math left as plain text (P1 to P4), wrong LaTeX (X1 to X6), and concept formulas missing from the articles (K1). Its docstring lists every code.
 - `audit_formula_detection.py` runs the extractor in memory and reports what the article text cannot show: plain-text sub/superscripts with the reason (D1), dropped images (D2), formulas cropped twice (D3), tables with flattened scripts (D4), unreviewed text-formula drafts (D5), and a self-check (D6). If D6 is not empty, the script no longer numbers regions like `page_rows()`, so fix `regions()` before you trust D2 or D3.
 - Also run the two checks from CLAUDE.md, and read the extractor's summary (stale ids, formulas without LaTeX) from a `--dry-run`. The two audit scripts leave out what those already report, so read the outputs together.
 
@@ -46,7 +46,7 @@ Go through `<out>/md/scan.txt` and `<out>/pdf/detection.txt` code by code.
 1. Drop false positives. Typical ones: P1 and P2 on prose, P3 comparison signs in tables (they render), P4 worded definitions that are prose in the PDF too, X2 with two real indices.
 2. For every remaining candidate, look at the PDF. Use `--show PAGE:Y0-Y1` of `audit_formula_detection.py` (formula regions red, dropped images blue), or `--crops` for the extractor's crop of each id, then read the PNG. For plain-text rows, check the span sizes and fonts with PyMuPDF in a scratchpad script.
 3. Also check transcriptions: pick about 12 random hand-transcribed `p*-formula-*` ids and compare each crop with its LaTeX in the formulas file. Say how many matched.
-4. Group the confirmed findings by root cause, not by code. One cause often shows up as several codes (a dropped image gives D2 and L1).
+4. Group the confirmed findings by root cause, not by code. One cause often shows up as several codes (a dropped image gives D2 and a verifier error).
 
 ## Step 4: Find the root cause
 

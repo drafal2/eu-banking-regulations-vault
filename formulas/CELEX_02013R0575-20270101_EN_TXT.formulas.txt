@@ -53,9 +53,6 @@ LGD_{floor} = LGD_{U\text{-}floor} \cdot \frac{E_{U}}{E \cdot (1 + H_{E})} + LGD
 === p243-formula-2
 M = \max\left\{ 1, \min\left\{ \frac{\sum_{t} t \cdot CF_{t}}{\sum_{t} CF_{t}}, 5 \right\} \right\}
 
-=== p243-formula-3
-M = \max\left\{ 1, \min\left\{ \frac{\sum_{t} t \cdot CF_{t}}{\sum_{t} CF_{t}}, 5 \right\} \right\}
-
 === p245-formula-1
 M = \min\left\{ \frac{\sum_{k} \text{Effective } EE_{t_{k}} \cdot \Delta t_{k} \cdot df_{t_{k}} \cdot s_{t_{k}} + \sum_{k} EE_{t_{k}} \cdot \Delta t_{k} \cdot df_{t_{k}} \cdot (1 - s_{t_{k}})}{\sum_{k} \text{Effective } EE_{t_{k}} \cdot \Delta t_{k} \cdot df_{t_{k}} \cdot s_{t_{k}}}, 5 \right\}
 
@@ -164,9 +161,6 @@ N = \frac{\left(\sum_{i} EAD_{i}\right)^{2}}{\sum_{i} EAD_{i}^{2}}
 LGD = \frac{\sum_{i} LGD_{i} \cdot EAD_{i}}{\sum_{i} EAD_{i}}
 
 === p361-formula-3
-LGD = \frac{\sum_{i} LGD_{i} \cdot EAD_{i}}{\sum_{i} EAD_{i}}
-
-=== p361-formula-4
 N = \left( C_{1} \cdot C_{m} + \left(\frac{C_{m} - C_{1}}{m - 1}\right) \cdot \max\{1 - m \cdot C_{1}, 0\} \right)^{-1}
 
 === p362-formula-1
@@ -354,12 +348,15 @@ AddOn(Type_{k}^{j}) = SF_{k}^{Com} \cdot EffNot_{k}^{Com}
 md:$AddOn(Type_{k}^{j})$ = the add-on for the commodity reference type k;
 
 === p411-formula-5
-md:$SF_{k}^{Com} = 18\,\%$;
+md:$SF_{k}^{Com}$
 
 === p411-formula-6
-md:$SF_{k}^{Com} = 40\,\%$;
+md:$SF_{k}^{Com} = 18\,\%$;
 
 === p411-formula-7
+md:$SF_{k}^{Com} = 40\,\%$;
+
+=== p411-formula-8
 EffNot_{k}^{Com} = \sum_{l \in \text{Commodity reference type } k} RiskPosition_{l}
 
 === p412-formula-1
@@ -407,9 +404,6 @@ md:where the weights $\Delta t_{k} = t_{k} - t_{k-1}$ allow for the case when fu
 === p447-formula-1
 K_{i} = \max\left\{ K_{CCP} \cdot \frac{DF_{i}}{DF_{CCP} + DF_{CM}},\ 8\,\% \cdot 2\,\% \cdot DF_{i} \right\}
 
-=== p447-formula-2
-K_{i} = \max\left\{ K_{CCP} \cdot \frac{DF_{i}}{DF_{CCP} + DF_{CM}},\ 8\,\% \cdot 2\,\% \cdot DF_{i} \right\}
-
 === p450-formula-1
 BIC = \begin{cases} 0{,}12 \cdot BI, & \text{where } BI \leq 1 \\ 0{,}12 + 0{,}15 \cdot (BI - 1), & \text{where } 1 < BI \leq 30 \\ 4{,}47 + 0{,}18 \cdot (BI - 30), & \text{where } BI > 30 \end{cases}
 
@@ -429,15 +423,18 @@ md:$\sum_{b} K_{b}^{2} + \sum_{b} \sum_{c \neq b} \gamma_{bc} S_{b} S_{c}$,
 md:$CVR_{k}^{+}$
 
 === p475-formula-3
-CVR_{k}^{+} = -\sum_{i} CVR_{ik}^{+}
+md:$CVR_{k}^{-}$
 
 === p475-formula-4
-CVR_{k}^{-} = -\sum_{i} CVR_{ik}^{-}
+CVR_{k}^{+} = -\sum_{i} CVR_{ik}^{+}
 
 === p475-formula-5
-CVR_{ik}^{+} = V_{i}\left( x_{k}^{RW(Curvature)^{+}} \right) - V_{i}(x_{k}) - RW_{k}^{Curvature} \times s_{ik}
+CVR_{k}^{-} = -\sum_{i} CVR_{ik}^{-}
 
 === p475-formula-6
+CVR_{ik}^{+} = V_{i}\left( x_{k}^{RW(Curvature)^{+}} \right) - V_{i}(x_{k}) - RW_{k}^{Curvature} \times s_{ik}
+
+=== p475-formula-7
 CVR_{ik}^{-} = V_{i}\left( x_{k}^{RW(Curvature)^{-}} \right) - V_{i}(x_{k}) + RW_{k}^{Curvature} \times s_{ik}
 
 === p476-formula-1
@@ -630,9 +627,6 @@ where:
 === p563-formula-2
 D = \frac{\sum_{t=1}^{M} \frac{t \cdot C_{t}}{(1 + R)^{t}}}{\sum_{t=1}^{M} \frac{C_{t}}{(1 + R)^{t}}}
 
-=== p563-formula-3
-D = \frac{\sum_{t=1}^{M} \frac{t \cdot C_{t}}{(1 + R)^{t}}}{\sum_{t=1}^{M} \frac{C_{t}}{(1 + R)^{t}}}
-
 === p591-formula-1
 WS_{k}^{CVA} = RW_{k} \cdot S_{k}^{CVA}
 
@@ -662,6 +656,9 @@ K_{b} = \sqrt{ \sum_{k \in b} WS_{k}^{2} + \sum_{k \in b} \sum_{l \in b, k \neq 
 
 === p592-formula-3
 S_{b} = \max\left\{ -K_{b};\ \min\left( \sum_{k \in b} WS_{k};\ K_{b} \right) \right\}
+
+=== p592-formula-4
+S_{c} = \max\left\{ -K_{c};\ \min\left( \sum_{k \in c} WS_{k};\ K_{c} \right) \right\}
 
 === p595-formula-1
 S_{r_{kt}}^{CVA} = \frac{V_{CVA}(r_{kt} + 0{,}0001, x, y \ldots) - V_{CVA}(r_{kt}, x, y \ldots)}{0{,}0001}

@@ -12,8 +12,9 @@ they leave no trace in the article text:
 
   D1 rows with sub/superscripts that stayed plain text, with the reason the
      text-formula classifier did not turn them into LaTeX
-  D2 embedded images dropped because they touch a formula region although
-     most of the image lies outside it (no id, no crop, no LaTeX)
+  D2 embedded images skipped because their centre lies inside a formula
+     region although most of the image lies outside it (no id, no crop,
+     no LaTeX)
   D3 formula regions that overlap (one formula cropped twice, two ids)
   D4 tables with small (sub/superscript) spans, math fonts or math signs
      (``to_markdown()`` keeps only the characters of a cell)
@@ -148,6 +149,8 @@ def page_lines(page):
 def regions(page, pno):
     """(id -> rect, dropped images) for one page; mirrors page_rows() step 3.
 
+    An image is skipped (dropped) when its centre lies inside a region.
+
     Keep in step with page_rows(): the D6 self-check reports pages where the
     ids found here differ from the ids the extractor saw.
     """
@@ -156,7 +159,8 @@ def regions(page, pno):
     dropped = []
     for box in infos:
         if box.width > 15 and box.height > 6 and box.x0 >= E.MARGIN_X - 10:
-            hit = [f for f in fr if box.intersects(f)]
+            centre = fitz.Point((box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2)
+            hit = [f for f in fr if f.contains(centre)]
             if not hit:
                 fr.append(box + (-2, -2, 2, 2))
             else:
@@ -265,7 +269,7 @@ def main(argv=None) -> int:
         page = doc[pno - 1]
         ids, dropped = regions(page, pno)
         for box, inside, hit in dropped:
-            F["D2 image dropped: touches a formula region, mostly outside it"].append(
+            F["D2 image dropped: centre inside a formula region, mostly outside it"].append(
                 f"p{pno} Art. {art(pno)}: image {[round(v) for v in box]} only {inside:.0%} inside "
                 f"region {[round(v) for v in hit]}  (look: --show {pno}:{int(box.y0) - 30}-{int(box.y1) + 30})")
         rects = sorted(ids.items(), key=lambda kv: kv[1].y0)
