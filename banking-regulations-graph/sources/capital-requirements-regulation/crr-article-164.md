@@ -38,14 +38,14 @@ LGD input floors ($LGD_{\text{floor}}$) for retail exposures
 
 |LGD input flo|Col2|oors (LGD floor ) for retail exposures|Col4|
 |---|---|---|---|
-|Exposure without FCP (LGD U-floor )|Exposure without FCP (LGD U-floor )|Exposure secured by FCP (LGD S-floor )|Exposure secured by FCP (LGD S-floor )|
+|Exposure without FCP ($LGD_{\text{U-floor}}$)|Exposure without FCP ($LGD_{\text{U-floor}}$)|Exposure secured by FCP ($LGD_{\text{S-floor}}$)|Exposure secured by FCP ($LGD_{\text{S-floor}}$)|
 |Retail exposure secured<br>by residential property|<br>N/A|Retail exposure secured by residential<br>property|5 %|
 
 LGD input floors ($LGD_{\text{floor}}$) for retail exposures
 
 |LGD input flo|Col2|oors (LGD floor ) for retail exposures|Col4|
 |---|---|---|---|
-|Exposure without FCP (LGD U-floor )|Exposure without FCP (LGD U-floor )|Exposure secured by FCP (LGD S-floor )|Exposure secured by FCP (LGD S-floor )|
+|Exposure without FCP ($LGD_{\text{U-floor}}$)|Exposure without FCP ($LGD_{\text{U-floor}}$)|Exposure secured by FCP ($LGD_{\text{S-floor}}$)|Exposure secured by FCP ($LGD_{\text{S-floor}}$)|
 |QRRE|50 %|QRRE|N/A|
 |Other retail exposure|30 %|Other retail exposure secured by financial<br>collateral|<br>0 %|
 |Other retail exposure|30 %|Other retail exposure secured by receivables|10 %|

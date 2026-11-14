@@ -8,7 +8,8 @@ files it writes are the report and the pdflatex scratch files in ``--out``,
 which must lie outside the vault.
 
 It adds to the two checks in CLAUDE.md and leaves out what they already
-report: ``verify_regulation_output.py`` (``$`` count on article text lines,
+report: ``verify_regulation_output.py`` (``$`` count and braces on article text
+lines and table rows, ``|`` inside inline math in a table row,
 article lines starting with ``= ``, the Greek and operator characters of its
 ``MATH_LEFT`` on article text lines, formulas without LaTeX, doubled marks and
 doubled brackets at inline math) and
@@ -17,11 +18,12 @@ doubled brackets at inline math) and
 What it reports (codes are stable, the audit-formulas skill explains them):
 
 RENDER   problems that stop or break rendering in Obsidian
-  R1 odd number of ``$`` in an article table row or footnote
-                                             R5 ``|`` inside math in a table row
+  R1 odd number of ``$`` in an article footnote (the verifier reports it in
+     article table rows and text lines)
   R2 space after ``$`` or before closing ``$``  R6 unescaped ``%`` in math
   R3 empty math                              R7 ``$$`` in the middle of a line
   R4 sub/superscript with no base            R8 pdflatex error (needs pdflatex)
+  (a ``|`` inside inline math in a table row is reported by the verifier)
 LOST     a formula or symbol went missing or was doubled
   L1 definition sign that lost its symbol in a concept note (``; = ``, or a
      line starting ``= ``); the verifier reports it for articles
@@ -167,7 +169,7 @@ class Scan:
         pairs, odd = math_spans(line)
         is_article = "-article-" in label
         # verify checks article text lines, lint_concepts checks concept notes
-        if odd and is_article and where != "text":
+        if odd and is_article and where == "footnote":
             self.add(f"R1 odd number of $ [{where}]", label, n, line)
         for a, b in pairs:
             tex = line[a + 1:b]
@@ -179,8 +181,6 @@ class Scan:
                 self.add("R2 space just inside $ (Obsidian does not render)", label, n, f"${tex}$")
             if re.match(r"^\s*[_^]", tex):
                 self.add("R4 sub/superscript with no base", label, n, f"${tex}$")
-            if is_table and "|" in tex:
-                self.add("R5 | inside math in a table row", label, n, f"${tex}$")
             if "\\\\" in tex or re.search(r"(?<!\\)&", tex):
                 self.add("X6 line break or & in inline math", label, n, f"${tex}$")
             self.latex_checks(tex, label, n)

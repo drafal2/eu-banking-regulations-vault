@@ -52,7 +52,7 @@ Table 1
 
 LGD input floors ($LGD_{\text{floor}}$) for exposures belonging to the exposure classes referred to in Article 147(2), point (c)(i), (ii) or (iii)
 
-|Exposure without eligible FCP<br>(LGD U-floor )|Exposure fully secured by eligible FCP (LGD S-<br>floor )|Col3|
+|Exposure without eligible FCP<br>($LGD_{\text{U-floor}}$)|Exposure fully secured by eligible FCP ($LGD_{\text{S-floor}}$)|Col3|
 |---|---|---|
 |25 %|financial collateral|0 %|
 |25 %|receivables|10 %|

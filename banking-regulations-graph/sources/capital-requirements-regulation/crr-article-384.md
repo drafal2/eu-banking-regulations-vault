@@ -138,7 +138,7 @@ Correlations between credit spread of counterparty and single-name hedge
 
 |Correlations between credit spread of counterparty and single-name hedge|Col2|
 |---|---|
-|Single-name hedge h of counterparty i|Value of r hc|
+|Single-name hedge h of counterparty i|Value of $r_{hc}$|
 |Counterparties referred to in Article 386(3), point (a)(i)|100 %|
 |Counterparties referred to in Article 386(3), point (a)(ii)|80 %|
 |Counterparties referred to in Article 386(3), point (a)(iii)|50 %|

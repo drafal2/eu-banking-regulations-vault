@@ -1,5 +1,9 @@
 # Log
 
+## [2026-11-14 22:12] update | CRR Articles 161, 164, 230, 263, 264, 325at and 384, sub- and superscripts in tables
+
+- Symbols in table cells show their subscripts as math instead of flattened text: `$LGD_{\text{U-floor}}$` and `$LGD_{\text{S-floor}}$` (Arts. 161 and 164), `$LGD_{S}$` and `$H_{c}$` (Art. 230), `$M_{T}$` (Arts. 263 and 264), `$\rho_{kl}$` (Art. 325at) and `$r_{hc}$` (Art. 384). Re-extracted with the fixed extractor; only these table cells changed.
+
 ## [2026-11-14 22:08] update | CRR Articles 160 and 263, paragraph 6 split from the text before it
 
 - Art. 160: paragraph 6 (`For dilution risk of purchased corporate receivables ...`) is its own paragraph again; the deletion rule `__________` of paragraph 5 stays separate.
