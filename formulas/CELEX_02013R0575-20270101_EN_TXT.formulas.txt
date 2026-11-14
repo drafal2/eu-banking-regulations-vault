@@ -3290,7 +3290,7 @@ md:$LH_{j}$ = the length of liquidity horizons j as expressed in
 
 === p531-text-4
 # row: T = the base time horizon, where T = 10 days;
-md:$T$ = the base time horizon, where $T = 10\ \text{days}$;
+md:$T$ = the base time horizon, where $T = 10$ days;
 
 === p531-text-5
 # row: PES t (T) = the partial expected shortfall measure that is
