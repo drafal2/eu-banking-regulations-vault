@@ -46,7 +46,7 @@ Table 10
 
 |Col1|Table 10|Col3|
 |---|---|---|
-|Bucket number|Bucket name|Correlation<br>ρ kl (commodity)|
+|Bucket number|Bucket name|Correlation<br>$\rho_{kl}$ (commodity)|
 |1|Energy - solid combustibles|55 %|
 |2|Energy - liquid combustibles|95 %|
 |3|Energy - electricity and carbon trading|40 %|

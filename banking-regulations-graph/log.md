@@ -1,5 +1,9 @@
 # Log
 
+## [2026-11-14 22:12] update | CRR Articles 161, 164, 230, 263, 264, 325at and 384, sub- and superscripts in tables
+
+- Symbols in table cells show their subscripts as math instead of flattened text: `$LGD_{\text{U-floor}}$` and `$LGD_{\text{S-floor}}$` (Arts. 161 and 164), `$LGD_{S}$` and `$H_{c}$` (Art. 230), `$M_{T}$` (Arts. 263 and 264), `$\rho_{kl}$` (Art. 325at) and `$r_{hc}$` (Art. 384). Re-extracted with the fixed extractor; only these table cells changed.
+
 ## [2026-11-14 21:41] update | Jump-to-default amount, formulas of Art. 325ac(3)
 
 - The ACTP section of `jump-to-default-amount.md` now gives the attachment and detachment point formulas as printed in Art. 325ac(3), with the names of the points, instead of the retyped `N / Total Names`.

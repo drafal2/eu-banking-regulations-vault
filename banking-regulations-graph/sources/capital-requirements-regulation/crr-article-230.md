@@ -50,8 +50,8 @@ Table 1
 
 |Col1|Table 1|Col3|
 |---|---|---|
-|Type of FCP|LGD S|Volatility adjustment<br>(H c )|
-|Financial collateral|0 %|Volatility adjustment<br>H c as<br>set<br>out<br>in<br>Articles 224 to 227|
+|Type of FCP|$LGD_{S}$|Volatility adjustment<br>($H_{c}$)|
+|Financial collateral|0 %|Volatility adjustment<br>$H_{c}$ as<br>set<br>out<br>in<br>Articles 224 to 227|
 |Receivables|20 %|40 %|
 |Residential<br>property<br>and<br>commercial immovable property|20 %|40 %|
 |Other physical collateral|25 %|40 %|

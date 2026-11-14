@@ -41,7 +41,7 @@ Table 2
 
 |Credit Quality<br>Step|Senior tranche|Col3|Non-senior (thin) tranche|Col5|
 |---|---|---|---|---|
-|Credit Quality<br>Step|Tranche maturity (M T )|Tranche maturity (M T )|Tranche maturity (M T )|Tranche maturity (M T )|
+|Credit Quality<br>Step|Tranche maturity ($M_{T}$)|Tranche maturity ($M_{T}$)|Tranche maturity ($M_{T}$)|Tranche maturity ($M_{T}$)|
 |Credit Quality<br>Step|1 year|5 years|1 year|5 years|
 |1|15 %|20 %|15 %|70 %|
 |2|15 %|30 %|15 %|90 %|
