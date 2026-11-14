@@ -153,7 +153,7 @@ RW = \left[\left(\frac{K_{IRB} - A}{D - A}\right) \cdot 12.5\right] + \left[\lef
 K_{SSFA(K_{IRB})} = \frac{e^{a \cdot u} - e^{a \cdot l}}{a(u - l)}
 
 === p360-formula-2
-p = \max\left[0{,}3;\ \left(A + B^{*}(1/N) + C^{*} K_{IRB} + D^{*} LGD + E^{*} M_{T}\right)\right]
+p = \max\left[0{,}3;\ \left(A + B * (1/N) + C * K_{IRB} + D * LGD + E * M_{T}\right)\right]
 
 === p361-formula-1
 N = \frac{\left(\sum_{i} EAD_{i}\right)^{2}}{\sum_{i} EAD_{i}^{2}}
