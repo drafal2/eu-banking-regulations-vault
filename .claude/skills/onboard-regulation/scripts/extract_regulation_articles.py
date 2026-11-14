@@ -820,7 +820,16 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
             continue
         size = max(s["size"] for s in main) if main else 0
         host_fids = [sp['formula_id'] for sp in body_spans if 'formula_id' in sp]
-        tf = None if host_fids else text_formula(body_spans, text, size)
+        tf = text_formula(body_spans, text, size)
+        if tf and host_fids:
+            # a row hosting an embedded formula only gets the sub/superscripts
+            # printed in ordinary fonts turned into inline math; the embedded
+            # spans (their LaTeX) are kept as they are
+            top = max(s["size"] for s in body_spans if s["text"].strip())
+            has_script = any(s["size"] < top * 0.8 for s in body_spans
+                             if s["text"].strip() and "formula_id" not in s)
+            if tf[0] != "inline" or not has_script:
+                tf = None
         if tf:
             markers += [m for m in MARKER_RE.findall(tf[1]) if m not in markers]
             draft = MARKER_RE.sub("", tf[1]).replace("◄", "")

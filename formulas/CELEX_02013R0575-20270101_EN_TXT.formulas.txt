@@ -3846,6 +3846,10 @@ md:this Regulation, institutions shall add the amounts $AB_{SA}$ and $AB_{IRB}$
 md:1 February 2018. In such a case, the institution shall set $A_{4, SA}$,
 
 === p775-text-2
+# row: A 4,IRB , $A_{SA}^{old}$ , $A_{IRB}^{old}$, , t 2 and t 3 referred to in paragraph 1 as equal to
+md:$A_{4,IRB}$, $A_{SA}^{old}$, $A_{IRB}^{old}$, $t_{2}$ and $t_{3}$ referred to in paragraph 1 as equal to
+
+=== p775-text-3
 # row: delay. In such a case, the institution shall set A 2,SA , A 2,IRB and t 1
 md:delay. In such a case, the institution shall set $A_{2, SA}$, $A_{2, IRB}$ and $t_{1}$
 
