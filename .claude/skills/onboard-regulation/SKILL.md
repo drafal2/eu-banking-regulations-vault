@@ -183,6 +183,6 @@ pages: "167-168"
 ## Known limitations
 
 - Extraction stops at the first `ANNEX` heading; annexes are not extracted.
-- Simple expressions in sentences without special characters (`N(x)`, `x = G(z)`) stay plain text.
+- Plain-letter symbols are detected only in these shapes: `D is the ...` / `m is set by ...`, a symbol set to a number or to `n/k` (`(b) p = 1,5;`, `if PD = 0`, `R = 5 %`), `k = a ...` definitions, and worded formulas or worded symbol definitions (`capital ratio = 8 %`, `detachment point = N / Total Names`, `gross loss = a loss ...`). Any other simple expression in a sentence stays plain text, for example `N(x)` or `x = G(z)`.
 - Tables are detected by PyMuPDF; a table split across pages becomes two tables.
 - The script targets the EUR-Lex consolidated layout. Other layouts (Official Journal originals, EBA standards) need code changes, which you should discuss with the user first.
