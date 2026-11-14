@@ -796,6 +796,16 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
         row_box = fitz.Rect(g[0][0])
         g.sort(key=lambda it: it[0].x0)
         spans = [s for _, sp in g for s in sp]
+        # an embedded value that ends with the mark that the next piece of
+        # text starts with (the crop shows it, the PDF text has it too): keep one
+        for i, s in enumerate(spans):
+            if "formula_id" not in s:
+                continue
+            nxt = next((t for t in spans[i + 1:] if t["text"].strip()), None)
+            if nxt is not None and "formula_id" not in nxt:
+                val, after = s["text"].rstrip(), nxt["text"].lstrip()
+                if val and after and val[-1] in ",;.:=" and after[0] == val[-1]:
+                    s["text"] = val[:-1].rstrip() + " "
         text_spans = [s for s in spans if s["text"].strip()]
         full = "".join(s["text"] for s in text_spans).strip()
         if HEADER_RE.match(full):
@@ -820,7 +830,16 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
             continue
         size = max(s["size"] for s in main) if main else 0
         host_fids = [sp['formula_id'] for sp in body_spans if 'formula_id' in sp]
-        tf = None if host_fids else text_formula(body_spans, text, size)
+        tf = text_formula(body_spans, text, size)
+        if tf and host_fids:
+            # a row hosting an embedded formula only gets the sub/superscripts
+            # printed in ordinary fonts turned into inline math; the embedded
+            # spans (their LaTeX) are kept as they are
+            top = max(s["size"] for s in body_spans if s["text"].strip())
+            has_script = any(s["size"] < top * 0.8 for s in body_spans
+                             if s["text"].strip() and "formula_id" not in s)
+            if tf[0] != "inline" or not has_script:
+                tf = None
         if tf:
             markers += [m for m in MARKER_RE.findall(tf[1]) if m not in markers]
             draft = MARKER_RE.sub("", tf[1]).replace("◄", "")
@@ -908,6 +927,13 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
 
     # 8. Put all rows in top-to-bottom order and tidy up.
     rows.sort(key=lambda r: r.y)
+    # an inline formula row that ends with the mark that the next text row
+    # starts with: keep one (the crop shows it, the PDF text has it too)
+    for r, nxt in zip(rows, rows[1:]):
+        if r.fid and not r.is_table and not nxt.is_table and not nxt.fid:
+            val, after = r.text.rstrip(), nxt.text.lstrip()
+            if val and after and val[-1] in ",;.:=" and after[0] == val[-1]:
+                r.text = val[:-1].rstrip()
     # drop a tiny leftover (1-3 characters) right above a formula: it is
     # usually a stray piece of that formula
     k = 0

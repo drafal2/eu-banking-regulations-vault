@@ -92,7 +92,7 @@ $t_{1}$ = the increase of Common Equity Tier 1 capital that is due to tax deduct
 
 $t_{2}$ = the increase of Common Equity Tier 1 capital that is due to tax deductibility of the amount $A_{4, IRB}$;
 
-$t_{3}$ = the increase of Common Equity Tier 1 capital that is due to tax deductibility of the amount $A_{IRB}^{old}$..
+$t_{3}$ = the increase of Common Equity Tier 1 capital that is due to tax deductibility of the amount $A_{IRB}^{old}$.
 
 2. Institutions shall calculate the amounts $A_{2, SA}$ and $A_{2, IRB}$ referred to, respectively, in points (a) and (b) of the second subparagraph of paragraph 1 as the greater of the amounts referred to in points (a) and (b) of this paragraph separately for their exposures which are subject to risk weighting in accordance with Chapter 2 of Title II of Part Three and for their exposures which are subject to risk weighting in accordance with Chapter 3 of Title II of Part Three:
 
@@ -178,7 +178,7 @@ Institutions may choose only once whether to use the calculation set out in poin
 
 9. An institution shall decide whether to apply the arrangements set out in this Article during the transitional period and shall inform the competent authority of its decision by 1 February 2018. Where an institution has received the prior permission of the competent authority, it may reverse its decision during the transitional period. Institutions shall publicly disclose any decision taken in accordance with this subparagraph.
 
-An institution that has decided to apply the transitional arrangements set out in this Article may decide not to apply paragraph 4 in which case it shall inform the competent authority of its decision by 1 February 2018. In such a case, the institution shall set $A_{4, SA}$, A 4,IRB, $A_{SA}^{old}$, $A_{IRB}^{old}$,, t 2 and t 3 referred to in paragraph 1 as equal to zero. Where an institution has received the prior permission of the competent authority, it may reverse its decision during the transitional period. Institutions shall publicly disclose any decision taken in accordance with this subparagraph.
+An institution that has decided to apply the transitional arrangements set out in this Article may decide not to apply paragraph 4 in which case it shall inform the competent authority of its decision by 1 February 2018. In such a case, the institution shall set $A_{4, SA}$, $A_{4,IRB}$, $A_{SA}^{old}$, $A_{IRB}^{old}$, $t_{2}$ and $t_{3}$ referred to in paragraph 1 as equal to zero. Where an institution has received the prior permission of the competent authority, it may reverse its decision during the transitional period. Institutions shall publicly disclose any decision taken in accordance with this subparagraph.
 
 An institution that has decided to apply the transitional arrangements set out in this Article may decide not to apply paragraph 2 in which case it shall inform the competent authority of its decision without delay. In such a case, the institution shall set $A_{2, SA}$, $A_{2, IRB}$ and $t_{1}$ referred to in paragraph 1 as equal to zero. An institution may reverse its decision during the transitional period provided it has received the prior permission of the competent authority.
 

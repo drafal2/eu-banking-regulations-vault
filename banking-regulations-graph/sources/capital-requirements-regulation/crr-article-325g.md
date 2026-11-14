@@ -26,7 +26,7 @@ pages: "475-478"
 
 For a given risk factor, institutions shall perform those calculations on a net basis across all the positions of the instruments subject to the own funds requirement for curvature risk that contain that risk factor.
 
-2. For a given risk factor k included in one or more instruments referred to in paragraph 1, institutions shall calculate the upward net curvature risk position of that risk factor ($\left(CVR_{k}^{+}\right)$) and the downward net curvature risk position of that risk factor () as follows:
+2. For a given risk factor k included in one or more instruments referred to in paragraph 1, institutions shall calculate the upward net curvature risk position of that risk factor ($CVR_{k}^{+}$) and the downward net curvature risk position of that risk factor () as follows:
 
 $$
 CVR_{k}^{+} = -\sum_{i} CVR_{ik}^{+}
@@ -94,9 +94,9 @@ $p_{kl}$ = the intra-bucket correlations between risk factors k and l as prescri
 
 $k, l$ = the indices that denote all the risk factors of instruments referred to in paragraph 1 that are assigned to bucket b;
 
-$\left(CVR_{k}^{+}\right)$) = the upward net curvature risk position;
+($CVR_{k}^{+}$) = the upward net curvature risk position;
 
-$\left(CVR_{k}^{-}\right)$) = the downward net curvature risk position.
+($CVR_{k}^{-}$) = the downward net curvature risk position.
 
 5. By way of derogation from paragraph 4, for the bucket-level own funds requirements for curvature risk of bucket 18 of Article 325ah, of bucket 18 of Article 325ak, of bucket 25 of Article 325am and of bucket 11 of Article 325ap the following formula shall be used:
 

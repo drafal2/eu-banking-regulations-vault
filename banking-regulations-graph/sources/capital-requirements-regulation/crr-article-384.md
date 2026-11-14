@@ -82,7 +82,7 @@ $RW_{c}$ = the risk weight applicable to counterparty c; counterparty c shall be
 
 Where there are no external ratings for a specific counterparty, institutions may, subject to approval by the competent authorities, map the internal rating to a corresponding external rating and assign a risk weight corresponding to either credit quality step 1 to 3 or credit quality step 4 to 6; otherwise, the risk weights for unrated exposures shall be applied.
 
-$M_{NS}^{c}$ = = the effective maturity for the netting set NS with counterparty c;
+$M_{NS}^{c}$ = the effective maturity for the netting set NS with counterparty c;
 
 $M_{NS}^{c}$ shall be calculated in accordance with Article 162; however, for that calculation, $M_{NS}^{c}$ shall not be capped at five years, but at the longest contractual remaining maturity in the netting set;
 
