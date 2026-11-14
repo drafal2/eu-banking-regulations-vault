@@ -1,5 +1,9 @@
 # Log
 
+## [2026-11-14 21:41] update | Jump-to-default amount, formulas of Art. 325ac(3)
+
+- The ACTP section of `jump-to-default-amount.md` now gives the attachment and detachment point formulas as printed in Art. 325ac(3), with the names of the points, instead of the retyped `N / Total Names`.
+
 ## [2026-11-14 21:34] update | CRR Articles 153, 154, 156, 158, 259 to 263, 269, 278, 279a, 279b, 281, 318, 325ac, 325bc, 325r, 340, 465 and 520, plain-letter symbols as LaTeX
 
 - Symbol definitions such as `D is the detachment point ...`, `m is set by the institution.` and `where t is ...` (Arts. 156, 259, 261, 263) show the symbol as math, like the other entries of the same lists. Same for `k = a specific equity security;` (Art. 325r) and `M = total maturity.` (Art. 340).
