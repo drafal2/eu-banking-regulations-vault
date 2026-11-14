@@ -24,7 +24,7 @@ The work is done by the scripts in `.claude/skills/onboard-regulation/scripts/` 
 - **Nothing is written into `sources/` until the output has been verified.** Extract into the scratchpad, check, then copy. `sources/` is generated output: only these scripts replace its files, and only after the user confirms which files will be overwritten or deleted.
 - **Article files are never edited by hand.** They are rebuilt on every run, so a hand edit is lost. Fix the formulas file or the script and re-run.
 - **Formulas are LaTeX only, never images, never OCR.** The user wants machine-readable, professional-looking sources. You transcribe formulas yourself by reading crop images. Crops and sheets stay in the scratchpad.
-- **Every formula has an id, and the article text is rebuilt from the formulas file on each run.** Ids are positional: `p<page>-formula-<n>` (math fonts or images), `p<page>-symbol-<n>` (tiny symbol images), `p<page>-text-<n>` (formulas in ordinary fonts). Because they are positional, changing the detection code can renumber them. So finish any script changes before hand-correcting drafts, and watch the `WARNING: ... ids ... not found in the PDF` line, which means ids drifted.
+- **Every formula has an id, and the article text is rebuilt from the formulas file on each run.** Ids are positional: `p<page>-formula-<n>` (math fonts or images), `p<page>-symbol-<n>` (tiny symbol images), `p<page>-text-<n>` (formulas in ordinary fonts). Because they are positional, changing the detection code can renumber them. So finish any script changes before hand-correcting drafts, and watch the `WARNING: ... ids ... not found in the PDF` line, which means ids disappeared. Text ids can also shift to other rows without disappearing: each `p*-text-*` entry carries a `# row: <row text>` fingerprint, and the `WARNING: ... text ids now point at a different row` line lists the ids whose row changed, with `-> now <id>` naming the id the old row has now.
 - A full extraction of ~900 pages takes 2 to 3 minutes: use a long timeout.
 
 ## Step 1: Inspect the PDF and propose names
@@ -98,6 +98,8 @@ python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py 
   --draft-text-formulas --crops-dir "$S/crops" --dry-run
 ```
 
+Each draft is written with a `# row: <plain text of its row>` line directly under its `=== <id>` line. It is a fingerprint, a comment that does not change the value. Every later run compares the fingerprints with the rows the ids point at and prints `WARNING: N text ids now point at a different row`, with `-> now <id>` when the old row sits under another id on the same page. Ids without a fingerprint are only counted. When you remap entries to their new ids, move the `# row:` line together with the value (the new row text is in the warning). A re-draft writes fresh fingerprints.
+
 Review the drafts, most error-prone first:
 1. **All display drafts** against their crops:
    `python .claude/skills/onboard-regulation/scripts/make_formula_sheets.py "$S/crops" "$S/review" --formulas F --all --match text --kind display --list --max-per-sheet 14`
@@ -105,7 +107,7 @@ Review the drafts, most error-prone first:
 3. **Inline sentences**: read the `md:` drafts as text, then check a random sample of about 20 against crops with `--match` on their ids.
 4. Correct entries in the file. Keep a small script (written with Write) that applies your corrections **matched by the draft content, not by id**, so they survive if you later have to re-draft.
 
-If a review shows a systematic problem, fix the code first, then remove the `p*-text-*` drafts (everything after the line `# Formulas written in ordinary fonts`), re-draft and re-apply your content-matched corrections.
+If a review shows a systematic problem, fix the code first, then remove the `p*-text-*` drafts (everything after the line `# Formulas written in ordinary fonts`), re-draft (fresh `# row:` fingerprints are written) and re-apply your content-matched corrections.
 
 ## Step 4: Extract and verify
 
@@ -123,7 +125,7 @@ The verifier must report **0 errors**. Then judge the warnings:
 
 Then read a handful of articles end to end against the PDF: the first article, one with a table, one with footnotes, one formula-heavy article, the last article. Look at frontmatter (part, title, chapter, section names), paragraph breaks across pages, tables, footnotes, formulas. The verifier catches mechanical problems; only reading catches wrong structure.
 
-**If you changed the script** while onboarding this regulation, also re-run it on every already onboarded regulation with `--dry-run` and `--formulas`: there must be no stale-id warning, and a scratch extraction should differ from `sources/` only where you intended (compare with `diff --strip-trailing-cr`).
+**If you changed the script** while onboarding this regulation, also re-run it on every already onboarded regulation with `--dry-run` and `--formulas`: there must be no stale-id warning and no shifted-row warning, and a scratch extraction should differ from `sources/` only where you intended (compare with `diff --strip-trailing-cr`).
 
 ## Step 5: Install into sources
 

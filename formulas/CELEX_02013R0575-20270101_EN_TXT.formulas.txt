@@ -986,2275 +986,3033 @@ md:$A_{SA}^{old}$
 # Formulas written in ordinary fonts: automatic drafts added 2026-11-06, review against the PDF
 
 === p110-text-1
+# row: h = the amount of holdings of the eligible liabilities instruments
 md:$h$ = the amount of holdings of the eligible liabilities instruments
 
 === p110-text-2
+# row: i = the index denoting the issuing institution;
 md:$i$ = the index denoting the issuing institution;
 
 === p110-text-3
+# row: H i = the total amount of holdings of eligible liabilities of the issuing
 md:$H_{i}$ = the total amount of holdings of eligible liabilities of the issuing
 
 === p110-text-4
+# row: l i = the amount of liabilities included in eligible liabilities items by
 md:$l_{i}$ = the amount of liabilities included in eligible liabilities items by
 
 === p110-text-5
+# row: L i = the total amount of the outstanding liabilities of the issuing insti­
 md:$L_{i}$ = the total amount of the outstanding liabilities of the issuing insti­
 
 === p111-text-1
+# row: m i = max{0; OP i + LP i – max{0; β · [O i + L i – max{r i · aRWA i ; w i · aLRE i }]}}
 m_{i} = \max \{ 0 ; OP_{i} + LP_{i} - \max \{ 0 ; \beta \cdot [ O_{i} + L_{i} - \max \{ r_{i} \cdot aRWA_{i} ; w_{i} \cdot aLRE_{i} \} ] \} \}
 
 === p111-text-2
+# row: i = the index denoting the subsidiary;
 md:$i$ = the index denoting the subsidiary;
 
 === p111-text-3
+# row: OP i = the amount of own funds instruments issued by subsidiary i
 md:$OP_{i}$ = the amount of own funds instruments issued by subsidiary i
 
 === p111-text-4
+# row: LP i = the amount of eligible liabilities instruments issued by
 md:$LP_{i}$ = the amount of eligible liabilities instruments issued by
 
 === p111-text-5
+# row: β = percentage of own funds instruments and eligible liabilities
 md:$\beta$ = percentage of own funds instruments and eligible liabilities
 
 === p111-text-6
+# row: O i = the amount of own funds of subsidiary i, not taking into
 md:$O_{i}$ = the amount of own funds of subsidiary i, not taking into
 
 === p111-text-7
+# row: L i = the amount of eligible liabilities of subsidiary i, not taking
 md:$L_{i}$ = the amount of eligible liabilities of subsidiary i, not taking
 
 === p111-text-8
+# row: r i = the ratio applicable to subsidiary i at the level of its
 md:$r_{i}$ = the ratio applicable to subsidiary i at the level of its
 
 === p111-text-9
+# row: aRWA i = the total risk exposure amount of the G-SII entity i
 md:$aRWA_{i}$ = the total risk exposure amount of the G-SII entity i
 
 === p111-text-10
+# row: w i = the ratio applicable to subsidiary i at the level of its
 md:$w_{i}$ = the ratio applicable to subsidiary i at the level of its
 
 === p111-text-11
+# row: aLRE i = the total exposure measure of the G-SII entity i calculated
 md:$aLRE_{i}$ = the total exposure measure of the G-SII entity i calculated
 
 === p136-text-1
+# row: TREA = max{U-TREA; x · S-TREA}
 TREA = \max \{ \text{U-TREA} ; x \cdot \text{S-TREA} \}
 
 === p136-text-2
+# row: TREA = the total risk exposure amount of the entity;
 md:$TREA$ = the total risk exposure amount of the entity;
 
 === p136-text-3
+# row: U-TREA = the un-floored total risk exposure amount of the entity
 md:$\text{U-TREA}$ = the un-floored total risk exposure amount of the entity
 
 === p137-text-1
+# row: S-TREA = the standardised total risk exposure amount of the entity
 md:$\text{S-TREA}$ = the standardised total risk exposure amount of the entity
 
 === p137-text-2
+# row: x = 72,5 %.
 md:$x = 72{,}5 \%$.
 
 === p204-text-1
+# row: i = the index denoting the CIU:
 md:$i$ = the index denoting the CIU:
 
 === p204-text-2
+# row: RWAE i = the amount calculated in accordance with Article 132a
 md:$RWAE_{i}$ = the amount calculated in accordance with Article 132a
 
 === p204-text-3
+# row: for a CIU i ;
 md:for a $CIU_{i}$;
 
 === p204-text-4
+# row: A i = the accounting value of assets of CIU i ; and
 md:$A_{i}$ = the accounting value of assets of $CIU_{i}$; and
 
 === p204-text-5
+# row: EQ i = the accounting value of the equity of CIU i .
 md:$EQ_{i}$ = the accounting value of the equity of $CIU_{i}$.
 
 === p231-text-1
+# row: Risk – weighted exposure amount = RW · exposure value
 \text{Risk} - \text{weighted exposure amount} = RW \cdot \text{exposure value}
 
 === p231-text-2
+# row: ‘EL BE ’) shall be the institution's best estimate of expected loss for
 md:‘$EL_{BE}$ ’) shall be the institution's best estimate of expected loss for
 
 === p232-text-1
+# row: N = the cumulative distribution function for a standard normal
 md:$N$ = the cumulative distribution function for a standard normal
 
 === p232-text-2
+# row: G = the inverse cumulative distribution function for a standard normal
 md:$G$ = the inverse cumulative distribution function for a standard normal
 
 === p232-text-3
+# row: R = the coefficient of correlation, which is defined as:
 md:$R$ = the coefficient of correlation, which is defined as:
 
 === p232-text-4
+# row: b = the maturity adjustment factor, which is defined as:
 md:$b$ = the maturity adjustment factor, which is defined as:
 
 === p232-text-5
+# row: b = [0,11852 – 0,05478 • ln(PD)] ^2 ;
 b = [ 0{,}11852 - 0{,}05478 \cdot \ln ( PD ) ]^{2} ;
 
 === p232-text-6
+# row: M = the maturity, expressed in years and determined in accordance
 md:$M$ = the maturity, expressed in years and determined in accordance
 
 === p234-text-1
+# row: Risk – weighted exposure amount = RW · exposure value
 \text{Risk} - \text{weighted exposure amount} = RW \cdot \text{exposure value}
 
 === p234-text-2
+# row: where EL BE shall be the institution's best estimate of expected loss
 md:where $EL_{BE}$ shall be the institution's best estimate of expected loss
 
 === p234-text-3
+# row: N = the cumulative distribution function for a standard normal
 md:$N$ = the cumulative distribution function for a standard normal
 
 === p234-text-4
+# row: G = the inverse cumulative distribution function for a standard
 md:$G$ = the inverse cumulative distribution function for a standard
 
 === p234-text-5
+# row: R = the coefficient of correlation, which is defined as:
 md:$R$ = the coefficient of correlation, which is defined as:
 
 === p236-text-1
+# row: Risk – weighted exposure amount = 100 % · exposure value,
 \text{Risk} - \text{weighted exposure amount} = 100 \% \cdot \text{exposure value} ,
 
 === p236-text-2
+# row: t ^· 100 % ·^exposure value
 \frac{1}{t} \cdot 100\,\% \cdot \text{exposure value}
 
 === p238-text-1
+# row: expected loss (EL) = PD * LGD
 \text{expected loss} ( EL ) = PD * LGD
 
 === p238-text-2
+# row: estimates of LGD, EL shall be EL BE , the institution’s best estimate
 md:estimates of LGD, EL shall be $EL_{BE}$, the institution’s best estimate
 
 === p238-text-3
+# row: Expected loss (EL) = PD · LGD
 \text{Expected loss} ( EL ) = PD \cdot LGD
 
 === p238-text-4
+# row: Expected loss amount = EL · exposure value
 \text{Expected loss amount} = EL \cdot \text{exposure value}
 
 === p242-text-1
+# row: adjustments H c and H fx concerned in accordance with Article 230, is
 md:adjustments $H_{c}$ and $H_{fx}$ concerned in accordance with Article 230, is
 
 === p242-text-2
+# row: the application of the relevant related adjustments, H c and H fx , in
 md:the application of the relevant related adjustments, $H_{c}$ and $H_{fx}$, in
 
 === p242-text-3
+# row: The applicable LGD input floor (LGD floor ) for an exposure partially
 md:The applicable LGD input floor ($LGD_{\text{floor}}$) for an exposure partially
 
 === p242-text-4
+# row: secured by FCP is calculated as the weighted average of LGD U-floor for
 md:secured by FCP is calculated as the weighted average of $LGD_{\text{U-floor}}$ for
 
 === p242-text-5
+# row: the part of the exposure without FCP and LGD S-floor for the fully
 md:the part of the exposure without FCP and $LGD_{\text{S-floor}}$ for the fully
 
 === p243-text-1
+# row: LGD U-floor and LGD S-floor are the relevant floor values in Table 1;
 md:$LGD_{\text{U-floor}}$ and $LGD_{\text{S-floor}}$ are the relevant floor values in Table 1;
 
 === p243-text-2
+# row: E, E S , E U and H E are determined in accordance with Article 230.
 md:E, $E_{S}$, $E_{U}$ and $H_{E}$ are determined in accordance with Article 230.
 
 === p243-text-3
+# row: formula set out in Article 230, with the exception that the LGD U in
 md:formula set out in Article 230, with the exception that the $LGD_{U}$ in
 
 === p243-text-4
+# row: estimate of LGD used as LGD U shall be calculated based on underlying
 md:estimate of LGD used as $LGD_{U}$ shall be calculated based on underlying
 
 === p243-text-5
+# row: where CF t denotes the cash flows (principal, interest payments
 md:where $CF_{t}$ denotes the cash flows (principal, interest payments
 
 === p245-text-1
+# row: S t k = a dummy variable whose value at future period
 md:$S_{t k}$ = a dummy variable whose value at future period
 
 === p245-text-2
+# row: t k is equal to 0 if t k > 1 year and to 1 if t k ≤ 1;
 md:$t_{k}$ is equal to 0 if $t_{k}$ > 1 year and to 1 if $t_{k}$ ≤ 1;
 
 === p245-text-3
+# row: EE t k = the expected exposure at the future period t k ;
 md:$EE_{t k}$ = the expected exposure at the future period $t_{k}$;
 
 === p245-text-4
+# row: Effective EE t k = the effective expected exposure at the future
 md:$\text{Effective} EE_{t k}$ = the effective expected exposure at the future
 
 === p245-text-5
+# row: period t k ;
 md:period $t_{k}$;
 
 === p245-text-6
+# row: df t k = the risk-free discount factor for future time
 md:$\text{df}_{t k}$ = the risk-free discount factor for future time
 
 === p245-text-7
+# row: period t k ;
 md:period $t_{k}$;
 
 === p248-text-1
+# row: purpose of the application of the relevant related adjustments, H c
 md:purpose of the application of the relevant related adjustments, $H_{c}$
 
 === p248-text-2
+# row: and H fx , in accordance with Article 230, funded credit protection
 md:and $H_{fx}$, in accordance with Article 230, funded credit protection
 
 === p310-text-1
+# row: i = the index that denotes all separate securities, commodities or
 md:$i$ = the index that denotes all separate securities, commodities or
 
 === p310-text-2
+# row: j = the index that denotes all separate securities, commodities or
 md:$j$ = the index that denotes all separate securities, commodities or
 
 === p310-text-3
+# row: k = the index that denotes all separate currencies in which any
 md:$k$ = the index that denotes all separate currencies in which any
 
 === p311-text-1
+# row: E i = the exposure value of a given security, commodity or cash
 md:$E_{i}$ = the exposure value of a given security, commodity or cash
 
 === p311-text-2
+# row: C j = the value of a given security, commodity or cash position j
 md:$C_{j}$ = the value of a given security, commodity or cash position j
 
 === p311-text-3
+# row: E net = the net exposure of the agreement, calculated as follows:
 md:$E_{net}$ = the net exposure of the agreement, calculated as follows:
 
 === p311-text-4
+# row: l = the index that denotes all distinct groups of the same sec­
 md:$l$ = the index that denotes all distinct groups of the same sec­
 
 === p311-text-5
+# row: N = the total number of distinct groups of the same securities
 md:$N$ = the total number of distinct groups of the same securities
 
 === p311-text-6
+# row: E gross = the gross exposure of the agreement, calculated as follows:
 md:$E_{\text{gross}}$ = the gross exposure of the agreement, calculated as follows:
 
 === p314-text-1
+# row: E i = the exposure value for each separate exposure i under the
 md:$E_{i}$ = the exposure value for each separate exposure i under the
 
 === p314-text-2
+# row: C i = the value of the securities borrowed, purchased or received or the
 md:$C_{i}$ = the value of the securities borrowed, purchased or received or the
 
 === p317-text-1
+# row: collateral (C VA ) they need to take into account as follows:
 md:collateral ($C_{VA}$) they need to take into account as follows:
 
 === p317-text-2
+# row: C = the value of the collateral;
 md:$C$ = the value of the collateral;
 
 === p317-text-3
+# row: H C = the volatility adjustment appropriate to the collateral, as
 md:$H_{C}$ = the volatility adjustment appropriate to the collateral, as
 
 === p317-text-4
+# row: H fx = the volatility adjustment appropriate to currency mismatch, as
 md:$H_{fx}$ = the volatility adjustment appropriate to currency mismatch, as
 
 === p317-text-5
+# row: exposure (E VA ) they need to take into account as follows:
 md:exposure ($E_{VA}$) they need to take into account as follows:
 
 === p317-text-6
+# row: E = the exposure value as would be determined under Chapter 2 or
 md:$E$ = the exposure value as would be determined under Chapter 2 or
 
 === p317-text-7
+# row: H E = the volatility adjustment appropriate to the exposure, as
 md:$H_{E}$ = the volatility adjustment appropriate to the exposure, as
 
 === p317-text-8
+# row: method laid down in Section 6 of Chapter 6 shall calculate E VA as
 md:method laid down in Section 6 of Chapter 6 shall calculate $E_{VA}$ as
 
 === p317-text-9
+# row: E VA = E.
 E_{VA} = E .
 
 === p318-text-1
+# row: E VA = the volatility adjusted value of the exposure as calculated in
 md:$E_{VA}$ = the volatility adjusted value of the exposure as calculated in
 
 === p318-text-2
+# row: C VAM = C VA further adjusted for any maturity mismatch in
 md:$C_{VAM}$ = $C_{VA}$ further adjusted for any maturity mismatch in
 
 === p318-text-3
+# row: a i = the proportion of the value of an eligible item i in the total value
 md:$a_{i}$ = the proportion of the value of an eligible item i in the total value
 
 === p318-text-4
+# row: H i = the volatility adjustment applicable to eligible item i.
 md:$H_{i}$ = the volatility adjustment applicable to eligible item i.
 
 === p320-text-1
+# row: Volatility adjustment for currency mismatch (H fx )
 md:Volatility adjustment for currency mismatch ($H_{fx}$)
 
 === p321-text-1
+# row: H = the volatility adjustment to be applied;
 md:$H$ = the volatility adjustment to be applied;
 
 === p321-text-2
+# row: H M = the voatility adjustment where there is daily revaluation;
 md:$H_{M}$ = the voatility adjustment where there is daily revaluation;
 
 === p321-text-3
+# row: N R = the actual number of business days between revaluations;
 md:$N_{R}$ = the actual number of business days between revaluations;
 
 === p321-text-4
+# row: T M = the liquidation period for the type of transaction in question.
 md:$T_{M}$ = the liquidation period for the type of transaction in question.
 
 === p325-text-1
+# row: E = the exposure value before taking into account the effect of
 md:$E$ = the exposure value before taking into account the effect of
 
 === p325-text-2
+# row: (H E ) in accordance with Articles 223 to 227;
 md:($H_{E}$) in accordance with Articles 223 to 227;
 
 === p325-text-3
+# row: E S = the current value of the funded credit protection received
 md:$E_{S}$ = the current value of the funded credit protection received
 
 === p325-text-4
+# row: to that type of funded credit protection (H C ) and the appli­
 md:to that type of funded credit protection ($H_{C}$) and the appli­
 
 === p325-text-5
+# row: (H fx ) between the exposure and the funded credit protection,
 md:($H_{fx}$) between the exposure and the funded credit protection,
 
 === p325-text-6
+# row: in accordance with paragraphs 2 and 3; E S shall be capped at
 md:in accordance with paragraphs 2 and 3; $E_{S}$ shall be capped at
 
 === p325-text-7
+# row: the following value: E·(1+H E );
 md:the following value: $E \cdot (1 + H_{E})$;
 
 === p325-text-8
+# row: E U = E·(1+H E)–E S ;
 E_{U} = E \cdot ( 1 + H_{E} ) - E_{S} ;
 
 === p325-text-9
+# row: LGD U = the applicable LGD for an unsecured exposure as set out in
 md:$LGD_{U}$ = the applicable LGD for an unsecured exposure as set out in
 
 === p325-text-10
+# row: LGD S = the applicable LGD to exposures secured by the type of
 md:$LGD_{S}$ = the applicable LGD to exposures secured by the type of
 
 === p325-text-11
+# row: 2. Table 1 specifies the values of LGD S and H c applicable in the
 md:2. Table 1 specifies the values of $LGD_{S}$ and $H_{c}$ applicable in the
 
 === p325-text-12
+# row: for currency mismatch (H fx ) shall be the same as the one that applies
 md:for currency mismatch ($H_{fx}$) shall be the same as the one that applies
 
 === p326-text-1
+# row: the unsecured exposure (E U ) by the adjusted value of the collateral (E S )
 md:the unsecured exposure ($E_{U}$) by the adjusted value of the collateral ($E_{S}$)
 
 === p326-text-2
+# row: E S across all funded credit protection types shall be capped at the value
 md:$E_{S}$ across all funded credit protection types shall be capped at the value
 
 === p326-text-3
+# row: of E·(1+H E ), resulting in the following formula:
 md:of $E \cdot ( 1 + H_{E}$), resulting in the following formula:
 
 === p326-text-4
+# row: LGD S,i = the LGD applicable to FCP i, as specified in Article 230(2);
 md:$LGD_{S , i}$ = the LGD applicable to FCP i, as specified in Article 230(2);
 
 === p326-text-5
+# row: E S,i = the current value of FCP i received after the application of
 md:$E_{S , i}$ = the current value of FCP i received after the application of
 
 === p326-text-6
+# row: the volatility adjustment applicable for the type of FCP (H c )
 md:the volatility adjustment applicable for the type of FCP ($H_{c}$)
 
 === p328-text-1
+# row: G* = the amount of credit protection adjusted for foreign exchange
 md:$G^{*}$ = the amount of credit protection adjusted for foreign exchange
 
 === p328-text-2
+# row: G = the nominal amount of the credit protection;
 md:$G$ = the nominal amount of the credit protection;
 
 === p328-text-3
+# row: H fx = the volatility adjustment for any currency mismatch between the
 md:$H_{fx}$ = the volatility adjustment for any currency mismatch between the
 
 === p328-text-4
+# row: Where there is no currency mismatch H fx is equal to zero.
 md:Where there is no currency mismatch $H_{fx}$ is equal to zero.
 
 === p329-text-1
+# row: max {0, E – G A}·r+G A · g
 \max \{ 0 , E - G_{A} \} \cdot r + G_{A} \cdot g
 
 === p329-text-2
+# row: E = the exposure value calculated in accordance with Article 111;
 md:$E$ = the exposure value calculated in accordance with Article 111;
 
 === p329-text-3
+# row: G A = the amount of credit protection adjusted for foreign exchange
 md:$G_{A}$ = the amount of credit protection adjusted for foreign exchange
 
 === p329-text-4
+# row: r = the risk weight of exposures to the obligor as specified in
 md:$r$ = the risk weight of exposures to the obligor as specified in
 
 === p329-text-5
+# row: g = the risk weight applicable to a direct exposure to the protection
 md:$g$ = the risk weight applicable to a direct exposure to the protection
 
 === p329-text-6
+# row: 2. Where the protected amount (G A ) is less than the exposure (E),
 md:2. Where the protected amount ($G_{A}$) is less than the exposure (E),
 
 === p330-text-1
+# row: max {0, E – G A}·r+G A · g
 \max \{ 0 , E - G_{A} \} \cdot r + G_{A} \cdot g
 
 === p330-text-2
+# row: E = the exposure value determined in accordance with Chapter 3,
 md:$E$ = the exposure value determined in accordance with Chapter 3,
 
 === p330-text-3
+# row: G A = the amount of credit protection adjusted for foreign exchange
 md:$G_{A}$ = the amount of credit protection adjusted for foreign exchange
 
 === p330-text-4
+# row: r = the risk weight of exposures to the obligor as specified in
 md:$r$ = the risk weight of exposures to the obligor as specified in
 
 === p330-text-5
+# row: g = the risk weight applicable to a direct exposure to the protection
 md:$g$ = the risk weight applicable to a direct exposure to the protection
 
 === p330-text-6
+# row: 2. Where the amount of credit protection (G A ) is less than the
 md:2. Where the amount of credit protection ($G_{A}$) is less than the
 
 === p331-text-1
+# row: and the adjusted value of the unfunded credit protection (G A ).
 md:and the adjusted value of the unfunded credit protection ($G_{A}$).
 
 === p332-text-1
+# row: 3. For the purposes of this Article, (G A ) is the amount of credit
 md:3. For the purposes of this Article, ($G_{A}$) is the amount of credit
 
 === p332-text-2
+# row: protection (G A ), calculated in accordance with Article 235a(1). The
 md:protection ($G_{A}$), calculated in accordance with Article 235a(1). The
 
 === p334-text-1
+# row: C VA = the volatility adjusted value of the collateral as specified in
 md:$C_{VA}$ = the volatility adjusted value of the collateral as specified in
 
 === p335-text-1
+# row: t = the number of years remaining to the maturity date of the credit
 md:$t$ = the number of years remaining to the maturity date of the credit
 
 === p335-text-2
+# row: T = the number of years remaining to the maturity date of the
 md:$T$ = the number of years remaining to the maturity date of the
 
 === p335-text-3
+# row: t* = 0,25.
 md:$t^{*} = 0{,}25$.
 
 === p335-text-4
+# row: Institutions shall use C VAM as C VA further adjusted for maturity
 md:Institutions shall use $C_{VAM}$ as $C_{VA}$ further adjusted for maturity
 
 === p335-text-5
+# row: G A = G* adjusted for any maturity mismatch;
 md:$G_{A}$ = G* adjusted for any maturity mismatch;
 
 === p335-text-6
+# row: G* = the amount of the protection adjusted for any currency
 md:$G^{*}$ = the amount of the protection adjusted for any currency
 
 === p335-text-7
+# row: t = is the number of years remaining to the maturity date of the
 md:$t$ = is the number of years remaining to the maturity date of the
 
 === p335-text-8
+# row: T = is the number of years remaining to the maturity date of the
 md:$T$ = is the number of years remaining to the maturity date of the
 
 === p335-text-9
+# row: t* = 0,25.
 md:$t^{*} = 0{,}25$.
 
 === p335-text-10
+# row: Institutions shall use G A as the value of the protection for the purposes
 md:Institutions shall use $G_{A}$ as the value of the protection for the purposes
 
 === p350-text-1
+# row: ination of the transaction. The value of K IRB or K SA , respectively,
 md:ination of the transaction. The value of $K_{IRB}$ or $K_{SA}$, respectively,
 
 === p352-text-1
+# row: RW* = risk-weighted exposure amounts for the purposes of
 md:$RW^{*}$ = risk-weighted exposure amounts for the purposes of
 
 === p352-text-2
+# row: RW Ass = risk-weighted exposure amounts for the underlying
 md:$RW_{\text{Ass}}$ = risk-weighted exposure amounts for the underlying
 
 === p353-text-1
+# row: RW SP = risk-weighted exposure amounts calculated under
 md:$RW_{SP}$ = risk-weighted exposure amounts calculated under
 
 === p353-text-2
+# row: T = maturity of the underlying exposures, expressed in years;
 md:$T$ = maturity of the underlying exposures, expressed in years;
 
 === p353-text-3
+# row: t = maturity of credit protection, expressed in years;
 md:$t$ = maturity of credit protection, expressed in years;
 
 === p353-text-4
+# row: t* = 0,25
 md:$t^{*} = 0{,}25$
 
 === p355-text-1
+# row: Determination of K IRB and K SA
 md:Determination of $K_{IRB}$ and $K_{SA}$
 
 === p355-text-2
+# row: the institution shall calculate K IRB in accordance with paragraphs 2 to
 md:the institution shall calculate $K_{IRB}$ in accordance with paragraphs 2 to
 
 === p355-text-3
+# row: 2. Institutions shall determine K IRB by multiplying the risk-weighted
 md:2. Institutions shall determine $K_{IRB}$ by multiplying the risk-weighted
 
 === p355-text-4
+# row: divided by the exposure value of the underlying exposures. K IRB shall
 md:divided by the exposure value of the underlying exposures. $K_{IRB}$ shall
 
 === p355-text-5
+# row: 3. For K IRB calculation purposes, the risk-weighted exposure
 md:3. For $K_{IRB}$ calculation purposes, the risk-weighted exposure
 
 === p355-text-6
+# row: 4. Institutions may calculate K IRB in relation to the underlying
 md:4. Institutions may calculate $K_{IRB}$ in relation to the underlying
 
 === p355-text-7
+# row: 5. Institutions shall calculate K IRB separately for dilution risk in
 md:5. Institutions shall calculate $K_{IRB}$ separately for dilution risk in
 
 === p355-text-8
+# row: K IRB for dilution and credit risk into a single K IRB for the purposes of
 md:$K_{IRB}$ for dilution and credit risk into a single $K_{IRB}$ for the purposes of
 
 === p356-text-1
+# row: second subparagraph to combine the respective K IRB for dilution and
 md:second subparagraph to combine the respective $K_{IRB}$ for dilution and
 
 === p356-text-2
+# row: shall calculate K SA by multiplying the risk-weighted exposure amounts
 md:shall calculate $K_{SA}$ by multiplying the risk-weighted exposure amounts
 
 === p356-text-3
+# row: value of the underlying exposures. K SA shall be expressed in decimal
 md:value of the underlying exposures. $K_{SA}$ shall be expressed in decimal
 
 === p356-text-4
+# row: SSPE’s exposures from the pool of underlying exposures for K IRB or
 md:SSPE’s exposures from the pool of underlying exposures for $K_{IRB}$ or
 
 === p356-text-5
+# row: K SA calculation purposes if the risk from the SSPE’s exposures is
 md:$K_{SA}$ calculation purposes if the risk from the SSPE’s exposures is
 
 === p356-text-6
+# row: positions shall be included in the calculation of K IRB or K SA if the
 md:positions shall be included in the calculation of $K_{IRB}$ or $K_{SA}$ if the
 
 === p356-text-7
+# row: K IRB for dilution and credit risk where these risks are not treated in an
 md:$K_{IRB}$ for dilution and credit risk where these risks are not treated in an
 
 === p356-text-8
+# row: further specify the conditions to allow institutions to calculate K IRB
 md:further specify the conditions to allow institutions to calculate $K_{IRB}$
 
 === p356-text-9
+# row: (a) internal credit policy and models for calculating K IRB for
 md:(a) internal credit policy and models for calculating $K_{IRB}$ for
 
 === p358-text-1
+# row: Determination of tranche maturity (M T )
 md:Determination of tranche maturity ($M_{T}$)
 
 === p358-text-2
+# row: institutions may measure the maturity of a tranche (M T ) as either:
 md:institutions may measure the maturity of a tranche ($M_{T}$) as either:
 
 === p358-text-3
+# row: where CF t denotes all contractual payments (principal, interests and
 md:where $CF_{t}$ denotes all contractual payments (principal, interests and
 
 === p358-text-4
+# row: where M L is the final legal maturity of the tranche.
 md:where $M_{L}$ is the final legal maturity of the tranche.
 
 === p358-text-5
+# row: maturity (M T ) shall be subject in all cases to a floor of 1 year and a cap
 md:maturity ($M_{T}$) shall be subject in all cases to a floor of 1 year and a cap
 
 === p359-text-1
+# row: that, in the latter case, the institution is able to calculate K IRB in
 md:that, in the latter case, the institution is able to calculate $K_{IRB}$ in
 
 === p359-text-2
+# row: calculate K IRB ; and
 md:calculate $K_{IRB}$; and
 
 === p359-text-3
+# row: highly dependent on risk drivers not reflected in K IRB ; or
 md:highly dependent on risk drivers not reflected in $K_{IRB}$; or
 
 === p360-text-1
+# row: K IRB is the capital charge of the pool of underlying exposures as
 md:$K_{IRB}$ is the capital charge of the pool of underlying exposures as
 
 === p360-text-2
+# row: a = – (1/(p * K IRB ))
 a = - ( 1 / ( p * K_{IRB} ) )
 
 === p360-text-3
+# row: u=D–K IRB
 u = D - K_{IRB}
 
 === p360-text-4
+# row: l = max (A – K IRB ; 0)
 l = \max ( A - K_{IRB} ; 0 )
 
 === p360-text-5
+# row: M T is the maturity of the tranche as determined in accordance with
 md:$M_{T}$ is the maturity of the tranche as determined in accordance with
 
 === p360-text-6
+# row: sponding input parameters N, K IRB and LGD) shall be estimated.
 md:sponding input parameters N, $K_{IRB}$ and LGD) shall be estimated.
 
 === p361-text-1
+# row: where EAD i represents the exposure value associated with the ith
 md:where $EAD_{i}$ represents the exposure value associated with the ith
 
 === p361-text-2
+# row: where LGD i represents the average LGD associated with all exposures
 md:where $LGD_{i}$ represents the average LGD associated with all exposures
 
 === p361-text-3
+# row: (C 1 ) is no more than 3 %, institutions may use the following simplified
 md:($C_{1}$) is no more than 3 %, institutions may use the following simplified
 
 === p361-text-4
+# row: LGD = 0,50
 md:$LGD = 0{,}50$
 
 === p361-text-5
+# row: C m denotes the share of the pool corresponding to the sum of the
 md:$C_{m}$ denotes the share of the pool corresponding to the sum of the
 
 === p362-text-1
+# row: If only C 1 is available and this amount is no more than 0,03, then the
 md:If only $C_{1}$ is available and this amount is no more than 0,03, then the
 
 === p362-text-2
+# row: institution may set LGD as 0,50 and N as 1/C 1 .
 md:institution may set LGD as 0,50 and N as $1 / C_{1}$.
 
 === p362-text-3
+# row: is able to calculate K IRB on at least 95 % of the underlying exposure
 md:is able to calculate $K_{IRB}$ on at least 95 % of the underlying exposure
 
 === p362-text-4
+# row: which the institution can calculate K IRB over the exposure amount of
 md:which the institution can calculate $K_{IRB}$ over the exposure amount of
 
 === p363-text-1
+# row: K A is a parameter calculated in accordance with paragraph 2;
 md:$K_{A}$ is a parameter calculated in accordance with paragraph 2;
 
 === p363-text-2
+# row: a = – (1/(p · K A ))
 a = - ( 1 / ( p \cdot K_{A} ) )
 
 === p363-text-3
+# row: u=D–K A
 u = D - K_{A}
 
 === p363-text-4
+# row: l = max (A – K A ; 0)
 l = \max ( A - K_{A} ; 0 )
 
 === p363-text-5
+# row: p = 1 for a securitisation exposure that is not a re-securitisation
 md:$p$ = 1 for a securitisation exposure that is not a re-securitisation
 
 === p363-text-6
+# row: 2. For the purposes of paragraph 1, K A shall be calculated as
 md:2. For the purposes of paragraph 1, $K_{A}$ shall be calculated as
 
 === p363-text-7
+# row: K SA is the capital charge of the underlying pool as defined in
 md:$K_{SA}$ is the capital charge of the underlying pool as defined in
 
 === p363-text-8
+# row: W = ratio of:
 md:$W$ = ratio of:
 
 === p363-text-9
+# row: SEC-SA subject to the following adjustment in the calculation K A :
 md:SEC-SA subject to the following adjustment in the calculation $K_{A}$:
 
 === p364-text-1
+# row: p = 0,5
 md:$p = 0{,}5$
 
 === p364-text-2
+# row: shall apply, adjusted as applicable for tranche maturity (M T ) in
 md:shall apply, adjusted as applicable for tranche maturity ($M_{T}$) in
 
 === p365-text-1
+# row: T = tranche thickness measured as D – A
 md:$T$ = tranche thickness measured as $D - A$
 
 === p367-text-1
+# row: with Table 4, adjusted for tranche maturity (M T ) in accordance with
 md:with Table 4, adjusted for tranche maturity ($M_{T}$) in accordance with
 
 === p372-text-1
+# row: 2. K SA for the underlying securitisation exposures shall be calculated
 md:2. $K_{SA}$ for the underlying securitisation exposures shall be calculated
 
 === p372-text-2
+# row: securitisation tranches and other types of assets, the K A parameter
 md:securitisation tranches and other types of assets, the $K_{A}$ parameter
 
 === p372-text-3
+# row: K A calculated individually for each subset of exposures.
 md:$K_{A}$ calculated individually for each subset of exposures.
 
 === p373-text-1
+# row: CR max = the maximum capital requirement in the case of a qual­
 md:$CR_{\max}$ = the maximum capital requirement in the case of a qual­
 
 === p373-text-2
+# row: RWEA IRB = the sum of risk-weighted exposure amounts of the
 md:$RWEA_{IRB}$ = the sum of risk-weighted exposure amounts of the
 
 === p373-text-3
+# row: EL IRB = the sum of expected loss amounts of the underlying
 md:$EL_{IRB}$ = the sum of expected loss amounts of the underlying
 
 === p373-text-4
+# row: NRPPD = the non-refundable purchase price discount;
 md:$NRPPD$ = the non-refundable purchase price discount;
 
 === p373-text-5
+# row: EV IRB = the sum of exposure values of the underlying exposures
 md:$EV_{IRB}$ = the sum of exposure values of the underlying exposures
 
 === p373-text-6
+# row: EV Pool = the sum of exposure values of all underlying exposures
 md:$EV_{\text{Pool}}$ = the sum of exposure values of all underlying exposures
 
 === p373-text-7
+# row: SCRA IRB = for originator institutions, the specific credit risk
 md:$SCRA_{IRB}$ = for originator institutions, the specific credit risk
 
 === p374-text-1
+# row: RWEA SA = the sum of risk-weighted exposure amounts of the
 md:$RWEA_{SA}$ = the sum of risk-weighted exposure amounts of the
 
 === p374-text-2
+# row: RW max = the risk weight, before applying the floor, applicable to a
 md:$RW_{\max}$ = the risk weight, before applying the floor, applicable to a
 
 === p374-text-3
+# row: RWEA IRB = the sum of risk-weighted exposure amounts of the
 md:$RWEA_{IRB}$ = the sum of risk-weighted exposure amounts of the
 
 === p374-text-4
+# row: RWEA SA = the sum of risk-weighted exposure amounts of the
 md:$RWEA_{SA}$ = the sum of risk-weighted exposure amounts of the
 
 === p374-text-5
+# row: EL IRB = the sum of expected loss amounts of the underlying
 md:$EL_{IRB}$ = the sum of expected loss amounts of the underlying
 
 === p374-text-6
+# row: NRPPD = the non-refundable purchase price discount;
 md:$NRPPD$ = the non-refundable purchase price discount;
 
 === p374-text-7
+# row: EV IRB = the sum of exposure values of the underlying exposures
 md:$EV_{IRB}$ = the sum of exposure values of the underlying exposures
 
 === p374-text-8
+# row: EV pool = the sum of exposure values of all underlying exposures
 md:$EV_{\text{pool}}$ = the sum of exposure values of all underlying exposures
 
 === p374-text-9
+# row: EV SA = the sum of exposure values of the underlying exposures
 md:$EV_{SA}$ = the sum of exposure values of the underlying exposures
 
 === p374-text-10
+# row: SCRA IRB = the specific credit risk adjustments made by the orig­
 md:$SCRA_{IRB}$ = the specific credit risk adjustments made by the orig­
 
 === p387-text-1
+# row: Exposure value = α · (RC + PFE)
 \text{Exposure value} = \alpha \cdot ( RC + PFE )
 
 === p387-text-2
+# row: RC = the replacement cost calculated in accordance with Article 275;
 md:$RC$ = the replacement cost calculated in accordance with Article 275;
 
 === p388-text-1
+# row: PFE = the potential future exposure calculated in accordance with
 md:$PFE$ = the potential future exposure calculated in accordance with
 
 === p388-text-2
+# row: α = 1,4.
 md:$\alpha = 1{,}4$.
 
 === p390-text-1
+# row: RC = max{CMV – NICA, 0}
 md:$RC = \max \{ CMV - NICA , 0 \}$
 
 === p390-text-2
+# row: RC = max{CMV – VM – NICA, TH + MTA – NICA, 0}
 md:$RC = \max \{ CMV - VM - NICA , TH + MTA - NICA , 0 \}$
 
 === p390-text-3
+# row: RC = the replacement cost;
 md:$RC$ = the replacement cost;
 
 === p390-text-4
+# row: VM = the volatility-adjusted value of the net variation margin
 md:$VM$ = the volatility-adjusted value of the net variation margin
 
 === p390-text-5
+# row: TH = the margin threshold applicable to the netting set under the
 md:$TH$ = the margin threshold applicable to the netting set under the
 
 === p390-text-6
+# row: MTA = the minimum transfer amount applicable to the netting set
 md:$MTA$ = the minimum transfer amount applicable to the netting set
 
 === p390-text-7
+# row: RC = the replacement cost;
 md:$RC$ = the replacement cost;
 
 === p390-text-8
+# row: i = the index that denotes the netting sets that are subject to
 md:$i$ = the index that denotes the netting sets that are subject to
 
 === p390-text-9
+# row: CMV i = the CMV of netting set i;
 md:$CMV_{i}$ = the CMV of netting set i;
 
 === p390-text-10
+# row: VM MA = the sum of the volatility-adjusted value of collateral
 md:$VM_{MA}$ = the sum of the volatility-adjusted value of collateral
 
 === p390-text-11
+# row: NICA MA = the sum of the volatility-adjusted value of collateral
 md:$NICA_{MA}$ = the sum of the volatility-adjusted value of collateral
 
 === p390-text-12
+# row: sets other than VM MA .
 md:sets other than $VM_{MA}$.
 
 === p391-text-1
+# row: For the purposes of the first subparagraph, NICA MA may be calculated
 md:For the purposes of the first subparagraph, $NICA_{MA}$ may be calculated
 
 === p391-text-2
+# row: collateral amounts of VM, VM MA , NICA and NICA MA , by applying all
 md:collateral amounts of VM, $VM_{MA}$, NICA and $NICA_{MA}$, by applying all
 
 === p391-text-3
+# row: (f) the same collateral item shall not be included in both VM MA and
 md:(f) the same collateral item shall not be included in both $VM_{MA}$ and
 
 === p391-text-4
+# row: NICA MA at the same time;
 md:$NICA_{MA}$ at the same time;
 
 === p391-text-5
+# row: NICA MA .
 md:$NICA_{MA}$.
 
 === p391-text-6
+# row: C VA = C · (1 + H C + H fx )
 C_{VA} = C \cdot ( 1 + H_{C} + H_{fx} )
 
 === p391-text-7
+# row: C VA = the volatility-adjusted value of collateral posted; and
 md:$C_{VA}$ = the volatility-adjusted value of collateral posted; and
 
 === p391-text-8
+# row: C = the collateral;
 md:$C$ = the collateral;
 
 === p391-text-9
+# row: H c and H fx are defined in accordance with Article 223(2).
 md:$H_{c}$ and $H_{fx}$ are defined in accordance with Article 223(2).
 
 === p395-text-1
+# row: PFE = the potential future exposure;
 md:$PFE$ = the potential future exposure;
 
 === p395-text-2
+# row: a = the index that denotes the risk categories included in the
 md:$a$ = the index that denotes the risk categories included in the
 
 === p395-text-3
+# row: AddOn ^(a) = the add-on for risk category a calculated in accordance
 md:$AddOn^{( a )}$ = the add-on for risk category a calculated in accordance
 
 === p395-text-4
+# row: Floor m = 5 %;
 \text{Floor}_{m} = 5 \% ;
 
 === p396-text-1
+# row: y = 2 · (1 – Floor m)·Σ a AddOn ^(a)
 y = 2 \cdot (1 - Floor_{m}) \cdot \sum_{a} AddOn^{(a)}
 
 === p396-text-2
+# row: NICA i = the net independent collateral amount calculated only for
 md:$NICA_{i}$ = the net independent collateral amount calculated only for
 
 === p396-text-3
+# row: transactions that are included in netting set i. NICA i shall
 md:transactions that are included in netting set i. $NICA_{i}$ shall
 
 === p396-text-4
+# row: RiskPosition = δ · AdjNot · MF
 RiskPosition = \delta \cdot AdjNot \cdot MF
 
 === p396-text-5
+# row: δ = the supervisory delta of the transaction calculated in
 md:$\delta$ = the supervisory delta of the transaction calculated in
 
 === p396-text-6
+# row: AdjNot = the adjusted notional amount of the transaction calculated in
 md:$AdjNot$ = the adjusted notional amount of the transaction calculated in
 
 === p396-text-7
+# row: MF = the maturity factor of the transaction calculated in
 md:$MF$ = the maturity factor of the transaction calculated in
 
 === p396-text-8
+# row: δ = the supervisory delta;
 md:$\delta$ = the supervisory delta;
 
 === p397-text-4
+# row: N(x) = the cumulative distribution function for a standard
 md:$N ( x )$ = the cumulative distribution function for a standard
 
 === p397-text-5
+# row: P = the spot or forward price of the underlying instrument
 md:$P$ = the spot or forward price of the underlying instrument
 
 === p397-text-6
+# row: K = the strike price of the option;
 md:$K$ = the strike price of the option;
 
 === p397-text-7
+# row: T = the period between the expiry date of the option (T exp )
 md:$T$ = the period between the expiry date of the option ($T_{\exp}$)
 
 === p397-text-8
+# row: exercised at one future date only, T exp is equal to that
 md:exercised at one future date only, $T_{\exp}$ is equal to that
 
 === p397-text-9
+# row: future dates, T exp is equal to the latest of those dates;
 md:future dates, $T_{\exp}$ is equal to the latest of those dates;
 
 === p397-text-10
+# row: σ = the supervisory volatility of the option determined in
 md:$\sigma$ = the supervisory volatility of the option determined in
 
 === p398-text-1
+# row: A = the attachment point of the tranche; for a nth-to-default credit
 md:$A$ = the attachment point of the tranche; for a nth-to-default credit
 
 === p398-text-2
+# row: A = (n – 1)/k; and
 md:$A = ( n - 1 ) / k ; \text{and}$
 
 === p398-text-3
+# row: D = the detachment point of the tranche; for a nth-to-default credit
 md:$D$ = the detachment point of the tranche; for a nth-to-default credit
 
 === p399-text-1
+# row: R = the supervisory discount rate; R = 5 %;
 md:$R$ = the supervisory discount rate; R = 5 %;
 
 === p399-text-2
+# row: S = the period between the start date of a trans­
 md:$S$ = the period between the start date of a trans­
 
 === p399-text-3
+# row: E = the period between the end date of a trans­
 md:$E$ = the period between the end date of a trans­
 
 === p399-text-4
+# row: OneBusinessYear = one year expressed in business days using
 md:$OneBusinessYear$ = one year expressed in business days using
 
 === p402-text-1
+# row: MF = the maturity factor;
 md:$MF$ = the maturity factor;
 
 === p402-text-2
+# row: M = the remaining maturity of the transaction
 md:$M$ = the remaining maturity of the transaction
 
 === p402-text-3
+# row: OneBusinessYear = one year expressed in business days using
 md:$OneBusinessYear$ = one year expressed in business days using
 
 === p403-text-1
+# row: MF = the maturity factor;
 md:$MF$ = the maturity factor;
 
 === p403-text-2
+# row: MPOR = the margin period of risk of the netting set
 md:$MPOR$ = the margin period of risk of the netting set
 
 === p403-text-3
+# row: OneBusinessYear = one year expressed in business days using
 md:$OneBusinessYear$ = one year expressed in business days using
 
 === p403-text-4
+# row: AddOn ^IR = the interest rate risk category add-on;
 md:$AddOn^{IR}$ = the interest rate risk category add-on;
 
 === p404-text-1
+# row: j = the index that denotes all the interest rate risk hedging
 md:$j$ = the index that denotes all the interest rate risk hedging
 
 === p404-text-2
+# row: AddOn ^IRj = the interest rate risk category add-on for hedging set j
 md:$AddOn^{IR}_{j}$ = the interest rate risk category add-on for hedging set j
 
 === p404-text-3
+# row: є j = the hedging set supervisory factor coefficient of hedging
 md:$\epsilon_{j}$ = the hedging set supervisory factor coefficient of hedging
 
 === p404-text-4
+# row: SF ^IR = the supervisory factor for the interest rate risk category
 md:$SF^{IR}$ = the supervisory factor for the interest rate risk category
 
 === p404-text-5
+# row: EffNot ^IRj = the effective notional amount of hedging set j calculated
 md:$EffNot^{IR}_{j}$ = the effective notional amount of hedging set j calculated
 
 === p404-text-6
+# row: EffNot ^IRj = the effective notional amount of hedging set j; and
 md:$EffNot^{IR}_{j}$ = the effective notional amount of hedging set j; and
 
 === p404-text-7
+# row: D j,k = the effective notional amount of bucket k of hedging set j
 md:$D_{j , k}$ = the effective notional amount of bucket k of hedging set j
 
 === p404-text-8
+# row: l = the index that denotes the risk position.
 md:$l$ = the index that denotes the risk position.
 
 === p405-text-1
+# row: AddOn ^FX = the foreign exchange risk category add on;
 md:$AddOn^{FX}$ = the foreign exchange risk category add on;
 
 === p405-text-2
+# row: j = the index that denotes the foreign exchange risk
 md:$j$ = the index that denotes the foreign exchange risk
 
 === p405-text-3
+# row: AddOn ^FXj = the foreign exchange risk category add-on for
 md:$AddOn^{FX}_{j}$ = the foreign exchange risk category add-on for
 
 === p405-text-4
+# row: є j = the hedging set supervisory factor coefficient of hedging
 md:$\epsilon_{j}$ = the hedging set supervisory factor coefficient of hedging
 
 === p405-text-5
+# row: SF ^FX = the supervisory factor for the foreign exchange risk
 md:$SF^{FX}$ = the supervisory factor for the foreign exchange risk
 
 === p405-text-6
+# row: EffNot ^FXj = the effective notional amount of hedging set j calculated
 md:$EffNot^{FX}_{j}$ = the effective notional amount of hedging set j calculated
 
 === p405-text-7
+# row: l = the index that denotes the risk position.
 md:$l$ = the index that denotes the risk position.
 
 === p406-text-1
+# row: AddOn ^Credit = credit risk category add-on;
 md:$AddOn^{\text{Credit}}$ = credit risk category add-on;
 
 === p406-text-2
+# row: j = the index that denotes all the credit risk hedging sets
 md:$j$ = the index that denotes all the credit risk hedging sets
 
 === p406-text-3
+# row: AddOn ^Creditj = the credit risk category add-on for hedging set j
 md:$AddOn^{\text{Credit}}_{j}$ = the credit risk category add-on for hedging set j
 
 === p406-text-4
+# row: AddOn ^Creditj = the credit risk category add-on for hedging set j;
 md:$AddOn^{\text{Credit}}_{j}$ = the credit risk category add-on for hedging set j;
 
 === p406-text-5
+# row: є j = the hedging set supervisory factor coefficient of
 md:$\epsilon_{j}$ = the hedging set supervisory factor coefficient of
 
 === p406-text-6
+# row: k = the index that denotes the credit reference entities of
 md:$k$ = the index that denotes the credit reference entities of
 
 === p407-text-1
+# row: ρ ^Creditk = the correlation factor of the credit reference entity
 md:$\rho^{\text{Credit}}_{k}$ = the correlation factor of the credit reference entity
 
 === p407-text-2
+# row: AddOn(Entity k ) = the add-on for the credit reference entity k
 md:$AddOn ( \text{Entity}_{k} )$ = the add-on for the credit reference entity k
 
 === p407-text-3
+# row: EffNot ^Creditk = the effective notional amount of the credit reference
 md:$EffNot^{\text{Credit}}_{k}$ = the effective notional amount of the credit reference
 
 === p407-text-4
+# row: l = the index that denotes the risk position; and
 md:$l$ = the index that denotes the risk position; and
 
 === p409-text-1
+# row: AddOn ^Equity = the equity risk category add-on;
 md:$AddOn^{\text{Equity}}$ = the equity risk category add-on;
 
 === p409-text-2
+# row: j = the index that denotes all the equity risk hedging sets
 md:$j$ = the index that denotes all the equity risk hedging sets
 
 === p409-text-3
+# row: AddOn ^Equity
 md:$AddOn^{\text{Equity}}$
 
 === p409-text-4
+# row: j calculated in accordance with paragraph 3.
 md:calculated in accordance with paragraph 3.
 
 === p409-text-5
+# row: AddOn ^Equityj = the equity risk category add-on for hedging set j;
 md:$AddOn^{\text{Equity}}_{j}$ = the equity risk category add-on for hedging set j;
 
 === p409-text-6
+# row: є j = the hedging set supervisory factor coefficient of
 md:$\epsilon_{j}$ = the hedging set supervisory factor coefficient of
 
 === p409-text-7
+# row: k = the index that denotes the equity reference entities
 md:$k$ = the index that denotes the equity reference entities
 
 === p409-text-8
+# row: ρ ^Equityk = the correlation factor of the equity reference entity
 md:$\rho^{\text{Equity}}_{k}$ = the correlation factor of the equity reference entity
 
 === p409-text-9
+# row: AddOn(Entity k ) = the add-on for the equity reference entity k
 md:$AddOn ( \text{Entity}_{k} )$ = the add-on for the equity reference entity k
 
 === p409-text-10
+# row: AddOn(Entity k ) = the add-on for the equity reference entity k;
 md:$AddOn ( \text{Entity}_{k} )$ = the add-on for the equity reference entity k;
 
 === p410-text-1
+# row: SF ^Equityk = the supervisory factor applicable to the equity
 md:$SF^{\text{Equity}}_{k}$ = the supervisory factor applicable to the equity
 
 === p410-text-2
+# row: EffNot ^Equityk = the effective notional amount of the equity reference
 md:$EffNot^{\text{Equity}}_{k}$ = the effective notional amount of the equity reference
 
 === p410-text-3
+# row: l = the index that denotes the risk position.
 md:$l$ = the index that denotes the risk position.
 
 === p410-text-4
+# row: AddOn ^Com = the commodity risk category add-on;
 md:$AddOn^{\text{Com}}$ = the commodity risk category add-on;
 
 === p410-text-5
+# row: j = the index that denotes the commodity hedging sets
 md:$j$ = the index that denotes the commodity hedging sets
 
 === p410-text-6
+# row: AddOn ^Comj = the commodity risk category add-on for hedging set j
 md:$AddOn^{\text{Com}}_{j}$ = the commodity risk category add-on for hedging set j
 
 === p411-text-1
+# row: AddOn ^Comj = the commodity risk category add-on for hedging
 md:$AddOn^{\text{Com}}_{j}$ = the commodity risk category add-on for hedging
 
 === p411-text-2
+# row: є j = the hedging set supervisory factor coefficient of
 md:$\epsilon_{j}$ = the hedging set supervisory factor coefficient of
 
 === p411-text-3
+# row: ρ ^Com = the correlation factor of the commodity risk
 md:$\rho^{\text{Com}}$ = the correlation factor of the commodity risk
 
 === p411-text-4
+# row: k = the index that denotes the commodity reference
 md:$k$ = the index that denotes the commodity reference
 
 === p411-text-5
+# row: EffNot ^Comk = the effective notional amount of the commodity
 md:$EffNot^{\text{Com}}_{k}$ = the effective notional amount of the commodity
 
 === p411-text-6
+# row: l = the index that denotes the risk position.
 md:$l$ = the index that denotes the risk position.
 
 === p412-text-1
+# row: AddOn ^Other = the other risks category add-on;
 md:$AddOn^{\text{Other}}$ = the other risks category add-on;
 
 === p412-text-2
+# row: є j = the index that denotes the other risk hedging sets estab­
 md:$\epsilon_{j}$ = the index that denotes the other risk hedging sets estab­
 
 === p412-text-3
+# row: AddOn ^Otherj = the other risks category add-on for hedging set j
 md:$AddOn^{\text{Other}}_{j}$ = the other risks category add-on for hedging set j
 
 === p412-text-4
+# row: AddOn ^Otherj = the other risks category add-on for hedging set j;
 md:$AddOn^{\text{Other}}_{j}$ = the other risks category add-on for hedging set j;
 
 === p412-text-5
+# row: є j = the hedging set supervisory factor coefficient of
 md:$\epsilon_{j}$ = the hedging set supervisory factor coefficient of
 
 === p412-text-6
+# row: SF ^Other = the supervisory factor for the other risk category with a
 md:$SF^{\text{Other}}$ = the supervisory factor for the other risk category with a
 
 === p412-text-7
+# row: EffNot ^Otherj = the effective notional amount of hedging set j calculated
 md:$EffNot^{\text{Other}}_{j}$ = the effective notional amount of hedging set j calculated
 
 === p412-text-8
+# row: l = the index that denotes the risk position.
 md:$l$ = the index that denotes the risk position.
 
 === p413-text-1
+# row: RC = max{CMV, 0}
 md:$RC = \max \{ CMV , 0 \}$
 
 === p413-text-2
+# row: RC = the replacement cost; and
 md:$RC$ = the replacement cost; and
 
 === p413-text-3
+# row: CMV = the current market value.
 md:$CMV$ = the current market value.
 
 === p413-text-4
+# row: RC = TH + MTA
 md:$RC = TH + MTA$
 
 === p413-text-5
+# row: RC = the replacement cost;
 md:$RC$ = the replacement cost;
 
 === p413-text-6
+# row: TH = the margin threshold applicable to the netting set under
 md:$TH$ = the margin threshold applicable to the netting set under
 
 === p413-text-7
+# row: MTA = the minimum transfer amount applicable to the netting set
 md:$MTA$ = the minimum transfer amount applicable to the netting set
 
 === p413-text-8
+# row: PFE = the potential future exposure; and
 md:$PFE$ = the potential future exposure; and
 
 === p413-text-9
+# row: AddOn ^(a) = the add-on for risk category a;
 md:$AddOn^{( a )}$ = the add-on for risk category a;
 
 === p414-text-1
+# row: δ = the supervisory delta;
 md:$\delta$ = the supervisory delta;
 
 === p414-text-3
+# row: E = the period between the end date of a transaction and the
 md:$E$ = the period between the end date of a transaction and the
 
 === p414-text-4
+# row: S = the period between the start date of a transaction and the
 md:$S$ = the period between the start date of a transaction and the
 
 === p414-text-5
+# row: EffNot ^IRj = the effective notional amount of hedging set j; and
 md:$EffNot^{IR}_{j}$ = the effective notional amount of hedging set j; and
 
 === p414-text-6
+# row: D j,k = the effective notional amount of bucket k of hedging
 md:$D_{j , k}$ = the effective notional amount of bucket k of hedging
 
 === p414-text-7
+# row: AddOn ^Creditj = the credit risk category add-on for hedging set
 md:$AddOn^{\text{Credit}}_{j}$ = the credit risk category add-on for hedging set
 
 === p414-text-8
+# row: AddOn(Entity k ) = the add-on for the credit reference entity k;
 md:$AddOn ( \text{Entity}_{k} )$ = the add-on for the credit reference entity k;
 
 === p415-text-1
+# row: AddOn ^Equityj = the equity risk category add-on for hedging set
 md:$AddOn^{\text{Equity}}_{j}$ = the equity risk category add-on for hedging set
 
 === p415-text-2
+# row: AddOn(Entity k ) = the add-on for the credit reference entity k;
 md:$AddOn ( \text{Entity}_{k} )$ = the add-on for the credit reference entity k;
 
 === p415-text-3
+# row: AddOn ^Comj = the commodity risk category add-on for
 md:$AddOn^{\text{Com}}_{j}$ = the commodity risk category add-on for
 
 === p416-text-1
+# row: RC = TH + MTA
 md:$RC = TH + MTA$
 
 === p416-text-2
+# row: RC = the replacement cost;
 md:$RC$ = the replacement cost;
 
 === p416-text-3
+# row: TH = the margin threshold applicable to the netting set under
 md:$TH$ = the margin threshold applicable to the netting set under
 
 === p416-text-4
+# row: MTA = the minimum transfer amount applicable to the netting set
 md:$MTA$ = the minimum transfer amount applicable to the netting set
 
 === p416-text-5
+# row: RC = max{CMV, 0}
 md:$RC = \max \{ CMV , 0 \}$
 
 === p416-text-6
+# row: RC = the replacement cost; and
 md:$RC$ = the replacement cost; and
 
 === p416-text-7
+# row: CMV = the current market value.
 md:$CMV$ = the current market value.
 
 === p419-text-1
+# row: Exposure value = α · Effective EPE
 \text{Exposure value} = \alpha \cdot \text{Effective} EPE
 
 === p419-text-2
+# row: α = 1.4, unless competent authorities require a higher α or permit
 md:$\alpha$ = 1.4, unless competent authorities require a higher α or permit
 
 === p419-text-3
+# row: the current date is denoted as t 0 ;
 md:the current date is denoted as $t_{0}$;
 
 === p419-text-4
+# row: Effective EE t0 equals current exposure.
 md:Effective $EE_{t 0}$ equals current exposure.
 
 === p422-text-1
+# row: Margin Period of Risk =F+N – 1
 \text{Margin Period of Risk} = F + N - 1
 
 === p447-text-1
+# row: K i = the own funds requirement;
 md:$K_{i}$ = the own funds requirement;
 
 === p448-text-1
+# row: i = the index denoting the clearing member;
 md:$i$ = the index denoting the clearing member;
 
 === p448-text-2
+# row: K CCP = the hypothetical capital of the QCCP communicated to the
 md:$K_{CCP}$ = the hypothetical capital of the QCCP communicated to the
 
 === p448-text-3
+# row: DF i = the pre-funded contribution;
 md:$DF_{i}$ = the pre-funded contribution;
 
 === p448-text-4
+# row: DF CCP = the pre-funded financial resources of the CCP
 md:$DF_{CCP}$ = the pre-funded financial resources of the CCP
 
 === p448-text-5
+# row: DF CM = the sum of pre-funded contributions of all clearing members
 md:$DF_{CM}$ = the sum of pre-funded contributions of all clearing members
 
 === p448-text-6
+# row: K = DF + UC
 md:$K = DF + UC$
 
 === p448-text-7
+# row: K = the own funds requirement;
 md:$K$ = the own funds requirement;
 
 === p448-text-8
+# row: DF = the pre-funded contributions to the default fund of a non-qual­
 md:$DF$ = the pre-funded contributions to the default fund of a non-qual­
 
 === p448-text-9
+# row: UC = the unfunded contributions to the default fund of a non-qual­
 md:$UC$ = the unfunded contributions to the default fund of a non-qual­
 
 === p450-text-1
+# row: BIC = the business indicator component;
 md:$BIC$ = the business indicator component;
 
 === p450-text-2
+# row: BI = the business indicator, expressed in billions of euro, calculated
 md:$BI$ = the business indicator, expressed in billions of euro, calculated
 
 === p450-text-3
+# row: BI = ILDC + SC + FC
 BI = ILDC + SC + FC
 
 === p450-text-4
+# row: BI = the business indicator, expressed in billions of euro;
 md:$BI$ = the business indicator, expressed in billions of euro;
 
 === p450-text-5
+# row: ILDC = the interest, leases and dividend component, expressed in
 md:$ILDC$ = the interest, leases and dividend component, expressed in
 
 === p450-text-6
+# row: SC = the services component, expressed in billions of euro and
 md:$SC$ = the services component, expressed in billions of euro and
 
 === p450-text-7
+# row: FC = the financial component, expressed in billions of euro and
 md:$FC$ = the financial component, expressed in billions of euro and
 
 === p451-text-1
+# row: ILDC = the interest, leases and dividend component;
 md:$ILDC$ = the interest, leases and dividend component;
 
 === p451-text-2
+# row: IC = the interest component, which is the institution’s interest
 md:$IC$ = the interest component, which is the institution’s interest
 
 === p451-text-3
+# row: AC = the asset component, which is the sum of the institution’s
 md:$AC$ = the asset component, which is the sum of the institution’s
 
 === p451-text-4
+# row: DC = the dividend component, which is the institution’s dividend
 md:$DC$ = the dividend component, which is the institution’s dividend
 
 === p452-text-1
+# row: SC = max(OI,OE) + max(FI,FE)
 SC = \max ( OI , OE ) + \max ( FI , FE )
 
 === p452-text-2
+# row: SC = the services component;
 md:$SC$ = the services component;
 
 === p452-text-3
+# row: OI = the other operating income, which is the annual average over
 md:$OI$ = the other operating income, which is the annual average over
 
 === p452-text-4
+# row: OE = the other operating expenses, which is the annual average over
 md:$OE$ = the other operating expenses, which is the annual average over
 
 === p452-text-5
+# row: FI = the fee and commission income component, which is the
 md:$FI$ = the fee and commission income component, which is the
 
 === p452-text-6
+# row: FE = the fee and commission expenses component, which is the
 md:$FE$ = the fee and commission expenses component, which is the
 
 === p453-text-1
+# row: FC = TC + BC
 FC = TC + BC
 
 === p453-text-2
+# row: FC = the financial component;
 md:$FC$ = the financial component;
 
 === p453-text-3
+# row: TC = the trading book component, which is the annual average of the
 md:$TC$ = the trading book component, which is the annual average of the
 
 === p453-text-4
+# row: BC = the banking book component, which is the annual average of
 md:$BC$ = the banking book component, which is the annual average of
 
 === p458-text-1
+# row: net loss = gross loss – recovery
 \text{net loss} = \text{gross loss} - \text{recovery}
 
 === p474-text-1
+# row: the same risk factor shall be netted, giving rise to net sensitivities (s k )
 md:the same risk factor shall be netted, giving rise to net sensitivities ($s_{k}$)
 
 === p474-text-2
+# row: WS k = RW k · s k
 WS_{k} = RW_{k} \cdot s_{k}
 
 === p474-text-3
+# row: WS k = the weighted sensitivities;
 md:$WS_{k}$ = the weighted sensitivities;
 
 === p474-text-4
+# row: RW k = the risk weights; and
 md:$RW_{k}$ = the risk weights; and
 
 === p474-text-5
+# row: s k = the risk factor.
 md:$s_{k}$ = the risk factor.
 
 === p474-text-6
+# row: lations for weighted sensitivities within the same bucket (ρ kl ), set out in
 md:lations for weighted sensitivities within the same bucket ($\rho_{kl}$), set out in
 
 === p474-text-7
+# row: K b = the bucket-specific sensitivity; and
 md:$K_{b}$ = the bucket-specific sensitivity; and
 
 === p474-text-8
+# row: WS = the weighted sensitivities.
 md:$WS$ = the weighted sensitivities.
 
 === p475-text-1
+# row: S b = Σ k WS k for all risk factors in bucket b and S c = Σ k WS k in
 md:$S_{b}$ = $\sum_{k} WS_{k}$ for all risk factors in bucket b and $S_{c}$ = $\sum_{k} WS_{k}$ in
 
 === p475-text-2
+# row: bucket c; where those values for S b and S c produce a negative
 md:bucket c; where those values for $S_{b}$ and $S_{c}$ produce a negative
 
 === p475-text-3
+# row: S b = max [min (Σ k WS k , K b ), – K b ] for all risk factors in bucket b and
 md:$S_{b} = \max\left[\min\left(\sum_{k} WS_{k}, K_{b}\right), -K_{b}\right]$ for all risk factors in bucket b and
 
 === p475-text-4
+# row: S c = max [min (Σ k WS k , K c ), – K c ] for all risk factors in bucket c.
 md:$S_{c} = \max\left[\min\left(\sum_{k} WS_{k}, K_{c}\right), -K_{c}\right]$ for all risk factors in bucket c.
 
 === p476-text-1
+# row: i = the index that denotes all the positions of instruments
 md:$i$ = the index that denotes all the positions of instruments
 
 === p476-text-2
+# row: x k = the current value of risk factor k;
 md:$x_{k}$ = the current value of risk factor k;
 
 === p476-text-3
+# row: V i (x k ) = the value of instrument i as estimated by the pricing model
 md:$V_{i} ( x_{k} )$ = the value of instrument i as estimated by the pricing model
 
 === p476-text-4
+# row: s ik = the delta sensitivity of instrument i with respect to risk factor k,
 md:$s_{ik}$ = the delta sensitivity of instrument i with respect to risk factor k,
 
 === p476-text-5
+# row: For the purposes of the calculation referred to in paragraph 2, where x k
 md:For the purposes of the calculation referred to in paragraph 2, where $x_{k}$
 
 === p476-text-6
+# row: risk classes, s ik shall be the sum of the delta sensitivities to the risk
 md:risk classes, $s_{ik}$ shall be the sum of the delta sensitivities to the risk
 
 === p476-text-7
+# row: b = the index that denotes a bucket of a given risk class;
 md:$b$ = the index that denotes a bucket of a given risk class;
 
 === p476-text-8
+# row: K b = own funds requirements for curvature risk for bucket b;
 md:$K_{b}$ = own funds requirements for curvature risk for bucket b;
 
 === p477-text-1
+# row: p kl = the intra-bucket correlations between risk factors k and l as
 md:$p_{kl}$ = the intra-bucket correlations between risk factors k and l as
 
 === p477-text-2
+# row: k, l = the indices that denote all the risk factors of instruments
 md:$k , l$ = the indices that denote all the risk factors of instruments
 
 === p477-text-3
+# row: b, c = the indices that denote all the buckets of a given risk class that
 md:$b , c$ = the indices that denote all the buckets of a given risk class that
 
 === p477-text-4
+# row: K b = own funds requirements for curvature risk for bucket b;
 md:$K_{b}$ = own funds requirements for curvature risk for bucket b;
 
 === p477-text-5
+# row: γ bc = the inter-bucket correlations between buckets b and c as set out
 md:$\gamma_{bc}$ = the inter-bucket correlations between buckets b and c as set out
 
 === p478-text-1
+# row: using a different set of correlation parameters ρ kl (correlation between
 md:using a different set of correlation parameters $\rho_{kl}$ (correlation between
 
 === p478-text-2
+# row: risk factors within a bucket) and γ bc (correlation between buckets
 md:risk factors within a bucket) and $\gamma_{bc}$ (correlation between buckets
 
 === p478-text-3
+# row: parameters ρ kl and γ bc remain unchanged from those specified in
 md:parameters $\rho_{kl}$ and $\gamma_{bc}$ remain unchanged from those specified in
 
 === p478-text-4
+# row: ρ kl and γ bc that are specified in Section 6 shall be uniformly
 md:$\rho_{kl}$ and $\gamma_{bc}$ that are specified in Section 6 shall be uniformly
 
 === p478-text-5
+# row: multiplied by 1,25, with ρ kl and γ bc subject to a cap at 100 %;
 md:multiplied by 1,25, with $\rho_{kl}$ and $\gamma_{bc}$ subject to a cap at 100 %;
 
 === p478-text-6
+# row: (c) the ‘low correlations’ scenario, whereby the correlation parameters ρ kl
 md:(c) the ‘low correlations’ scenario, whereby the correlation parameters $\rho_{kl}$
 
 === p478-text-7
+# row: and γ bc that are specified in Section 6 shall be replaced by
 md:and $\gamma_{bc}$ that are specified in Section 6 shall be replaced by
 
 === p490-text-1
+# row: Article 325g for which x k is the foreign exchange risk factor between
 md:Article 325g for which $x_{k}$ is the foreign exchange risk factor between
 
 === p491-text-1
+# row: S r kt = the sensitivities to risk factors consisting of risk-free rates;
 md:$S_{r kt}$ = the sensitivities to risk factors consisting of risk-free rates;
 
 === p491-text-2
+# row: r kt = the rate of a risk-free curve k with maturity t;
 md:$r_{kt}$ = the rate of a risk-free curve k with maturity t;
 
 === p491-text-3
+# row: V i (.) = the pricing function of instrument i; and
 md:$V_{i} ( . )$ = the pricing function of instrument i; and
 
 === p491-text-4
+# row: x,y = risk factors other than r kt in the pricing function V i ;
 md:$x , y$ = risk factors other than $r_{kt}$ in the pricing function $V_{i}$;
 
 === p491-text-5
+# row: S x j = the sensitivities to risk factors consisting of inflation risk
 md:$S_{x j}$ = the sensitivities to risk factors consisting of inflation risk
 
 === p491-text-6
+# row: x ji = a vector of m components representing the implied
 md:$\overline{x}_{ji}$ = a vector of m components representing the implied
 
 === p491-text-7
+# row: I m = the unity matrix of dimension (1 × m);
 md:$I_{m}$ = the unity matrix of dimension (1 × m);
 
 === p491-text-8
+# row: V i (.) = the pricing function of the instrument i; and
 md:$V_{i} ( . )$ = the pricing function of the instrument i; and
 
 === p491-text-9
+# row: y, z = other variables in the pricing model.
 md:$y , z$ = other variables in the pricing model.
 
 === p492-text-1
+# row: S CS kt = the delta credit spread risk sensitivities for all securitisation
 md:$S_{CS kt}$ = the delta credit spread risk sensitivities for all securitisation
 
 === p492-text-2
+# row: cs kt = the value of the credit spread rate of an issuer j at maturity t;
 md:$\text{cs}_{kt}$ = the value of the credit spread rate of an issuer j at maturity t;
 
 === p492-text-3
+# row: V i (.) = the pricing function of instrument i; and
 md:$V_{i} ( . )$ = the pricing function of instrument i; and
 
 === p492-text-4
+# row: x,y = risk factors other than cs kt in the pricing function V i .
 md:$x , y$ = risk factors other than $\text{cs}_{kt}$ in the pricing function $V_{i}$.
 
 === p492-text-5
+# row: s k = the sensitivities to risk factors consisting of equity spot
 md:$s_{k}$ = the sensitivities to risk factors consisting of equity spot
 
 === p492-text-6
+# row: EQ k = the value of the spot price of that equity security;
 md:$EQ_{k}$ = the value of the spot price of that equity security;
 
 === p492-text-7
+# row: V i (.) = the pricing function of instrument i; and
 md:$V_{i} ( . )$ = the pricing function of instrument i; and
 
 === p492-text-8
+# row: x,y = risk factors other than EQ k in the pricing function V i ;
 md:$x , y$ = risk factors other than $EQ_{k}$ in the pricing function $V_{i}$;
 
 === p492-text-9
+# row: S x k = the sensitivities to risk factors consisting of equity repo
 md:$S_{x k}$ = the sensitivities to risk factors consisting of equity repo
 
 === p492-text-10
+# row: k = the index that denotes the equity;
 md:$k$ = the index that denotes the equity;
 
 === p493-text-1
+# row: x ki = a vector of m components representing the repo term
 md:$\overline{x}_{ki}$ = a vector of m components representing the repo term
 
 === p493-text-2
+# row: I m = the unity matrix of dimension (1 · m);
 md:$I_{m}$ = the unity matrix of dimension (1 · m);
 
 === p493-text-3
+# row: V i (.) = the pricing function of the instrument i; and
 md:$V_{i} ( . )$ = the pricing function of the instrument i; and
 
 === p493-text-4
+# row: y,z = risk factors other than x ki in the pricing function V i .
 md:$y , z$ = risk factors other than $x_{ki}$ in the pricing function $V_{i}$.
 
 === p493-text-5
+# row: s k = the delta commodity risk sensitivities;
 md:$s_{k}$ = the delta commodity risk sensitivities;
 
 === p493-text-6
+# row: CTY k = the value of risk factor k;
 md:$CTY_{k}$ = the value of risk factor k;
 
 === p493-text-7
+# row: V i (.) = the pricing function of instrument i; and
 md:$V_{i} ( . )$ = the pricing function of instrument i; and
 
 === p493-text-8
+# row: y, z = risk factors other than CTY k in the pricing model of
 md:$y , z$ = risk factors other than $CTY_{k}$ in the pricing model of
 
 === p493-text-9
+# row: s k = the delta foreign exchange risk sensitivities;
 md:$s_{k}$ = the delta foreign exchange risk sensitivities;
 
 === p493-text-10
+# row: FX k = the value of the risk factor;
 md:$FX_{k}$ = the value of the risk factor;
 
 === p493-text-11
+# row: V i (.) = the pricing function of instrument i; and
 md:$V_{i} ( . )$ = the pricing function of instrument i; and
 
 === p493-text-12
+# row: y, z = risk factors other than FX k in the pricing model of instrument i.
 md:$y , z$ = risk factors other than $FX_{k}$ in the pricing model of instrument i.
 
 === p494-text-1
+# row: s k = the vega risk sensitivity of an option;
 md:$s_{k}$ = the vega risk sensitivity of an option;
 
 === p494-text-2
+# row: k = a specific vega risk factor, consisting of an implied volatility;
 md:$k$ = a specific vega risk factor, consisting of an implied volatility;
 
 === p494-text-3
+# row: vol k = the value of that risk factor, which should be expressed as a
 md:$\text{vol}_{k}$ = the value of that risk factor, which should be expressed as a
 
 === p494-text-4
+# row: x,y = risk factors other than vol k in the pricing function V i .
 md:$x , y$ = risk factors other than $\text{vol}_{k}$ in the pricing function $V_{i}$.
 
 === p500-text-1
+# row: JTD long = max {LGD V notional + P&L long + Adjustment long ; 0}
 JTD_{\text{long}} = \max \{ LGD V_{\text{notional}} + P \& L_{\text{long}} + \text{Adjustment}_{\text{long}} ; 0 \}
 
 === p500-text-2
+# row: JTD long = the gross JTD amount for the long exposure;
 md:$JTD_{\text{long}}$ = the gross JTD amount for the long exposure;
 
 === p500-text-3
+# row: V notional = the notional amount of the instrument from which
 md:$V_{\text{notional}}$ = the notional amount of the instrument from which
 
 === p500-text-4
+# row: P&L long = a term which adjusts for gains or losses already
 md:$P \& L_{\text{long}}$ = a term which adjusts for gains or losses already
 
 === p500-text-5
+# row: Adjustment long = where the instrument from which the exposure arises
 md:$\text{Adjustment}_{\text{long}}$ = where the instrument from which the exposure arises
 
 === p500-text-6
+# row: JTD short = min {LGD V notional + P&L short + Adjustment short ; 0}
 JTD_{\text{short}} = \min \{ LGD V_{\text{notional}} + P \& L_{\text{short}} + \text{Adjustment}_{\text{short}} ; 0 \}
 
 === p500-text-7
+# row: JTD short = the gross JTD amount for the short exposure;
 md:$JTD_{\text{short}}$ = the gross JTD amount for the short exposure;
 
 === p500-text-8
+# row: V notional = the notional amount of the instrument from which
 md:$V_{\text{notional}}$ = the notional amount of the instrument from which
 
 === p500-text-9
+# row: P&L short = a term which adjusts for gains or losses already
 md:$P \& L_{\text{short}}$ = a term which adjusts for gains or losses already
 
 === p500-text-10
+# row: Adjustment short = where the instrument from which the exposure
 md:$\text{Adjustment}_{\text{short}}$ = where the instrument from which the exposure
 
 === p501-text-1
+# row: JTD long = max {LGD · V notional + P&L long + Adjustment long ; 0}
 JTD_{\text{long}} = \max \{ LGD \cdot V_{\text{notional}} + P \& L_{\text{long}} + \text{Adjustment}_{\text{long}} ; 0 \}
 
 === p501-text-2
+# row: JTD short = min {LGD · V notional + P&L short + Adjustment short ; 0}
 JTD_{\text{short}} = \min \{ LGD \cdot V_{\text{notional}} + P \& L_{\text{short}} + \text{Adjustment}_{\text{short}} ; 0 \}
 
 === p501-text-3
+# row: JTD long = the gross JTD amount for the long exposure;
 md:$JTD_{\text{long}}$ = the gross JTD amount for the long exposure;
 
 === p501-text-4
+# row: V notional = the notional amount of the instrument from which
 md:$V_{\text{notional}}$ = the notional amount of the instrument from which
 
 === p501-text-5
+# row: the JTD short formula, the notional amount of the
 md:the $JTD_{\text{short}}$ formula, the notional amount of the
 
 === p501-text-6
+# row: P&L long = a term which adjusts for gains or losses already
 md:$P \& L_{\text{long}}$ = a term which adjusts for gains or losses already
 
 === p501-text-7
+# row: Adjustment long = the amount by which, due to the structure of the
 md:$\text{Adjustment}_{\text{long}}$ = the amount by which, due to the structure of the
 
 === p501-text-8
+# row: JTD short = the gross JTD amount for the short exposure;
 md:$JTD_{\text{short}}$ = the gross JTD amount for the short exposure;
 
 === p501-text-9
+# row: P&L short = a term which adjusts for gains or losses already
 md:$P \& L_{\text{short}}$ = a term which adjusts for gains or losses already
 
 === p502-text-1
+# row: Adjustment short = the amount by which, due to the structure of the
 md:$\text{Adjustment}_{\text{short}}$ = the amount by which, due to the structure of the
 
 === p502-text-2
+# row: (a) how institutions are to determine the components P&L long ,
 md:(a) how institutions are to determine the components $P \& L_{\text{long}}$,
 
 === p502-text-3
+# row: P&L short , Adjustment long and Adjustment short when calculating the
 md:$P \& L_{\text{short}}$, $\text{Adjustment}_{\text{long}}$ and $\text{Adjustment}_{\text{short}}$ when calculating the
 
 === p504-text-1
+# row: DRC b = the own funds requirement for the default risk for bucket b;
 md:$DRC_{b}$ = the own funds requirement for the default risk for bucket b;
 
 === p504-text-2
+# row: i = the index that denotes an instrument belonging to bucket b;
 md:$i$ = the index that denotes an instrument belonging to bucket b;
 
 === p504-text-3
+# row: RW i = the risk weight; and
 md:$RW_{i}$ = the risk weight; and
 
 === p504-text-4
+# row: WtS = a ratio recognising a benefit for hedging relationships within
 md:$WtS$ = a ratio recognising a benefit for hedging relationships within
 
 === p504-text-5
+# row: For the purposes of calculating the DRC b and the WtS, the long
 md:For the purposes of calculating the $DRC_{b}$ and the WtS, the long
 
 === p508-text-1
+# row: DRC b = the own funds requirement for the default risk for bucket b;
 md:$DRC_{b}$ = the own funds requirement for the default risk for bucket b;
 
 === p508-text-2
+# row: i = an instrument belonging to bucket b; and
 md:$i$ = an instrument belonging to bucket b; and
 
 === p508-text-3
+# row: WtS ACTP = the ratio recognising a benefit for hedging relationships
 md:$WtS_{ACTP}$ = the ratio recognising a benefit for hedging relationships
 
 === p508-text-4
+# row: DRC ACTP = the own funds requirement for the default risk for the
 md:$DRC_{ACTP}$ = the own funds requirement for the default risk for the
 
 === p508-text-5
+# row: DRC b = the own funds requirement for the default risk for bucket b.
 md:$DRC_{b}$ = the own funds requirement for the default risk for bucket b.
 
 === p510-text-1
+# row: factors WS k and WS l within the same bucket, and with the same
 md:factors $WS_{k}$ and $WS_{l}$ within the same bucket, and with the same
 
 === p510-text-2
+# row: ρ kl shall be set at 99,90 %.
 md:$\rho_{kl}$ shall be set at 99,90 %.
 
 === p510-text-3
+# row: factors WS k and WS l within the same bucket, corresponding to the
 md:factors $WS_{k}$ and $WS_{l}$ within the same bucket, corresponding to the
 
 === p510-text-4
+# row: T k (respectivelyT l ) = the maturity that relates to the risk free rate;
 md:$T_{k}$ (respectively $T_{l}$) = the maturity that relates to the risk free rate;
 
 === p510-text-5
+# row: θ =3%
 md:$\theta = 3 \%$
 
 === p510-text-6
+# row: factors WS k and WS l within the same bucket, corresponding to
 md:factors $WS_{k}$ and $WS_{l}$ within the same bucket, corresponding to
 
 === p510-text-7
+# row: different curves and having different maturities, the correlation ρ kl
 md:different curves and having different maturities, the correlation $\rho_{kl}$
 
 === p510-text-8
+# row: risk factors WS k and any given weighted sensitivity of inflation risk
 md:risk factors $WS_{k}$ and any given weighted sensitivity of inflation risk
 
 === p510-text-9
+# row: factors WS l , the correlation shall be set at 40 %.
 md:factors $WS_{l}$, the correlation shall be set at 40 %.
 
 === p510-text-10
+# row: risk factors WS k and any given weighted sensitivity of general interest
 md:risk factors $WS_{k}$ and any given weighted sensitivity of general interest
 
 === p510-text-11
+# row: rate risk factors WS l , including another cross-currency basis risk factor,
 md:rate risk factors $WS_{l}$, including another cross-currency basis risk factor,
 
 === p510-text-12
+# row: 1. The parameter γ bc = 50 % shall be used to aggregate risk factors
 md:1. The parameter $\gamma_{bc}$ = 50 % shall be used to aggregate risk factors
 
 === p510-text-13
+# row: 2. The parameter γ bc = 80 % shall be used to aggregate an interest
 md:2. The parameter $\gamma_{bc}$ = 80 % shall be used to aggregate an interest
 
 === p512-text-1
+# row: 1. The correlation parameter ρ k l between two sensitivities WS k and
 md:1. The correlation parameter $\rho_{k l}$ between two sensitivities $WS_{k}$ and
 
 === p512-text-2
+# row: WS l within the same bucket shall be set as follows:
 md:$WS_{l}$ within the same bucket shall be set as follows:
 
 === p512-text-3
+# row: ρ kl = ρ kl (name) · ρ kl (tenor) · ρ kl (basis)
 \rho_{kl} = \rho_{kl}^{( \text{name} )} \cdot \rho_{kl}^{( \text{tenor} )} \cdot \rho_{kl}^{( \text{basis} )}
 
 === p512-text-4
+# row: ρ kl (name) shall be equal to 1 where the two names of sensitivities k and l
 md:$\rho_{kl}^{( \text{name})}$ shall be equal to 1 where the two names of sensitivities k and l
 
 === p512-text-5
+# row: ρ kl (tenor) shall be equal to 1 where the two vertices of the sensitivities k
 md:$\rho_{kl}^{( \text{tenor})}$ shall be equal to 1 where the two vertices of the sensitivities k
 
 === p512-text-6
+# row: ρ kl (basis) shall be equal to 1 where the two sensitivities are related to the
 md:$\rho_{kl}^{( \text{basis})}$ shall be equal to 1 where the two sensitivities are related to the
 
 === p513-text-1
+# row: The correlation parameter γ bc that applies to the aggregation of sensi­
 md:The correlation parameter $\gamma_{bc}$ that applies to the aggregation of sensi­
 
 === p513-text-2
+# row: γ bc = γ bc (rating) · γ bc (sector)
 \gamma_{bc} = \gamma_{bc}^{( \text{rating} )} \cdot \gamma_{bc}^{( \text{sector} )}
 
 === p513-text-3
+# row: γ bc (rating) shall be equal to:
 md:$\gamma_{bc}^{( \text{rating})}$ shall be equal to:
 
 === p513-text-4
+# row: γ bc (sector) shall be equal to 1 where the two buckets belong to the same
 md:$\gamma_{bc}^{( \text{sector})}$ shall be equal to 1 where the two buckets belong to the same
 
 === p515-text-1
+# row: 1. The delta risk correlation ρ k l shall be derived in accordance with
 md:1. The delta risk correlation $\rho_{k l}$ shall be derived in accordance with
 
 === p515-text-2
+# row: Article 325ai, except that, for the purposes of this paragraph, ρ k l (basis)
 md:Article 325ai, except that, for the purposes of this paragraph, $\rho_{k l}^{( \text{basis})}$
 
 === p515-text-3
+# row: 2. The correlation γ b c ^shall be derived in accordance with
 md:2. The correlation $\gamma_{bc}$ shall be derived in accordance with
 
 === p516-text-1
+# row: 1. Between two sensitivities WS k and WS l within the same bucket,
 md:1. Between two sensitivities $WS_{k}$ and $WS_{l}$ within the same bucket,
 
 === p516-text-2
+# row: the correlation parameter ρ k l shall be set as follows:
 md:the correlation parameter $\rho_{k l}$ shall be set as follows:
 
 === p516-text-3
+# row: ρ kl = ρ kl (tranche) · ρ kl (tenor) · ρ kl (basis)
 \rho_{kl} = \rho_{kl}^{( \text{tranche} )} \cdot \rho_{kl}^{( \text{tenor} )} \cdot \rho_{kl}^{( \text{basis} )}
 
 === p516-text-4
+# row: ρ kl (tranche) shall be equal to 1 where the two names of sensi­
 md: $\rho_{kl}^{( \text{tranche})}$ shall be equal to 1 where the two names of sensi­
 
 === p516-text-5
+# row: ρ kl (tenor) shall be equal to 1 where the two vertices of the sensitivities k
 md:$\rho_{kl}^{( \text{tenor})}$ shall be equal to 1 where the two vertices of the sensitivities k
 
 === p516-text-6
+# row: ρ kl (basis) shall be equal to 1 where the two sensitivities are related to the
 md:$\rho_{kl}^{( \text{basis})}$ shall be equal to 1 where the two sensitivities are related to the
 
 === p517-text-1
+# row: 1. The correlation parameter γ b c shall apply to the aggregation of
 md:1. The correlation parameter $\gamma_{b c}$ shall apply to the aggregation of
 
 === p518-text-1
+# row: 1. The delta risk correlation parameter ρ kl between two sensitivities
 md:1. The delta risk correlation parameter $\rho_{kl}$ between two sensitivities
 
 === p518-text-2
+# row: WS k and WS l within the same bucket shall be set at 99,90 % where one
 md:$WS_{k}$ and $WS_{l}$ within the same bucket shall be set at 99,90 % where one
 
 === p518-text-3
+# row: correlation parameter ρkl between two sensitivities WS k and WS l to
 md:correlation parameter ρkl between two sensitivities $WS_{k}$ and $WS_{l}$ to
 
 === p519-text-1
+# row: 3. The correlation parameter ρ kl between two sensitivities WS k and
 md:3. The correlation parameter $\rho_{kl}$ between two sensitivities $WS_{k}$ and
 
 === p519-text-2
+# row: WS l to equity repo rates within the same bucket shall be set in
 md:$WS_{l}$ to equity repo rates within the same bucket shall be set in
 
 === p519-text-3
+# row: 4. Between two sensitivities WS k and WS l within the same bucket
 md:4. Between two sensitivities $WS_{k}$ and $WS_{l}$ within the same bucket
 
 === p519-text-4
+# row: The correlation parameter γ bc shall apply to the aggregation of sensi­
 md:The correlation parameter $\gamma_{bc}$ shall apply to the aggregation of sensi­
 
 === p520-text-1
+# row: 2. The correlation parameter ρ k l between two sensitivities WS k and
 md:2. The correlation parameter $\rho_{k l}$ between two sensitivities $WS_{k}$ and
 
 === p520-text-2
+# row: WS l within the same bucket shall be set as follows:
 md:$WS_{l}$ within the same bucket shall be set as follows:
 
 === p520-text-3
+# row: ρ kl = ρ kl (commodity) · ρ kl (tenor) · ρ kl (basis)
 \rho_{kl} = \rho_{kl}^{( \text{commodity} )} \cdot \rho_{kl}^{( \text{tenor} )} \cdot \rho_{kl}^{( \text{basis} )}
 
 === p520-text-4
+# row: ρ kl (commodity) shall be equal to 1 where the two commodities of sensi­
 md:$\rho_{kl}^{( \text{commodity})}$ shall be equal to 1 where the two commodities of sensi­
 
 === p521-text-1
+# row: ρ kl (tenor) shall be equal to 1 where the two vertices of the sensitivities k
 md:$\rho_{kl}^{( \text{tenor})}$ shall be equal to 1 where the two vertices of the sensitivities k
 
 === p521-text-2
+# row: ρ kl (basis) shall be equal to 1 where the two sensitivities are identical in
 md:$\rho_{kl}^{( \text{basis})}$ shall be equal to 1 where the two sensitivities are identical in
 
 === p521-text-3
+# row: 3. The intra-bucket correlations ρ kl (commodity) are:
 md:3. The intra-bucket correlations $\rho_{kl}^{( \text{commodity})}$ are:
 
 === p521-text-4
+# row: The correlation parameter γ b c applying to the aggregation of sensi­
 md:The correlation parameter $\gamma_{b c}$ applying to the aggregation of sensi­
 
 === p522-text-1
+# row: A uniform correlation parameter γ b c equal to 60 % shall apply to the
 md:A uniform correlation parameter $\gamma_{b c}$ equal to 60 % shall apply to the
 
 === p523-text-1
+# row: general interest rate risk (GIRR) class, the correlation parameter ρ kl
 md:general interest rate risk (GIRR) class, the correlation parameter $\rho_{kl}$
 
 === p524-text-1
+# row: classes, the correlation parameter ρ kl shall be set as follows:
 md:classes, the correlation parameter $\rho_{kl}$ shall be set as follows:
 
 === p524-text-2
+# row: γ bc , as specified for delta correlations for each risk class in Section 4,
 md:$\gamma_{bc}$, as specified for delta correlations for each risk class in Section 4,
 
 === p524-text-3
+# row: sponding delta risk correlations ρ kl and γ bc referred to in Subsection 1.
 md:sponding delta risk correlations $\rho_{kl}$ and $\gamma_{bc}$ referred to in Subsection 1.
 
 === p527-text-1
+# row: calculated in accordance with Article 325bb (ES t-1 ), and
 md:calculated in accordance with Article 325bb ($ES_{t - 1}$), and
 
 === p527-text-2
+# row: calculated in accordance with Section 5 (SS t-1 ); or
 md:calculated in accordance with Section 5 ($SS_{t - 1}$); or
 
 === p527-text-3
+# row: each of the preceding sixty business days (ES ^avg ), multiplied
 md:each of the preceding sixty business days ($ES^{avg}$), multiplied
 
 === p527-text-4
+# row: by the multiplication factor (m c ); and
 md:by the multiplication factor ($m_{c}$); and
 
 === p527-text-5
+# row: the preceding sixty business days (SS ^avg ).
 md:the preceding sixty business days ($SS^{avg}$).
 
 === p528-text-1
+# row: AIMA = the sum of the own funds requirements referred to in
 md:$AIMA$ = the sum of the own funds requirements referred to in
 
 === p528-text-2
+# row: PLA addon = the additional own funds requirement referred to in
 md:$PLA_{\text{addon}}$ = the additional own funds requirement referred to in
 
 === p528-text-3
+# row: ASA non–aima = the own funds requirements for market risk as
 md:$ASA_{non - \text{aima}}$ = the own funds requirements for market risk as
 
 === p528-text-4
+# row: ASA all portofolio = the own funds requirements for market risk as
 md:$ASA_{all \text{portofolio}}$ = the own funds requirements for market risk as
 
 === p528-text-5
+# row: ASA aima = the own funds requirements for market risk as
 md:$ASA_{\text{aima}}$ = the own funds requirements for market risk as
 
 === p529-text-1
+# row: ES t = the expected shortfall risk measure;
 md:$ES_{t}$ = the expected shortfall risk measure;
 
 === p529-text-2
+# row: i = the index that denotes the five broad categories of risk
 md:$i$ = the index that denotes the five broad categories of risk
 
 === p529-text-3
+# row: UES t = the unconstrained expected shortfall measure calculated as
 md:$UES_{t}$ = the unconstrained expected shortfall measure calculated as
 
 === p529-text-4
+# row: UES t i = the unconstrained expected shortfall measure for broad risk
 md:$UES_{t}^{i}$ = the unconstrained expected shortfall measure for broad risk
 
 === p529-text-5
+# row: ρ = the supervisory correlation factor across broad
 md:$\rho$ = the supervisory correlation factor across broad
 
 === p529-text-6
+# row: PES t RS = the partial expected shortfall measure that shall be
 md:$PES_{t}^{RS}$ = the partial expected shortfall measure that shall be
 
 === p529-text-7
+# row: PES t RC = the partial expected shortfall measure that shall be
 md:$PES_{t}^{RC}$ = the partial expected shortfall measure that shall be
 
 === p529-text-8
+# row: PES t FC = the partial expected shortfall measure that shall be
 md:$PES_{t}^{FC}$ = the partial expected shortfall measure that shall be
 
 === p529-text-9
+# row: PES t RS,i = the partial expected shortfall measure for broad risk
 md:$PES_{t}^{RS , i}$ = the partial expected shortfall measure for broad risk
 
 === p530-text-1
+# row: PES t RC,i = the partial expected shortfall measure for broad risk
 md:$PES_{t}^{RC , i}$ = the partial expected shortfall measure for broad risk
 
 === p530-text-2
+# row: PES t FC,i = the partial expected shortfall measure for broad risk
 md:$PES_{t}^{FC , i}$ = the partial expected shortfall measure for broad risk
 
 === p530-text-3
+# row: calculating the unconstrained expected shortfall measure UES ^it ^does
 md:calculating the unconstrained expected shortfall measure $UES^{i}_{t}$ does
 
 === p531-text-1
+# row: PES t = the partial expected shortfall measure at time t;
 md:$PES_{t}$ = the partial expected shortfall measure at time t;
 
 === p531-text-2
+# row: j = the index that denotes the five liquidity horizons
 md:$j$ = the index that denotes the five liquidity horizons
 
 === p531-text-3
+# row: LH j = the length of liquidity horizons j as expressed in
 md:$LH_{j}$ = the length of liquidity horizons j as expressed in
 
 === p531-text-4
+# row: T = the base time horizon, where T = 10 days;
 md:$T$ = the base time horizon, where T = 10 days;
 
 === p531-text-5
+# row: PES t (T) = the partial expected shortfall measure that is
 md:$PES_{t} ( T )$ = the partial expected shortfall measure that is
 
 === p531-text-6
+# row: PES t (T, j) = the partial expected shortfall measure that is
 md:$PES_{t} ( T , j )$ = the partial expected shortfall measure that is
 
 === p531-text-7
+# row: which the effective liquidity j horizon, as
 md:which the effective $\text{liquidity}^{j}$ horizon, as
 
 === p531-text-8
+# row: (a) in calculating PES ^RSt ^, institutions shall only apply scenarios of
 md:(a) in calculating $PES^{RS}_{t}$, institutions shall only apply scenarios of
 
 === p532-text-1
+# row: institution in order to maximise the value of PES ^RSt ^; for the
 md:institution in order to maximise the value of $PES^{RS}_{t}$; for the
 
 === p532-text-2
+# row: (a) in calculating PES ^RCt ^, institutions shall only apply scenarios of
 md:(a) in calculating $PES^{RC}_{t}$, institutions shall only apply scenarios of
 
 === p532-text-3
+# row: (a) in calculating PES ^FCt ^, institutions shall apply scenarios of future
 md:(a) in calculating $PES^{FC}_{t}$, institutions shall apply scenarios of future
 
 === p534-text-1
+# row: EffectiveLH = the effective liquidity horizon;
 md:$EffectiveLH$ = the effective liquidity horizon;
 
 === p534-text-2
+# row: Mat = the maturity of the trading book position;
 md:$\text{Mat}$ = the maturity of the trading book position;
 
 === p534-text-3
+# row: SubCatLH = the length of liquidity horizon of the
 md:$SubCatLH$ = the length of liquidity horizon of the
 
 === p534-text-4
+# row: min j {LH j /LH j ≥ Mat} = the length of one of the liquidity horizons
 md:$\min_{j}\{LH_{j}/LH_{j} \geq Mat\}$ = the length of one of the liquidity horizons
 
 === p538-text-1
+# row: 7 of this Article, the multiplication factor (m c ) referred to in
 md:7 of this Article, the multiplication factor ($m_{c}$) referred to in
 
 === p544-text-1
+# row: strained expected shortfall measure UES t as referred to in
 md:strained expected shortfall measure $UES_{t}$ as referred to in
 
 === p563-text-1
+# row: D = duration calculated according to the following formula:
 md:$D$ = duration calculated according to the following formula:
 
 === p563-text-2
+# row: R = yield to maturity;
 md:$R$ = yield to maturity;
 
 === p563-text-3
+# row: C t = cash payment in time t;
 md:$C_{t}$ = cash payment in time t;
 
 === p591-text-1
+# row: k = the index that denotes the risk factor k;
 md:$k$ = the index that denotes the risk factor k;
 
 === p591-text-2
+# row: RW k = the risk weight applicable to the risk factor k;
 md:$RW_{k}$ = the risk weight applicable to the risk factor k;
 
 === p591-text-3
+# row: 6. Institutions shall calculate the net-weighted sensitivity WS k of the
 md:6. Institutions shall calculate the net-weighted sensitivity $WS_{k}$ of the
 
 === p591-text-4
+# row: sponding correlations ρ kl to weighted sensitivities within the same
 md:sponding correlations $\rho_{kl}$ to weighted sensitivities within the same
 
 === p591-text-5
+# row: bucket-specific sensitivity K b :
 md:bucket-specific sensitivity $K_{b}$:
 
 === p592-text-1
+# row: K b = the bucket-specific sensitivity of bucket b;
 md:$K_{b}$ = the bucket-specific sensitivity of bucket b;
 
 === p592-text-2
+# row: WS k = the net-weighted sensitivities;
 md:$WS_{k}$ = the net-weighted sensitivities;
 
 === p592-text-3
+# row: ρ kl = the corresponding intra-bucket correlation parameters;
 md:$\rho_{kl}$ = the corresponding intra-bucket correlation parameters;
 
 === p592-text-4
+# row: R = the hedging disallowance parameter equal to 0,01.
 md:$R$ = the hedging disallowance parameter equal to 0,01.
 
 === p592-text-5
+# row: sponding correlations γ bc for weighted sensitivities in different buckets
 md:sponding correlations $\gamma_{bc}$ for weighted sensitivities in different buckets
 
 === p592-text-6
+# row: m CVA = a multiplier factor which is equal to 1; the competent
 md:$m_{CVA}$ = a multiplier factor which is equal to 1; the competent
 
 === p592-text-7
+# row: authority may increase the value of m CVA where the insti­
 md:authority may increase the value of $m_{CVA}$ where the insti­
 
 === p592-text-8
+# row: K b = the bucket-specific sensitivity of bucket b;
 md:$K_{b}$ = the bucket-specific sensitivity of bucket b;
 
 === p592-text-9
+# row: γ bc = the correlation parameter between buckets b and c;
 md:$\gamma_{bc}$ = the correlation parameter between buckets b and c;
 
 === p595-text-1
+# row: r kt = the value of the risk-free rate risk factor k with maturity t;
 md:$r_{kt}$ = the value of the risk-free rate risk factor k with maturity t;
 
 === p595-text-2
+# row: V CVA = the aggregate CVA calculated by the regulatory CVA
 md:$V_{CVA}$ = the aggregate CVA calculated by the regulatory CVA
 
 === p595-text-3
+# row: x,y = risk factors other than r kt in V CVA ;
 md:$x , y$ = risk factors other than $r_{kt}$ in $V_{CVA}$;
 
 === p595-text-4
+# row: V i = the pricing function of the eligible hedge i;
 md:$V_{i}$ = the pricing function of the eligible hedge i;
 
 === p595-text-5
+# row: w,z = risk factors other than r kt in the pricing function V i ;
 md:$w , z$ = risk factors other than $r_{kt}$ in the pricing function $V_{i}$;
 
 === p596-text-1
+# row: infl kt = the value of an inflation rate risk factor k with maturity t;
 md:$\text{infl}_{kt}$ = the value of an inflation rate risk factor k with maturity t;
 
 === p596-text-2
+# row: V CVA = the aggregate CVA calculated by the regulatory CVA
 md:$V_{CVA}$ = the aggregate CVA calculated by the regulatory CVA
 
 === p596-text-3
+# row: x,y = risk factors other than infl kt in V CVA ;
 md:$x , y$ = risk factors other than $\text{infl}_{kt}$ in $V_{CVA}$;
 
 === p596-text-4
+# row: V i = the pricing function of the eligible hedge i;
 md:$V_{i}$ = the pricing function of the eligible hedge i;
 
 === p596-text-5
+# row: w,z = risk factors other than infl kt in the pricing function V i .
 md:$w , z$ = risk factors other than $\text{infl}_{kt}$ in the pricing function $V_{i}$.
 
 === p596-text-6
+# row: FX k = the value of the foreign exchange spot rate risk factor k;
 md:$FX_{k}$ = the value of the foreign exchange spot rate risk factor k;
 
 === p596-text-7
+# row: V CVA = the aggregate CVA calculated by the regulatory CVA
 md:$V_{CVA}$ = the aggregate CVA calculated by the regulatory CVA
 
 === p596-text-8
+# row: x,y = risk factors other than FX k in V CVA ;
 md:$x , y$ = risk factors other than $FX_{k}$ in $V_{CVA}$;
 
 === p597-text-1
+# row: V i = the pricing function of the eligible hedge i;
 md:$V_{i}$ = the pricing function of the eligible hedge i;
 
 === p597-text-2
+# row: w,z = risk factors other than FX k in the pricing function V i .
 md:$w , z$ = risk factors other than $FX_{k}$ in the pricing function $V_{i}$.
 
 === p597-text-3
+# row: ccs kt = the value of the counterparty credit spread rate risk factor k
 md:$\text{ccs}_{kt}$ = the value of the counterparty credit spread rate risk factor k
 
 === p597-text-4
+# row: V CVA = the aggregate CVA calculated by the regulatory CVA
 md:$V_{CVA}$ = the aggregate CVA calculated by the regulatory CVA
 
 === p597-text-5
+# row: x,y = risk factors other than ccs kt in V CVA ;
 md:$x , y$ = risk factors other than $\text{ccs}_{kt}$ in $V_{CVA}$;
 
 === p597-text-6
+# row: V i = the pricing function of the eligible hedge i;
 md:$V_{i}$ = the pricing function of the eligible hedge i;
 
 === p597-text-7
+# row: w,z = risk factors other than ccs kt in the pricing function V i .
 md:$w , z$ = risk factors other than $\text{ccs}_{kt}$ in the pricing function $V_{i}$.
 
 === p598-text-1
+# row: rcs kt = the value of the reference credit spread rate risk factor k at
 md:$\text{rcs}_{kt}$ = the value of the reference credit spread rate risk factor k at
 
 === p598-text-2
+# row: V CVA = the aggregate CVA calculated by the regulatory CVA
 md:$V_{CVA}$ = the aggregate CVA calculated by the regulatory CVA
 
 === p598-text-3
+# row: x,y = risk factors other than ccs kt in V CVA ;
 md:$x , y$ = risk factors other than $\text{ccs}_{kt}$ in $V_{CVA}$;
 
 === p598-text-4
+# row: V i = the pricing function of the eligible hedge i;
 md:$V_{i}$ = the pricing function of the eligible hedge i;
 
 === p598-text-5
+# row: w,z = risk factors other than ccs kt in the pricing function V i .
 md:$w , z$ = risk factors other than $\text{ccs}_{kt}$ in the pricing function $V_{i}$.
 
 === p598-text-6
+# row: EQ = the value of the equity spot price;
 md:$EQ$ = the value of the equity spot price;
 
 === p598-text-7
+# row: V CVA = the aggregate CVA calculated by the regulatory CVA
 md:$V_{CVA}$ = the aggregate CVA calculated by the regulatory CVA
 
 === p598-text-8
+# row: x,y = risk factors other than EQ in V CVA ;
 md:$x , y$ = risk factors other than EQ in $V_{CVA}$;
 
 === p598-text-9
+# row: V i = the pricing function of the eligible hedge i;
 md:$V_{i}$ = the pricing function of the eligible hedge i;
 
 === p598-text-10
+# row: w,z = risk factors other than EQ in the pricing function V i .
 md:$w , z$ = risk factors other than EQ in the pricing function $V_{i}$.
 
 === p599-text-1
+# row: CTY = the value of the commodity spot price;
 md:$CTY$ = the value of the commodity spot price;
 
 === p599-text-2
+# row: V CVA = the aggregate CVA calculated by the regulatory CVA
 md:$V_{CVA}$ = the aggregate CVA calculated by the regulatory CVA
 
 === p599-text-3
+# row: x,y = risk factors other than CTY in V CVA ;
 md:$x , y$ = risk factors other than CTY in $V_{CVA}$;
 
 === p599-text-4
+# row: V i = the pricing function of the eligible hedge i;
 md:$V_{i}$ = the pricing function of the eligible hedge i;
 
 === p599-text-5
+# row: w,z = risk factors other than CTY in the pricing function V i .
 md:$w , z$ = risk factors other than CTY in the pricing function $V_{i}$.
 
 === p599-text-6
+# row: vol k = the value of the implied volatility risk factor;
 md:$\text{vol}_{k}$ = the value of the implied volatility risk factor;
 
 === p599-text-7
+# row: V CVA = the aggregate CVA calculated by the regulatory CVA
 md:$V_{CVA}$ = the aggregate CVA calculated by the regulatory CVA
 
 === p599-text-8
+# row: x,y = risk factors other than vol k in the pricing function V CVA ;
 md:$x , y$ = risk factors other than $\text{vol}_{k}$ in the pricing function $V_{CVA}$;
 
 === p600-text-1
+# row: V i = the pricing function of the eligible hedge i;
 md:$V_{i}$ = the pricing function of the eligible hedge i;
 
 === p600-text-2
+# row: w,z = risk factors other than vol k in the pricing function V i .
 md:$w , z$ = risk factors other than $\text{vol}_{k}$ in the pricing function $V_{i}$.
 
 === p604-text-1
+# row: 1. Between two sensitivities WS k and WS l , resulting from risk
 md:1. Between two sensitivities $WS_{k}$ and $WS_{l}$, resulting from risk
 
 === p604-text-2
+# row: in Article 383p(1), Table 1, the correlation parameter ρ kl shall be set as
 md:in Article 383p(1), Table 1, the correlation parameter $\rho_{kl}$ shall be set as
 
 === p604-text-3
+# row: 2. Between two sensitivities WS k and WS l resulting from risk
 md:2. Between two sensitivities $WS_{k}$ and $WS_{l}$ resulting from risk
 
 === p604-text-4
+# row: parameter ρ kl shall be set as follows:
 md:parameter $\rho_{kl}$ shall be set as follows:
 
 === p607-text-1
+# row: 1. Between two sensitivities WS k and WS l , resulting from risk
 md:1. Between two sensitivities $WS_{k}$ and $WS_{l}$, resulting from risk
 
 === p607-text-2
+# row: Article 383s(1), Table 1, the correlation parameter ρ kl shall be set as
 md:Article 383s(1), Table 1, the correlation parameter $\rho_{kl}$ shall be set as
 
 === p607-text-3
+# row: 2. Between two sensitivities WS k and WS l , resulting from risk
 md:2. Between two sensitivities $WS_{k}$ and $WS_{l}$, resulting from risk
 
 === p607-text-4
+# row: parameter ρ kl shall be set as follows:
 md:parameter $\rho_{kl}$ shall be set as follows:
 
 === p611-text-1
+# row: BACVA ^total = β · BACVA ^csr–unhedged + DS CVA · (1 – β) · BACVA ^csr–hedged
 BACVA^{\text{total}} = \beta \cdot BACVA^{csr - \text{unhedged}} + DS_{CVA} \cdot ( 1 - \beta ) \cdot BACVA^{csr - \text{hedged}}
 
 === p611-text-2
+# row: BACVA ^total = the own funds requirements for CVA risk under
 md:$BACVA^{\text{total}}$ = the own funds requirements for CVA risk under
 
 === p611-text-3
+# row: BACVA ^csr–unhedged = the own funds requirements for CVA risk under
 md:$BACVA^{csr - \text{unhedged}}$ = the own funds requirements for CVA risk under
 
 === p611-text-4
+# row: DS CVA = 0,65;
 DS_{CVA} = 0{,}65 ;
 
 === p611-text-5
+# row: β = 0,25;
 md:$\beta = 0{,}25$;
 
 === p612-text-1
+# row: α = 1,4;
 md:$\alpha = 1{,}4$;
 
 === p612-text-2
+# row: ρ = 0,5;
 md:$\rho = 0{,}5$;
 
 === p612-text-3
+# row: c = the index that denotes all counterparties for which the insti­
 md:$c$ = the index that denotes all counterparties for which the insti­
 
 === p612-text-4
+# row: NS = the index that denotes all netting sets with a given
 md:$NS$ = the index that denotes all netting sets with a given
 
 === p612-text-5
+# row: h = the index that denotes all single-name instruments recognised
 md:$h$ = the index that denotes all single-name instruments recognised
 
 === p612-text-6
+# row: I = the index that denotes all index instruments recognised as
 md:$I$ = the index that denotes all index instruments recognised as
 
 === p612-text-7
+# row: RW c = the risk weight applicable to counterparty c; counterparty c
 md:$RW_{c}$ = the risk weight applicable to counterparty c; counterparty c
 
 === p613-text-1
+# row: r hc = the supervisory correlation factor between the credit spread
 md:$r_{hc}$ = the supervisory correlation factor between the credit spread
 
 === p699-text-1
+# row: aLR = the adjusted leverage ratio;
 md:$aLR$ = the adjusted leverage ratio;
 
 === p699-text-2
+# row: EM LR = the institution’s total exposure measure as calculated in
 md:$EM_{LR}$ = the institution’s total exposure measure as calculated in
 
 === p699-text-3
+# row: CB = the daily average total value of the institution’s exposures to
 md:$CB$ = the daily average total value of the institution’s exposures to
 
 === p705-text-1
+# row: i = the index that denotes the transaction;
 md:$i$ = the index that denotes the transaction;
 
 === p705-text-2
+# row: E i = the fair value of securities or cash lent to the counterparty under
 md:$E_{i}$ = the fair value of securities or cash lent to the counterparty under
 
 === p705-text-3
+# row: C i = the fair value of securities or cash received from the counterparty
 md:$C_{i}$ = the fair value of securities or cash received from the counterparty
 
 === p706-text-1
+# row: i = the index that denotes the netting agreement;
 md:$i$ = the index that denotes the netting agreement;
 
 === p706-text-2
+# row: E i = the fair value of securities or cash lent to the counterparty for
 md:$E_{i}$ = the fair value of securities or cash lent to the counterparty for
 
 === p706-text-3
+# row: C i = the fair value of securities or cash received from the
 md:$C_{i}$ = the fair value of securities or cash received from the
 
 === p731-text-1
+# row: approach, and the components BACVA ^total and BACVA ^csr-hedged ;
 md:approach, and the components $BACVA^{\text{total}}$ and $BACVA^{\text{csr-hedged}}$;
 
 === p761-text-1
+# row: A=a·f
 A = a \cdot f
 
 === p761-text-2
+# row: a = the amount of unrealised gains and losses accumulated since
 md:$a$ = the amount of unrealised gains and losses accumulated since
 
 === p761-text-3
+# row: f = the factor applicable for each reporting year during the period of
 md:$f$ = the factor applicable for each reporting year during the period of
 
 === p768-text-1
+# row: with Chapter 2 of Title II of Part Three, the amount (AB SA )
 md:with Chapter 2 of Title II of Part Three, the amount ($AB_{SA}$)
 
 === p768-text-2
+# row: A 2,SA = the amount calculated in accordance with paragraph 2;
 md:$A_{2 , SA}$ = the amount calculated in accordance with paragraph 2;
 
 === p768-text-3
+# row: A 4,SA = the amount calculated in accordance with paragraph 4 based
 md:$A_{4 , SA}$ = the amount calculated in accordance with paragraph 4 based
 
 === p769-text-1
+# row: f 1 = the applicable factor laid down in paragraph 6;
 md:$f_{1}$ = the applicable factor laid down in paragraph 6;
 
 === p769-text-2
+# row: f 2 = the applicable factor laid down in paragraph 6a;
 md:$f_{2}$ = the applicable factor laid down in paragraph 6a;
 
 === p769-text-3
+# row: t 1 = the increase of Common Equity Tier 1 capital that is due to
 md:$t_{1}$ = the increase of Common Equity Tier 1 capital that is due to
 
 === p769-text-4
+# row: tax deductibility of the amount A 2,SA ;
 md:tax deductibility of the amount $A_{2, SA}$;
 
 === p769-text-5
+# row: t 2 = the increase of Common Equity Tier 1 capital that is due to
 md:$t_{2}$ = the increase of Common Equity Tier 1 capital that is due to
 
 === p769-text-6
+# row: tax deductibility of the amount A 4,SA ;
 md:tax deductibility of the amount $A_{4, SA}$;
 
 === p769-text-7
+# row: t 3 = the increase of Common Equity Tier 1 capital that is due to
 md:$t_{3}$ = the increase of Common Equity Tier 1 capital that is due to
 
 === p769-text-8
+# row: with Chapter 3 of Title II of Part Three, the amount (AB IRB )
 md:with Chapter 3 of Title II of Part Three, the amount ($AB_{IRB}$)
 
 === p769-text-9
+# row: A 2,IRB = the amount calculated in accordance with paragraph 2 which
 md:$A_{2 , IRB}$ = the amount calculated in accordance with paragraph 2 which
 
 === p769-text-10
+# row: A 4,IRB = the amount calculated in accordance with paragraph 4 based
 md:$A_{4 , IRB}$ = the amount calculated in accordance with paragraph 4 based
 
 === p770-text-1
+# row: f 1 = the applicable factor laid down in paragraph 6;
 md:$f_{1}$ = the applicable factor laid down in paragraph 6;
 
 === p770-text-2
+# row: f 2 = the applicable factor laid down in paragraph 6a;
 md:$f_{2}$ = the applicable factor laid down in paragraph 6a;
 
 === p770-text-3
+# row: t 1 = the increase of Common Equity Tier 1 capital that is due to
 md:$t_{1}$ = the increase of Common Equity Tier 1 capital that is due to
 
 === p770-text-4
+# row: tax deductibility of the amount A 2,IRB ;
 md:tax deductibility of the amount $A_{2, IRB}$;
 
 === p770-text-5
+# row: t 2 = the increase of Common Equity Tier 1 capital that is due to
 md:$t_{2}$ = the increase of Common Equity Tier 1 capital that is due to
 
 === p770-text-6
+# row: tax deductibility of the amount A 4,IRB ;
 md:tax deductibility of the amount $A_{4, IRB}$;
 
 === p770-text-7
+# row: t 3 = the increase of Common Equity Tier 1 capital that is due to
 md:$t_{3}$ = the increase of Common Equity Tier 1 capital that is due to
 
 === p770-text-8
+# row: 2. Institutions shall calculate the amounts A 2,SA and A 2,IRB referred
 md:2. Institutions shall calculate the amounts $A_{2, SA}$ and $A_{2, IRB}$ referred
 
 === p772-text-1
+# row: in point (b) of paragraph 3, institutions shall set A 4,SA as equal to the
 md:in point (b) of paragraph 3, institutions shall set $A_{4, SA}$ as equal to the
 
 === p772-text-2
+# row: difference between those amounts, otherwise they shall set A 4,SA as
 md:difference between those amounts, otherwise they shall set $A_{4, SA}$ as
 
 === p772-text-3
+# row: tutions shall set A 4,IRB as equal to the difference between those
 md:tutions shall set $A_{4, IRB}$ as equal to the difference between those
 
 === p772-text-4
+# row: amounts, otherwise they shall set A 4,IRB as equal to zero.
 md:amounts, otherwise they shall set $A_{4, IRB}$ as equal to zero.
 
 === p772-text-5
+# row: (a) for the calculation of A 2,IRB institutions shall reduce each of the
 md:(a) for the calculation of $A_{2, IRB}$ institutions shall reduce each of the
 
 === p773-text-1
+# row: 6. Institutions shall apply the following factors f 1 to calculate the
 md:6. Institutions shall apply the following factors $f_{1}$ to calculate the
 
 === p773-text-2
+# row: amounts AB SA and AB IRB referred to in points (a) and (b) of the
 md:amounts $AB_{SA}$ and $AB_{IRB}$ referred to in points (a) and (b) of the
 
 === p773-text-3
+# row: 6a. Institutions shall apply the following factors f 2 to calculate the
 md:6a. Institutions shall apply the following factors $f_{2}$ to calculate the
 
 === p773-text-4
+# row: amounts AB SA and AB IRB referred to in points (a) and (b) of the
 md:amounts $AB_{SA}$ and $AB_{IRB}$ referred to in points (a) and (b) of the
 
 === p774-text-1
+# row: AB SA = the amount calculated in accordance with point (a) of
 md:$AB_{SA}$ = the amount calculated in accordance with point (a) of
 
 === p774-text-2
+# row: RA SA = the total amount of specific credit risk adjustments;
 md:$RA_{SA}$ = the total amount of specific credit risk adjustments;
 
 === p774-text-3
+# row: weight of 100 % to the amount AB SA referred to in point (a) of the
 md:weight of 100 % to the amount $AB_{SA}$ referred to in point (a) of the
 
 === p774-text-4
+# row: this Regulation, institutions shall add the amounts AB SA and AB IRB
 md:this Regulation, institutions shall add the amounts $AB_{SA}$ and $AB_{IRB}$
 
 === p775-text-1
+# row: 1 February 2018. In such a case, the institution shall set A 4,SA ,
 md:1 February 2018. In such a case, the institution shall set $A_{4, SA}$,
 
 === p775-text-2
+# row: delay. In such a case, the institution shall set A 2,SA , A 2,IRB and t 1
 md:delay. In such a case, the institution shall set $A_{2, SA}$, $A_{2, IRB}$ and $t_{1}$
 
 === p778-text-1
+# row: that the adjusted amount m i be calculated by using the following defi­
 md:that the adjusted amount $m_{i}$ be calculated by using the following defi­
 
 === p778-text-2
+# row: nition of r i , and w i :
 md:nition of $r_{i}$, and $w_{i}$:
 
 === p778-text-3
+# row: r i = the total risk-based capital requirement applicable to subsidiary i
 md:$r_{i}$ = the total risk-based capital requirement applicable to subsidiary i
 
 === p778-text-4
+# row: w i = the total non-risk-based Tier 1 capital requirement applicable to
 md:$w_{i}$ = the total non-risk-based Tier 1 capital requirement applicable to
 
 === p804-text-1
+# row: H c corresponding to ‘other physical collateral’ for exposures referred to
 md:$H_{c}$ corresponding to ‘other physical collateral’ for exposures referred to
 
 === p804-text-2
+# row: value of H c for ‘other physical collateral’ provided for in Article 230(2),
 md:value of $H_{c}$ for ‘other physical collateral’ provided for in Article 230(2),
 
 === p804-text-3
+# row: on the LGDs and H c provided for in Article 230. EBA shall in
 md:on the LGDs and $H_{c}$ provided for in Article 230. EBA shall in
 
 === p811-text-1
+# row: K CM i = the own funds requirement;
 md:$K_{CM i}$ = the own funds requirement;
 
 === p812-text-1
+# row: K CCP = the hypothetical capital of the QCCP communicated to the
 md:$K_{CCP}$ = the hypothetical capital of the QCCP communicated to the
 
 === p812-text-2
+# row: DF CCP = the pre-funded financial resources of the CCP
 md:$DF_{CCP}$ = the pre-funded financial resources of the CCP
 
 === p812-text-3
+# row: i = the index denoting the clearing member;
 md:$i$ = the index denoting the clearing member;
 
 === p812-text-4
+# row: IM i = the initial margin posted with the CCP by clearing member
 md:$IM_{i}$ = the initial margin posted with the CCP by clearing member
 
 === p812-text-5
+# row: IM = the total amount of initial margin communicated to the
 md:$IM$ = the total amount of initial margin communicated to the
 
 === p817-text-1
+# row: RWEA* = the RWEA adjusted by an SME supporting factor; and
 md:$RWEA^{*}$ = the RWEA adjusted by an SME supporting factor; and
 
 === p817-text-2
+# row: E* = is either of the following:
 md:$E^{*}$ = is either of the following:
 
 === p845-text-1
+# row: Calculation of K CCP
 md:Calculation of $K_{CCP}$
 
 === p845-text-2
+# row: investment firms (*), a CCP shall calculate K CCP as specified in
 md:investment firms (*), a CCP shall calculate $K_{CCP}$ as specified in
 
 === p845-text-3
+# row: 2. A CCP shall calculate the hypothetical capital (K CCP ) as
 md:2. A CCP shall calculate the hypothetical capital ($K_{CCP}$) as
 
 === p845-text-4
+# row: EBRM i = exposure value before risk mitigation that is equal
 md:$EBRM_{i}$ = exposure value before risk mitigation that is equal
 
 === p845-text-5
+# row: IM i = the initial margin posted to the CCP by clearing
 md:$IM_{i}$ = the initial margin posted to the CCP by clearing
 
 === p845-text-6
+# row: DF i = the pre-funded contribution of clearing member i;
 md:$DF_{i}$ = the pre-funded contribution of clearing member i;
 
 === p845-text-7
+# row: RW = a risk weight of 20 %;
 md:$RW$ = a risk weight of 20 %;
 
 === p846-text-1
+# row: General rules for the calculation of K CCP
 md:General rules for the calculation of $K_{CCP}$
 
 === p846-text-2
+# row: received from those CCPs in the calculation of K CCP ;
 md:received from those CCPs in the calculation of $K_{CCP}$;
 
 === p847-text-1
+# row: 0,3 to perform the calculation of PCE red specified in
 md:0,3 to perform the calculation of $PCE_{red}$ specified in
 
 === p847-text-2
+# row: (i) stop calculating K CCP ;
 md:(i) stop calculating $K_{CCP}$;
 
 === p847-text-3
+# row: lating K CCP ;
 md:lating $K_{CCP}$;
 
 === p848-text-1
+# row: (a) the hypothetical capital (K CCP );
 md:(a) the hypothetical capital ($K_{CCP}$);
 
 === p848-text-2
+# row: (b) the sum of pre-funded contributions (DF CM );
 md:(b) the sum of pre-funded contributions ($DF_{CM}$);
 
 === p848-text-3
+# row: (DF CCP );
 md:($DF_{CCP}$);
 
 === p849-text-1
+# row: resources to DF CM ;
 md:resources to $DF_{CM}$;
 
 === p849-text-2
+# row: PCE red,i = the reduced figure for potential future credit
 md:$PCE_{red , i}$ = the reduced figure for potential future credit
 
 === p849-text-3
+# row: PCE red,1 = the reduced figure for potential future credit
 md:$PCE_{red , 1}$ = the reduced figure for potential future credit
 
 === p849-text-4
+# row: largest PCE red value;
 md:largest $PCE_{red}$ value;
 
 === p849-text-5
+# row: PCE red,2 = the reduced figure for potential future credit
 md:$PCE_{red , 2}$ = the reduced figure for potential future credit
 
 === p849-text-6
+# row: largest PCE red value.
 md:largest $PCE_{red}$ value.
 
 === p396-text-9
+# row: sign = – 1 where the transaction is a sold call option or a
 md:$\text{sign} = -1$ where the transaction is a sold call option or a
 
 === p397-text-1
+# row: sign = + 1 where the transaction is a bought call option or sold
 md:$\text{sign} = +1$ where the transaction is a bought call option or sold
 
 === p397-text-2
+# row: type = – 1 where the transaction is a put option;
 md:$\text{type} = -1$ where the transaction is a put option;
 
 === p397-text-3
+# row: type = + 1 where the transaction is a call option;
 md:$\text{type} = +1$ where the transaction is a call option;
 
 === p414-text-2
+# row: supervisory duration factor = E – S
 md:$\text{supervisory duration factor} = E - S$
 
 === p507-text-1
+# row: (a) attachment point = (N – 1) / Total Names;
 md:(a) $\text{attachment point} = (N - 1) / \text{Total Names}$;
