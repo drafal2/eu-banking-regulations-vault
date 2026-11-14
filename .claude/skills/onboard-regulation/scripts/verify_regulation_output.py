@@ -11,7 +11,7 @@ ERRORS (exit code 1)
   * leftovers of the PDF layout: page headers, amendment markers, soft hyphens
   * definition lines that lost their symbol (lines starting with ``= ``)
   * unbalanced ``$`` or braces in LaTeX
-  * a ``,`` ``;`` ``.`` or ``=`` doubled at inline math (``$,,``, ``$ = =``)
+  * a ``,`` ``;`` ``.`` ``:`` or ``=`` doubled at inline math (``$,,``, ``$ = =``)
   * brackets doubled around inline math (``($\left(...\right)$)``)
   * body lines starting with ``#`` other than the ``# Article`` title (also
     inside ``$$`` blocks), e.g. a formulas-file comment that leaked in
@@ -60,7 +60,7 @@ LAYOUT = re.compile(r"\d{5}[A-Z]\d{4} — [A-Z]{2} —|[▼►◄]|\xad")
 MATH_LEFT = re.compile(r"[αβγδεθλμρσψΔΣ√≤≥∈×··]")
 # a mark or sign doubled at inline math (``$,,``, ``$ = =``): the embedded
 # formula value and the PDF text both hold it
-DOUBLED_MARK = re.compile(r"\$([,;.])\1|\$\s*=\s*=|=\s*=\s*\$")
+DOUBLED_MARK = re.compile(r"\$([,;.:])\1|\$\s*=\s*=|=\s*=\s*\$")
 # brackets doubled around inline math (``($\left(...\right)$)``): the crop
 # shows brackets that are also printed as text
 DOUBLED_BRACKET = re.compile(r"\(\$\\left\(|\\right\)\$\)|\[\$\\left\[|\\right\]\$\]")
@@ -173,7 +173,7 @@ def main(argv=None) -> int:
                 if not braces_ok(tex):
                     errors["unbalanced braces in inline math"].append(where)
             if DOUBLED_MARK.search(line):
-                errors["doubled , ; . or = at inline math"].append(where)
+                errors["doubled , ; . : or = at inline math"].append(where)
             if DOUBLED_BRACKET.search(line):
                 errors["bracket doubled around inline math"].append(where)
             # Remove inline math and look for math symbols left in plain text.
