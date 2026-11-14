@@ -40,6 +40,8 @@ pages: "240-241"
 
 4. For an exposure covered by an unfunded credit protection, an institution using own estimates of LGD under Article 143 for both the exposure that is covered by the unfunded credit protection and for comparable direct exposures to the protection provider may recognise the unfunded credit protection in the PD in accordance with Article 183.
 
-__________ 6. For dilution risk of purchased corporate receivables, PD shall be set equal to the EL estimates of the institution for dilution risk. An institution that has received permission from the competent authority pursuant to Article 143 to use own estimates of LGD for corporate exposures that can decompose its EL estimates for dilution risk of purchased corporate receivables into PDs and LGDs in a manner that the competent authority considers to be reliable, may use the PD estimates that result from that decomposition. Institutions may recognise unfunded credit protection in the PD in accordance with Chapter 4.
+__________
+
+6. For dilution risk of purchased corporate receivables, PD shall be set equal to the EL estimates of the institution for dilution risk. An institution that has received permission from the competent authority pursuant to Article 143 to use own estimates of LGD for corporate exposures that can decompose its EL estimates for dilution risk of purchased corporate receivables into PDs and LGDs in a manner that the competent authority considers to be reliable, may use the PD estimates that result from that decomposition. Institutions may recognise unfunded credit protection in the PD in accordance with Chapter 4.
 
 7. An institution that has received the permission of the competent authority pursuant to Article 143 to use own estimates of LGD for dilution risk of purchased corporate receivables may recognise unfunded credit protection by adjusting PDs subject to Article 161(3).

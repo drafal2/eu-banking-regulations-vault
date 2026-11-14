@@ -26,6 +26,8 @@ WARNINGS (to look at, may be legitimate)
   * gaps in the article numbering (deleted articles are normal)
   * paragraphs starting with a lowercase letter (possibly a wrong split)
   * articles missing structural fields that most articles have
+  * a paragraph number ("6.") missing at the start of every line of an article
+    but found inside a line (two paragraphs merged across a page break)
 
 Usage
 -----
@@ -206,6 +208,24 @@ def main(argv=None) -> int:
             # A paragraph starting in lowercase may be a sentence cut in two.
             if re.match(r"^[a-z]", line) and not line.startswith(("http", "where", "and ", "or ")):
                 warnings["paragraph starts lowercase (possible wrong split)"].append(where)
+
+        # A paragraph number missing at the start of every line of the article
+        # but found inside a line: two paragraphs merged across a page break.
+        starts = {int(x) for x in re.findall(r"^(\d{1,3})\. ", text, flags=re.M)}
+        if starts:
+            for n, line in enumerate(text.split("\n"), header_lines + 1):
+                if line.startswith(("|", "[^")):
+                    continue
+                # the number follows a character that is no letter and no full
+                # stop: an unpunctuated line end such as "Article 256" or "____"
+                # ("Table 4. Risk ..." is just a sentence end)
+                for mm in re.finditer(r"(?<=[^\sA-Za-z.]) (\d{1,3})\. (?=[A-Z])", line):
+                    k = int(mm.group(1))
+                    # a number that fits the sequence but never starts a line
+                    # (a deleted paragraph leaves a gap, so k + 1 counts too)
+                    if k not in starts and (k - 1 in starts or k + 1 in starts):
+                        warnings["paragraph number inside a line (possible merged paragraphs)"].append(
+                            f"{f.name}:{n}: ...{line[max(0, mm.start() - 30):mm.end() + 30]}")
 
     # ---- Checks across all files ----
     # If at least 80% of articles have e.g. a "chapter", the ones without are suspicious.
