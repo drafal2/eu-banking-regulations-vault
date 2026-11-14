@@ -3,7 +3,7 @@ title: "Sensitivities-based method"
 description: "Main component of the alternative standardised approach: own funds requirements for delta, vega and curvature risk, aggregated within buckets, across buckets and across correlation scenarios"
 aliases: ["SBM"]
 tags: ["concept", "tier-2", "market-risk", "crr"]
-timestamp: 2026-11-07
+timestamp: 2026-11-11
 ---
 
 # Sensitivities-based method
@@ -47,9 +47,9 @@ $$
 
 where $S_{b}$ = $\sum_{k} WS_{k}$ for all risk factors in bucket b and $S_{c}$ = $\sum_{k} WS_{k}$ in bucket c. Where these values make the sum under the square root negative, the institution uses the alternative specification (Art. 325f(8)):
 
-$S_{b}$ = max [min ($\sum_{k} WS_{k}$, $K_{b}$), – $K_{b}$ ] for all risk factors in bucket b and
+$S_{b} = \max\left[\min\left(\sum_{k} WS_{k}, K_{b}\right), -K_{b}\right]$ for all risk factors in bucket b and
 
-$S_{c}$ = max [min ($\sum_{k} WS_{k}$, $K_{c}$), – $K_{c}$ ] for all risk factors in bucket c.
+$S_{c} = \max\left[\min\left(\sum_{k} WS_{k}, K_{c}\right), -K_{c}\right]$ for all risk factors in bucket c.
 
 No diversification or hedging benefit is recognised between vega and delta risk factors. Vega and delta risk charges are aggregated by simple summation (Art. 325ay(4)).
 

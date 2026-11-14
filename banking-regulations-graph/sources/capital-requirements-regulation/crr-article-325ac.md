@@ -20,7 +20,7 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-1a", "section-5", "s
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "506-507"
-timestamp: 2026-11-06
+timestamp: 2026-11-11
 ---
 
 # Article 325ac - Jump-to-default amounts for the ACTP
@@ -37,7 +37,7 @@ timestamp: 2026-11-06
 
 3. Nth-to-default products shall be treated as tranched products with the following attachment and detachment points:
 
-(a) attachment point = (N – 1) / Total Names;
+(a) $\text{attachment point} = (N - 1) / \text{Total Names}$;
 
 (b) detachment point = N / Total Names;
 

@@ -18,7 +18,7 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-6", "section-4"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "412-415"
-timestamp: 2026-11-06
+timestamp: 2026-11-11
 ---
 
 # Article 281 - Calculation of the exposure value
@@ -79,7 +79,7 @@ $\delta$ = the supervisory delta;
 
 (h) the formula referred to in point (a) of Article 279b(1) that is used to compute the supervisory duration factor shall read as follows:
 
-supervisory duration factor = E – S
+$\text{supervisory duration factor} = E - S$
 
 where:
 
