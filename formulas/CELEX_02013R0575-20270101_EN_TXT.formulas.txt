@@ -426,7 +426,7 @@ K_{b} = \sqrt{ \sum_{k} WS_{k}^{2} + \sum_{k} \sum_{k \neq l} \rho_{kl} WS_{k} W
 md:$\sum_{b} K_{b}^{2} + \sum_{b} \sum_{c \neq b} \gamma_{bc} S_{b} S_{c}$,
 
 === p475-formula-2
-md:$\left(CVR_{k}^{+}\right)$
+md:$CVR_{k}^{+}$
 
 === p475-formula-3
 CVR_{k}^{+} = -\sum_{i} CVR_{ik}^{+}
@@ -462,10 +462,10 @@ K_{b}^{-} = \sqrt{ \max\left( 0, \sum_{k} \max(CVR_{k}^{-}, 0)^{2} + \sum_{l \ne
 \psi(x, y) = \begin{cases} 0, & \text{where } x < 0 \text{ and } y < 0 \\ 1, & \text{otherwise} \end{cases}
 
 === p477-formula-4
-md:$\left(CVR_{k}^{+}\right)$
+md:($CVR_{k}^{+}$
 
 === p477-formula-5
-md:$\left(CVR_{k}^{-}\right)$
+md:($CVR_{k}^{-}$
 
 === p477-formula-6
 K_{b} = \max\left( \sum_{k} \max(CVR_{k}^{+}, 0),\ \sum_{k} \max(CVR_{k}^{-}, 0) \right)
@@ -3846,7 +3846,7 @@ md:this Regulation, institutions shall add the amounts $AB_{SA}$ and $AB_{IRB}$
 md:1 February 2018. In such a case, the institution shall set $A_{4, SA}$,
 
 === p775-text-2
-# row: A 4,IRB , $A_{SA}^{old}$ , $A_{IRB}^{old}$, , t 2 and t 3 referred to in paragraph 1 as equal to
+# row: A 4,IRB , $A_{SA}^{old}$ , $A_{IRB}^{old}$ , t 2 and t 3 referred to in paragraph 1 as equal to
 md:$A_{4,IRB}$, $A_{SA}^{old}$, $A_{IRB}^{old}$, $t_{2}$ and $t_{3}$ referred to in paragraph 1 as equal to
 
 === p775-text-3

@@ -10,7 +10,8 @@ which must lie outside the vault.
 It adds to the two checks in CLAUDE.md and leaves out what they already
 report: ``verify_regulation_output.py`` (``$`` count on article text lines,
 article lines starting with ``= ``, the Greek and operator characters of its
-``MATH_LEFT`` on article text lines, formulas without LaTeX) and
+``MATH_LEFT`` on article text lines, formulas without LaTeX, doubled marks and
+doubled brackets at inline math) and
 ``lint_concepts.py`` (``$`` count in concept notes). Run those first.
 
 What it reports (codes are stable, the audit-formulas skill explains them):
@@ -25,8 +26,6 @@ LOST     a formula or symbol went missing or was doubled
   L1 definition sign that lost its symbol (``; = ``, or a concept line
      starting ``= ``)
   L2 empty brackets ``()`` in plain text
-  L3 doubled punctuation or sign around inline math (``$,,``, ``= =``)
-  L4 brackets doubled around inline math (``($\\left(...\\right)$)``)
   L5 the same ``$$`` block twice in a row, with only blank lines between
 PLAIN    math left as plain text
   P1 definition line whose symbol is plain text (``D is the ...``)
@@ -90,8 +89,6 @@ PLAIN_MATH = [
 ]
 LOST_SIGN = re.compile(r"[;:,]\s+=\s|^\s*=\s")
 EMPTY_BRACKETS = re.compile(r"\(\s*\)")
-DOUBLED = re.compile(r"\$([,;.:])\1|\$\s*=\s*=|=\s*=\s*\$")
-DOUBLED_BRACKETS = re.compile(r"\(\$\\left\(|\\right\)\$\)|\[\$\\left\[|\\right\]\$\]")
 ORDINARY_WORDS = {"It", "This", "That", "There", "Such", "Each", "An", "As", "If", "In", "On", "The",
                   "Where", "These", "They", "Its", "Any", "No", "All", "Both", "Who", "What",
                   "Which", "One"}
@@ -204,10 +201,6 @@ class Scan:
             self.add(f"L1 definition sign without its symbol [{where}]", label, n, around(plain, m))
         for m in EMPTY_BRACKETS.finditer(plain):
             self.add(f"L2 empty brackets in plain {where}", label, n, around(plain, m))
-        for m in DOUBLED.finditer(line):
-            self.add("L3 doubled punctuation or sign at inline math", label, n, around(line, m))
-        for m in DOUBLED_BRACKETS.finditer(line):
-            self.add("L4 brackets doubled around inline math", label, n, around(line, m))
         for name, rx in PLAIN_MATH:
             for m in rx.finditer(plain):
                 if name == "unicode" and is_article and where == "text" and MATH_LEFT.match(m.group()):
