@@ -26,10 +26,9 @@ pages: "362-364"
 
 1. Under the SEC-SA, the risk-weighted exposure amount for a position in a securitisation shall be calculated by multiplying the exposure value of the position as calculated in accordance with Article 248 by the applicable risk weight determined as follows, in all cases subject to a floor of 15 %:
 
-RW = 1 250 % when $D \leq K$ A
-
 $$
 \begin{cases}
+RW = 1\,250\,\% & \text{when } D \leq K_{A} \\
 RW = 12.5 \cdot K_{SSFA(K_{A})} & \text{when } A \geq K_{A} \\
 RW = \left[\left(\frac{K_{A} - A}{D - A}\right) \cdot 12.5\right] + \left[\left(\frac{D - K_{A}}{D - A}\right) \cdot 12.5 \cdot K_{SSFA(K_{A})}\right] & \text{when } A < K_{A} < D
 \end{cases}

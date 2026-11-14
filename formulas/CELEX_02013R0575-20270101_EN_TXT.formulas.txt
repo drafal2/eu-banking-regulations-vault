@@ -144,6 +144,7 @@ M_{T} = 1 + (M_{L} - 1) * 80\,\%,
 
 === p359-formula-1
 \begin{cases}
+RW = 1\,250\,\% & \text{when } D \leq K_{IRB} \\
 RW = 12{,}5 \cdot K_{SSFA(K_{IRB})} & \text{when } A \geq K_{IRB} \\
 RW = \left[\left(\frac{K_{IRB} - A}{D - A}\right) \cdot 12.5\right] + \left[\left(\frac{D - K_{IRB}}{D - A}\right) \cdot 12.5 \cdot K_{SSFA(K_{IRB})}\right] & \text{when } A < K_{IRB} < D
 \end{cases}
@@ -152,7 +153,7 @@ RW = \left[\left(\frac{K_{IRB} - A}{D - A}\right) \cdot 12.5\right] + \left[\lef
 K_{SSFA(K_{IRB})} = \frac{e^{a \cdot u} - e^{a \cdot l}}{a(u - l)}
 
 === p360-formula-2
-p = \max\left[0{,}3;\ \left(A + B^{*}(1/N) + C^{*} K_{IRB} + D^{*} LGD + E^{*} M_{T}\right)\right]
+p = \max\left[0{,}3;\ \left(A + B * (1/N) + C * K_{IRB} + D * LGD + E * M_{T}\right)\right]
 
 === p361-formula-1
 N = \frac{\left(\sum_{i} EAD_{i}\right)^{2}}{\sum_{i} EAD_{i}^{2}}
@@ -171,6 +172,7 @@ p = \max\left[0{,}3;\ 0{,}5 \cdot \left(A + B \cdot (1/N) + C \cdot K_{IRB} + D 
 
 === p363-formula-1
 \begin{cases}
+RW = 1\,250\,\% & \text{when } D \leq K_{A} \\
 RW = 12.5 \cdot K_{SSFA(K_{A})} & \text{when } A \geq K_{A} \\
 RW = \left[\left(\frac{K_{A} - A}{D - A}\right) \cdot 12.5\right] + \left[\left(\frac{D - K_{A}}{D - A}\right) \cdot 12.5 \cdot K_{SSFA(K_{A})}\right] & \text{when } A < K_{A} < D
 \end{cases}
@@ -1162,23 +1164,23 @@ md:estimates of LGD, EL shall be $EL_{BE}$, the institution’s best estimate
 # row: Expected loss amount = EL · exposure value
 \text{Expected loss amount} = EL \cdot \text{exposure value}
 
-=== p242-text-1
+=== p242-text-2
 # row: adjustments H c and H fx concerned in accordance with Article 230, is
 md:adjustments $H_{c}$ and $H_{fx}$ concerned in accordance with Article 230, is
 
-=== p242-text-2
+=== p242-text-3
 # row: the application of the relevant related adjustments, H c and H fx , in
 md:the application of the relevant related adjustments, $H_{c}$ and $H_{fx}$, in
 
-=== p242-text-3
+=== p242-text-4
 # row: The applicable LGD input floor (LGD floor ) for an exposure partially
 md:The applicable LGD input floor ($LGD_{\text{floor}}$) for an exposure partially
 
-=== p242-text-4
+=== p242-text-5
 # row: secured by FCP is calculated as the weighted average of LGD U-floor for
 md:secured by FCP is calculated as the weighted average of $LGD_{\text{U-floor}}$ for
 
-=== p242-text-5
+=== p242-text-6
 # row: the part of the exposure without FCP and LGD S-floor for the fully
 md:the part of the exposure without FCP and $LGD_{\text{S-floor}}$ for the fully
 
@@ -1230,11 +1232,11 @@ md:$\text{df}_{t k}$ = the risk-free discount factor for future time
 # row: period t k ;
 md:period $t_{k}$;
 
-=== p248-text-1
+=== p248-text-2
 # row: purpose of the application of the relevant related adjustments, H c
 md:purpose of the application of the relevant related adjustments, $H_{c}$
 
-=== p248-text-2
+=== p248-text-3
 # row: and H fx , in accordance with Article 230, funded credit protection
 md:and $H_{fx}$, in accordance with Article 230, funded credit protection
 
@@ -1734,39 +1736,39 @@ md:is able to calculate $K_{IRB}$ on at least 95 % of the underlying exposure
 # row: which the institution can calculate K IRB over the exposure amount of
 md:which the institution can calculate $K_{IRB}$ over the exposure amount of
 
-=== p363-text-1
+=== p363-text-2
 # row: K A is a parameter calculated in accordance with paragraph 2;
 md:$K_{A}$ is a parameter calculated in accordance with paragraph 2;
 
-=== p363-text-2
+=== p363-text-3
 # row: a = – (1/(p · K A ))
 a = - ( 1 / ( p \cdot K_{A} ) )
 
-=== p363-text-3
+=== p363-text-4
 # row: u=D–K A
 u = D - K_{A}
 
-=== p363-text-4
+=== p363-text-5
 # row: l = max (A – K A ; 0)
 l = \max ( A - K_{A} ; 0 )
 
-=== p363-text-5
+=== p363-text-6
 # row: p = 1 for a securitisation exposure that is not a re-securitisation
 md:$p$ = 1 for a securitisation exposure that is not a re-securitisation
 
-=== p363-text-6
+=== p363-text-7
 # row: 2. For the purposes of paragraph 1, K A shall be calculated as
 md:2. For the purposes of paragraph 1, $K_{A}$ shall be calculated as
 
-=== p363-text-7
+=== p363-text-8
 # row: K SA is the capital charge of the underlying pool as defined in
 md:$K_{SA}$ is the capital charge of the underlying pool as defined in
 
-=== p363-text-8
+=== p363-text-9
 # row: W = ratio of:
 md:$W$ = ratio of:
 
-=== p363-text-9
+=== p363-text-10
 # row: SEC-SA subject to the following adjustment in the calculation K A :
 md:SEC-SA subject to the following adjustment in the calculation $K_{A}$:
 
@@ -4017,3 +4019,25 @@ md:$\text{supervisory duration factor} = E - S$
 === p507-text-1
 # row: (a) attachment point = (N – 1) / Total Names;
 md:(a) $\text{attachment point} = (N - 1) / \text{Total Names}$;
+
+# Formulas written in ordinary fonts: automatic drafts added 2026-11-14, review against the PDF
+
+=== p242-text-1
+# row: LGD input floors (LGD floor ) for exposures belonging to the exposure classes referred to in
+md:LGD input floors ($LGD_{\text{floor}}$) for exposures belonging to the exposure classes referred to in
+
+=== p247-text-1
+# row: LGD input floors (LGD floor ) for retail exposures
+md:LGD input floors ($LGD_{\text{floor}}$) for retail exposures
+
+=== p248-text-1
+# row: LGD input floors (LGD floor ) for retail exposures
+md:LGD input floors ($LGD_{\text{floor}}$) for retail exposures
+
+=== p359-text-4
+# row: RW = 1 250 % when D ≤ K IRB
+-
+
+=== p363-text-1
+# row: RW = 1 250 % when D ≤ K A
+-

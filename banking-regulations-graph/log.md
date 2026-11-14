@@ -1,5 +1,11 @@
 # Log
 
+## [2026-11-14 20:58] update | CRR Articles 161, 164, 259 and 261, small-print formulas
+
+- Arts. 259 and 261: the first case `RW = 1 250 % when D <= K_IRB` (`K_A` in Art. 261) is now part of the risk-weight `cases` formula instead of a plain text line above it.
+- Arts. 161 and 164: the captions `LGD input floors (LGD_floor) ...` (one in Art. 161, two in Art. 164) show the subscript of `LGD_floor` as math.
+- Art. 259: in the formula for `p`, the raised asterisks (`B*(1/N)`, `C*K_IRB`, `D*LGD`, `E*M_T`) are multiplication signs, no longer superscripts.
+
 ## [2026-11-14 20:24] update | CRR Articles 162, 259, 280e, 308, 325g, 340 and 383b, dropped and doubled formulas
 
 - Art. 383b: the formula `S_c = max{-K_c; min(sum WS_k; K_c)}` is back after the definition of `S_b`.

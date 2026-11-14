@@ -584,10 +584,15 @@ def _text_formula(spans: list[dict], text: str, size: float):
     Returns (kind, draft) with kind "display" (standalone formula, LaTeX) or
     "inline" (markdown with $...$), or None when the row is plain prose.
     """
-    if size < 8.5 or "[^" in text:
+    if "[^" in text:
         return None
     parts = _span_roles(spans)
     if not parts:
+        return None
+    # the CRR prints footnotes at 8.4 pt, but also some formula rows and
+    # captions: below 8.5 pt only a row with a sub/superscript span counts
+    # (footnote references are already excluded above, footnote lines have none)
+    if size < 8.5 and all(role == "norm" for role, _ in parts):
         return None
     plain = "".join(t for _, t in parts)
     chars = [s for s in spans if s["text"].strip()]

@@ -26,10 +26,9 @@ pages: "359-362"
 
 1. Under the SEC-IRBA, the risk-weighted exposure amount for a securitisation position shall be calculated by multiplying the exposure value of the position calculated in accordance with Article 248 by the applicable risk weight determined as follows, in all cases subject to a floor of 15 %:
 
-RW = 1 250 % when $D \leq K$ IRB
-
 $$
 \begin{cases}
+RW = 1\,250\,\% & \text{when } D \leq K_{IRB} \\
 RW = 12{,}5 \cdot K_{SSFA(K_{IRB})} & \text{when } A \geq K_{IRB} \\
 RW = \left[\left(\frac{K_{IRB} - A}{D - A}\right) \cdot 12.5\right] + \left[\left(\frac{D - K_{IRB}}{D - A}\right) \cdot 12.5 \cdot K_{SSFA(K_{IRB})}\right] & \text{when } A < K_{IRB} < D
 \end{cases}
@@ -64,7 +63,7 @@ $$
 where:
 
 $$
-p = \max\left[0{,}3;\ \left(A + B^{*}(1/N) + C^{*} K_{IRB} + D^{*} LGD + E^{*} M_{T}\right)\right]
+p = \max\left[0{,}3;\ \left(A + B * (1/N) + C * K_{IRB} + D * LGD + E * M_{T}\right)\right]
 $$
 
 where:
