@@ -180,8 +180,8 @@ def main(argv=None) -> int:
                 errors["PDF layout leftover (header, marker, soft hyphen)"].append(where)
             if line.startswith("= "):  # "= the total amount" with the symbol lost
                 errors["definition without symbol"].append(where)
-            # Table rows ("|") and footnotes ("[^") are skipped for the rest.
-            if line.startswith("|") or line.startswith("[^"):
+            # Footnotes ("[^") are skipped for the rest.
+            if line.startswith("[^"):
                 continue
             # Inline math is "$...$", so "$" signs must come in pairs.
             if line.count("$") % 2:
@@ -189,6 +189,12 @@ def main(argv=None) -> int:
             for tex in re.findall(r"\$([^$]+)\$", line):
                 if not braces_ok(tex):
                     errors["unbalanced braces in inline math"].append(where)
+                # A "|" inside inline math in a table row would split the cell.
+                if line.startswith("|") and "|" in tex:
+                    errors["'|' inside inline math in a table row"].append(where)
+            # Table rows are skipped for the remaining checks.
+            if line.startswith("|"):
+                continue
             # Inline math replaced by "M": what is left is plain text only.
             masked = re.sub(r"\$[^$]*\$", "M", line)
             if LOST_SYMBOL.search(masked):
