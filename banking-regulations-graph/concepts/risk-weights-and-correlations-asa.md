@@ -40,7 +40,7 @@ $$
 \max\left[ e^{\left(-\theta \cdot \frac{|T_{k} - T_{l}|}{\min\{T_{k};\ T_{l}\}}\right)};\ 40\,\% \right]
 $$
 
-with $\theta = 3 \%$ and $T_{k}$, $T_{l}$ the maturities;
+with $\theta = 3\,\%$ and $T_{k}$, $T_{l}$ the maturities;
 - different curves and different maturities: the formula above multiplied by 99,90 %;
 - with inflation risk factors: 40 %;
 - cross-currency basis with any general interest rate risk factor, including another cross-currency basis: 0 %.

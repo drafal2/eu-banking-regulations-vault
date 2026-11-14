@@ -1,5 +1,9 @@
 # Log
 
+## [2026-11-14 23:02] update | Risk weights and correlations (ASA), theta of Art. 325af
+
+- `risk-weights-and-correlations-asa` writes the intra-bucket parameter as `$\theta = 3\,\%$`, copied from the corrected Art. 325af.
+
 ## [2026-11-14 23:02] update | CRR Articles 92, 153, 154, 156, 162, 239, 278, 279a, 280d, 325af, 325ba, 325r, 384 and 497, reviewed text formulas
 
 - Nested subscripts are written as printed: `S_{t_{k}}`, `EE_{t_{k}}`, `\text{df}_{t_{k}}` (Art. 162), `S_{r_{kt}}`, `S_{x_{j}}`, `S_{CS_{kt}}`, `S_{x_{k}}` (Art. 325r) and `K_{CM_{i}}` (Art. 497), matching the formulas that use them.
