@@ -7,7 +7,7 @@ description: Onboard a new EU regulatory PDF (EUR-Lex consolidated text) into th
 
 This skill turns a EUR-Lex consolidated PDF in `raw-files/` (input, immutable) into vault sources. Besides the vault files it generates `formula-reviews/<pdf-stem>.formulas-review.md`, a page rendering every formula, for checking.
 
-The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/` (all have `--help`):
+The work is done by the scripts in `.claude/skills/onboard-regulation/scripts/` (all have `--help`). The last two are read-only formula audits. Onboarding does not need them. The `audit-formulas` skill runs them and judges their findings.
 
 | Script | Purpose |
 |---|---|
@@ -15,6 +15,8 @@ The work is done by four scripts in `.claude/skills/onboard-regulation/scripts/`
 | `make_formula_sheets.py` | tiles formula crops into labelled sheets you can read and transcribe |
 | `verify_regulation_output.py` | checks the article files; exit code 1 on errors |
 | `build_sources_index.py` | rebuilds `sources/index.md` and `sources/<folder>/index.md` |
+| `audit_formula_detection.py` | runs the extractor in memory and lists formula detection defects the article text cannot show |
+| `audit_formula_markdown.py` | scans articles and concept notes for formulas that do not render or are not LaTeX, beyond what the verifier and `lint_concepts.py` report |
 
 ## Ground rules (why they matter)
 
