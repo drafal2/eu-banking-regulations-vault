@@ -4,6 +4,12 @@
 
 - Symbols in table cells show their subscripts as math instead of flattened text: `$LGD_{\text{U-floor}}$` and `$LGD_{\text{S-floor}}$` (Arts. 161 and 164), `$LGD_{S}$` and `$H_{c}$` (Art. 230), `$M_{T}$` (Arts. 263 and 264), `$\rho_{kl}$` (Art. 325at) and `$r_{hc}$` (Art. 384). Re-extracted with the fixed extractor; only these table cells changed.
 
+## [2026-11-14 22:08] update | CRR Articles 160 and 263, paragraph 6 split from the text before it
+
+- Art. 160: paragraph 6 (`For dilution risk of purchased corporate receivables ...`) is its own paragraph again; the deletion rule `__________` of paragraph 5 stays separate.
+- Art. 263: paragraph 6 (`The risk weights for non-senior tranches ...`) is its own paragraph again; the definition `A is the attachment point ...` no longer runs into it.
+- Cause: both paragraph numbers open a page and the line before the page break has no final punctuation. The extractor now starts a new paragraph at a paragraph number printed as its own span.
+
 ## [2026-11-14 21:41] update | Jump-to-default amount, formulas of Art. 325ac(3)
 
 - The ACTP section of `jump-to-default-amount.md` now gives the attachment and detachment point formulas as printed in Art. 325ac(3), with the names of the points, instead of the retyped `N / Total Names`.
