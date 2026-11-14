@@ -16,6 +16,9 @@ Usage
 -----
 python .claude/skills/onboard-regulation/scripts/make_formula_sheets.py CROPS SHEETS --formulas F.txt
 python .claude/skills/onboard-regulation/scripts/make_formula_sheets.py CROPS SHEETS --formulas F.txt --all --match text --kind display --list
+
+Requires Pillow (``pip install pillow``) and PyMuPDF (``pip install pymupdf``): the
+script imports the extractor to read the formulas file, and the extractor needs PyMuPDF.
 """
 
 # --- What this script does, in plain words -------------------------------
