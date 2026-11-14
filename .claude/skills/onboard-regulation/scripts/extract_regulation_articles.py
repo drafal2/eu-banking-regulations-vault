@@ -83,7 +83,7 @@ import fitz  # PyMuPDF
 # Shared vault helpers live in .claude/lib/vault_lib.py (read its docstring
 # before changing them): the article file name convention.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
-from vault_lib import article_stem, utf8_stdout
+from vault_lib import article_stem, kebab, utf8_stdout
 
 # --------------------------------------------------------------------------
 # Patterns
@@ -1106,11 +1106,6 @@ def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
 # --------------------------------------------------------------------------
 
 
-def slug(s: str) -> str:
-    # "PART THREE" -> "part-three" (lowercase, dashes instead of spaces)
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
-
-
 def yaml_str(s) -> str:
     return json.dumps(s, ensure_ascii=False)
 
@@ -1128,14 +1123,14 @@ def render(art: Article, footnotes: dict, args) -> str:
         fm.append(f"celex: {yaml_str(args.celex)}")
     if args.version_date:
         fm.append(f"consolidated_version: {yaml_str(args.version_date)}")
-    tags = [slug(args.short), "article"]
+    tags = [kebab(args.short), "article"]
     for lv in LEVELS:
         val, name = art.context[lv]
         if val:
             fm.append(f"{lv}: {yaml_str(val)}")
             if name:
                 fm.append(f"{lv}_name: {yaml_str(name)}")
-            tags.append(slug(val))
+            tags.append(kebab(val))
     fm.append(f"article: {yaml_str(art.number)}")
     fm.append(f"article_title: {yaml_str(art.heading)}")
     desc = f"{args.short} Article {art.number}"
@@ -1175,7 +1170,8 @@ def render(art: Article, footnotes: dict, args) -> str:
     return out
 
 
-def _fid_key(fid: str):
+def fid_key(fid: str):
+    """Sort key for formula ids: page, then kind, then number (p5-formula-2 before p12-...)."""
     m = re.match(r"p(\d+)-(formula|symbol|text)-(\d+)$", fid)
     return (int(m.group(1)), m.group(2), int(m.group(3))) if m else (0, "", 0)
 
@@ -1193,7 +1189,7 @@ def write_review(path: Path, args) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     rel_out = Path(os.path.relpath(args.outdir, path.parent)).as_posix()
     rel_pdf = Path(os.path.relpath(args.pdf, path.parent)).as_posix()
-    ids = sorted(FORMULAS, key=_fid_key)
+    ids = sorted(FORMULAS, key=fid_key)
 
     # merged pieces ("-") are never placed: they belong to the previous id
     article_of: dict[str, str] = {}
@@ -1228,7 +1224,7 @@ def write_review(path: Path, args) -> None:
             current = art
             stem = article_stem(args.short, art)
             lines += [f"## Article {art}", "", f"[{stem}]({rel_out}/{stem}.md)", ""]
-        page = _fid_key(fid)[0]
+        page = fid_key(fid)[0]
         tex = FORMULAS[fid].strip()
         lines += [f"### {fid}", "", f"[PDF page {page}]({rel_pdf}#page={page})", ""]
         if tex == "-":
@@ -1281,7 +1277,7 @@ def main(argv=None) -> int:
     if args.formulas and args.formulas.exists():
         FORMULAS.update(load_formulas(args.formulas))
         FILE_IDS.update(FORMULAS)
-    articles, footnotes = parse(args.pdf, args.first_page, args.crops_dir, slug(args.short))
+    articles, footnotes = parse(args.pdf, args.first_page, args.crops_dir, kebab(args.short))
     today = dt.date.today().isoformat()
 
     # Write one file per article. If the same article number shows up twice,
@@ -1301,14 +1297,14 @@ def main(argv=None) -> int:
                 render(art, footnotes, args), encoding="utf-8", newline="\n")
     # Final report: formula ids in the file that no longer match the PDF,
     # automatic drafts, the review page, and formulas still without LaTeX.
-    stale = sorted(FILE_IDS - SEEN, key=_fid_key)
+    stale = sorted(FILE_IDS - SEEN, key=fid_key)
     if stale:
         print(f"WARNING: {len(stale)} ids in the formulas file were not found in the PDF "
               "(ids renumbered or detection changed?): " + ", ".join(stale[:20])
               + (" ..." if len(stale) > 20 else ""))
     if AUTO:
         if args.draft_text_formulas and args.formulas:
-            ids = sorted(AUTO, key=_fid_key)
+            ids = sorted(AUTO, key=fid_key)
             with args.formulas.open("a", encoding="utf-8") as fh:
                 fh.write("\n# Formulas written in ordinary fonts: automatic drafts "
                          f"added {today}, review against the PDF\n")

@@ -294,7 +294,7 @@ def main(argv=None) -> int:
                 f"p{t['page']} y={t['y']} Art. {art(t['page'])}: {t['math_signs']}")
 
     # D5 unreviewed drafts
-    for fid in sorted(E.DRAFTS, key=E._fid_key):
+    for fid in sorted(E.DRAFTS, key=E.fid_key):
         if fid in E.AUTO:
             F["D5 text formula without a formulas-file entry (uses the automatic draft)"].append(
                 f"{fid} [Art. {E.FORMULA_ARTICLE.get(fid, '?')}]: {E.DRAFTS[fid][:120]}")

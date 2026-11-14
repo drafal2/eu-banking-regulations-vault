@@ -47,12 +47,6 @@ MAX_H = 1800   # a sheet is not made taller than this (roughly)
 LABEL_H = 30   # height of the coloured strip with the formula id
 
 
-def sort_key(p: Path):
-    """Order crops by page, then kind, then number (p5-formula-2 before p12-...)."""
-    m = re.match(r"p(\d+)-(formula|symbol|text)-(\d+)", p.stem)
-    return (int(m.group(1)), m.group(2), int(m.group(3))) if m else (0, "", 0)
-
-
 def main(argv=None) -> int:
     utf8_stdout()
     # Command-line options (see the Usage text at the top).
@@ -70,11 +64,10 @@ def main(argv=None) -> int:
 
     # "done" = formulas that already have LaTeX in the formulas file.
     # The reading function is borrowed from the extraction script.
+    sys.path.insert(0, str(Path(__file__).parent))
+    from extract_regulation_articles import fid_key, load_formulas
     done = {}
     if args.formulas and args.formulas.exists():
-        import sys
-        sys.path.insert(0, str(Path(__file__).parent))
-        from extract_regulation_articles import load_formulas
         done = load_formulas(args.formulas)
 
     def wanted(p: Path) -> bool:
@@ -94,7 +87,7 @@ def main(argv=None) -> int:
         return True
 
     # Pick the wanted crops and put them in order.
-    crops = sorted((p for p in args.crops.glob("*.png") if wanted(p)), key=sort_key)
+    crops = sorted((p for p in args.crops.glob("*.png") if wanted(p)), key=lambda p: fid_key(p.stem))
     # Make the sheets folder and delete sheets from a previous run.
     args.sheets.mkdir(parents=True, exist_ok=True)
     for old in args.sheets.glob("sheet-*.png"):
