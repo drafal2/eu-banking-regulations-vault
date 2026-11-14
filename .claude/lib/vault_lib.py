@@ -239,7 +239,8 @@ def section(text: str, heading: str) -> str:
 
 
 def kebab(term: str) -> str:
-    """Concept file stem for a term: "Gross jump-to-default amount" -> "gross-jump-to-default-amount"."""
+    """File-name form of a term or short name, used for concept file stems and
+    tags: "Gross jump-to-default amount" -> "gross-jump-to-default-amount", "CRR" -> "crr"."""
     term = term.lower().replace("’", "").replace("'", "")
     return re.sub(r"[^a-z0-9]+", "-", term).strip("-")
 
@@ -256,5 +257,5 @@ def utf8_stdout() -> None:
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8")
-        except AttributeError:  # very old Python or redirected stream
+        except AttributeError:  # a replaced stream object such as StringIO has no reconfigure
             pass
