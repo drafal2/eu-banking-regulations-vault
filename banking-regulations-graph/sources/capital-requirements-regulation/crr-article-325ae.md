@@ -46,6 +46,6 @@ Table 3
 
 3. The risk weights of risk factors based on the currencies included in the most liquid currency sub-category as referred to in Article 325bd(7), point (b), and the domestic currency of the institution shall be the following:
 
-(a) for risk-free rate risk factors, the risk weights referred to in paragraph 1, Table 3, of this Article divided by $\sqrt{2}$;;
+(a) for risk-free rate risk factors, the risk weights referred to in paragraph 1, Table 3, of this Article divided by $\sqrt{2}$;
 
-(b) for inflation risk factor and cross currency basis risk factors, the risk weights referred to in paragraph 2 of this Article divided by $\sqrt{2}$..
+(b) for inflation risk factor and cross currency basis risk factors, the risk weights referred to in paragraph 2 of this Article divided by $\sqrt{2}$.

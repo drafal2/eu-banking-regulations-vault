@@ -66,7 +66,7 @@ $$
 
 where:
 
-$S_{b}$ = $\sum_{k} WS_{k}$ for all risk factors in bucket b and $S_{c}$ = $\sum_{k} WS_{k}$ in bucket c; where those values for $S_{b}$ and $S_{c}$ produce a negative number for the overall sum of $\sum_{b} K_{b}^{2} + \sum_{b} \sum_{c \neq b} \gamma_{bc} S_{b} S_{c}$,, the institution shall calculate the risk-class specific own funds requirements for delta or vega risk using an alternative specification whereby
+$S_{b}$ = $\sum_{k} WS_{k}$ for all risk factors in bucket b and $S_{c}$ = $\sum_{k} WS_{k}$ in bucket c; where those values for $S_{b}$ and $S_{c}$ produce a negative number for the overall sum of $\sum_{b} K_{b}^{2} + \sum_{b} \sum_{c \neq b} \gamma_{bc} S_{b} S_{c}$, the institution shall calculate the risk-class specific own funds requirements for delta or vega risk using an alternative specification whereby
 
 $S_{b} = \max\left[\min\left(\sum_{k} WS_{k}, K_{b}\right), -K_{b}\right]$ for all risk factors in bucket b and
 

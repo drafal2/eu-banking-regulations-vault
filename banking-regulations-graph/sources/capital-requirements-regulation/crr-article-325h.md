@@ -36,7 +36,7 @@ $$
 \rho_{kl}^{low} = \max(2 \cdot \rho_{kl} - 100\,\%;\ 75\,\% \cdot \rho_{kl})
 $$
 
-and $\gamma_{bc}^{low} = \max(2 \cdot \gamma_{bc} - 100\,\%;\ 75\,\% \cdot \gamma_{bc})$,, respectively.
+and $\gamma_{bc}^{low} = \max(2 \cdot \gamma_{bc} - 100\,\%;\ 75\,\% \cdot \gamma_{bc})$, respectively.
 
 3. Institutions shall calculate the sum of the delta, vega and curvature risk-class specific own funds requirements for each scenario to determine three scenario-specific, own funds requirements.
 

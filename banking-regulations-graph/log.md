@@ -1,5 +1,11 @@
 # Log
 
+## [2026-11-14 19:46] update | CRR Articles 280e, 325ae, 325f, 325g, 325h, 384 and 473a, doubled marks around formulas
+
+- Doubled punctuation after inline formulas removed (`;;`, `..`, `,,` in Arts. 280e, 325ae, 325f, 325h and 473a) and the doubled `=` in Art. 384.
+- Art. 325g: the brackets around `CVR_k^+` and `CVR_k^-` now appear once.
+- Art. 473a(7): `A_{4,IRB}`, `t_2` and `t_3` are now LaTeX, like the other symbols of the same sentence.
+
 ## [2026-11-14 17:37] update | generation timestamps removed from generated files
 
 - The generation date (`timestamp`) is no longer written in the CRR articles, `sources/index.md`, `sources/capital-requirements-regulation/index.md`, `concept-backlog.md` and the formula review page. They were regenerated without it; the only change in them is the removed `timestamp:` line. Concept notes keep `timestamp`.
