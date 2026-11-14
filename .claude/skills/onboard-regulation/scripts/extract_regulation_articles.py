@@ -144,6 +144,7 @@ class Row:
     is_table: bool = False  # True for tables and standalone formulas (kept as separate blocks)
     y_end: float | None = None  # bottom baseline for multi-line rows
     fid: str | None = None  # formula id when the row is a transcribed formula
+    numbered: bool = False  # starts with a paragraph number printed as its own span, set apart from the text
 
     @property
     def compact(self) -> str:
@@ -175,6 +176,15 @@ class Article:
 # Page -> rows
 # --------------------------------------------------------------------------
 # Helpers that turn the raw text pieces of a page into readable lines.
+
+
+def _starts_numbered(spans: list[dict]) -> bool:
+    """True when the line opens with a paragraph number ("6.") printed as its
+    own span, set well apart from the text that follows (about 20 pt)."""
+    sp = sorted((s for s in spans if s["text"].strip()), key=lambda s: s["bbox"][0])
+    if len(sp) < 2 or not re.fullmatch(r"\d+\.", sp[0]["text"].strip()):
+        return False
+    return sp[1]["bbox"][0] - sp[0]["bbox"][0] > 15
 
 
 def _span_text(spans: list[dict]) -> str:
@@ -955,6 +965,7 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
             italic=bool(main) and all("Italic" in s["font"] for s in main),
             markers=markers,
             fid=host_fids[0] if host_fids else None,
+            numbered=_starts_numbered(main),
         ))
 
     # 7. Tables become markdown tables ("| a | b |").
@@ -1256,7 +1267,8 @@ def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
 
         # Decide: does this row continue the current paragraph, or start a new one?
         #  - after a table/formula: new paragraph
-        #  - on a new page: new paragraph only if the previous one ended a sentence
+        #  - on a new page: new paragraph if the row starts with a paragraph number
+        #    set apart from its text, or if the previous one ended a sentence
         #  - a large vertical gap from the previous row: new paragraph
         #  - otherwise: same paragraph, glue the line on
         if not para:
@@ -1266,7 +1278,7 @@ def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
             para = r.text
         elif r.page != prev.page:
             ends = para.rstrip()[-1:]
-            if ends in ".;:" and not r.text[:1].islower():
+            if r.numbered or (ends in ".;:" and not r.text[:1].islower()):
                 flush()
                 para = r.text
             else:
