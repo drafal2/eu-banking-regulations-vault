@@ -1090,7 +1090,7 @@ md:$EQ_{i}$ = the accounting value of the equity of $CIU_{i}$.
 
 === p231-text-1
 # row: Risk – weighted exposure amount = RW · exposure value
-\text{Risk} - \text{weighted exposure amount} = RW \cdot \text{exposure value}
+\text{Risk-weighted exposure amount} = RW \cdot \text{exposure value}
 
 === p231-text-2
 # row: (i) if PD = 0, RW shall be 0;
@@ -1122,7 +1122,7 @@ md:$M$ = the maturity, expressed in years and determined in accordance
 
 === p234-text-1
 # row: Risk – weighted exposure amount = RW · exposure value
-\text{Risk} - \text{weighted exposure amount} = RW \cdot \text{exposure value}
+\text{Risk-weighted exposure amount} = RW \cdot \text{exposure value}
 
 === p234-text-2
 # row: (i) if PD = 1, i.e., for defaulted exposures, RW shall be
@@ -1142,7 +1142,7 @@ md:$G$ = the inverse cumulative distribution function for a standard
 
 === p236-text-1
 # row: Risk – weighted exposure amount = 100 % · exposure value,
-\text{Risk} - \text{weighted exposure amount} = 100 \% \cdot \text{exposure value} ,
+\text{Risk-weighted exposure amount} = 100 \% \cdot \text{exposure value} ,
 
 === p236-text-2
 # row: t ^· 100 % ·^exposure value
@@ -1206,7 +1206,7 @@ md:where $CF_{t}$ denotes the cash flows (principal, interest payments
 
 === p245-text-1
 # row: S t k = a dummy variable whose value at future period
-md:$S_{t k}$ = a dummy variable whose value at future period
+md:$S_{t_{k}}$ = a dummy variable whose value at future period
 
 === p245-text-2
 # row: t k is equal to 0 if t k > 1 year and to 1 if t k ≤ 1;
@@ -1214,11 +1214,11 @@ md:$t_{k}$ is equal to 0 if $t_{k}$ > 1 year and to 1 if $t_{k}$ ≤ 1;
 
 === p245-text-3
 # row: EE t k = the expected exposure at the future period t k ;
-md:$EE_{t k}$ = the expected exposure at the future period $t_{k}$;
+md:$EE_{t_{k}}$ = the expected exposure at the future period $t_{k}$;
 
 === p245-text-4
 # row: Effective EE t k = the effective expected exposure at the future
-md:$\text{Effective} EE_{t k}$ = the effective expected exposure at the future
+md:$\text{Effective} EE_{t_{k}}$ = the effective expected exposure at the future
 
 === p245-text-5
 # row: period t k ;
@@ -1226,7 +1226,7 @@ md:period $t_{k}$;
 
 === p245-text-6
 # row: df t k = the risk-free discount factor for future time
-md:$\text{df}_{t k}$ = the risk-free discount factor for future time
+md:$\text{df}_{t_{k}}$ = the risk-free discount factor for future time
 
 === p245-text-7
 # row: period t k ;
@@ -2710,7 +2710,7 @@ md:Article 325g for which $x_{k}$ is the foreign exchange risk factor between
 
 === p491-text-1
 # row: S r kt = the sensitivities to risk factors consisting of risk-free rates;
-md:$S_{r kt}$ = the sensitivities to risk factors consisting of risk-free rates;
+md:$S_{r_{kt}}$ = the sensitivities to risk factors consisting of risk-free rates;
 
 === p491-text-2
 # row: r kt = the rate of a risk-free curve k with maturity t;
@@ -2726,7 +2726,7 @@ md:$x , y$ = risk factors other than $r_{kt}$ in the pricing function $V_{i}$;
 
 === p491-text-5
 # row: S x j = the sensitivities to risk factors consisting of inflation risk
-md:$S_{x j}$ = the sensitivities to risk factors consisting of inflation risk
+md:$S_{x_{j}}$ = the sensitivities to risk factors consisting of inflation risk
 
 === p491-text-6
 # row: x ji = a vector of m components representing the implied
@@ -2746,7 +2746,7 @@ md:$y , z$ = other variables in the pricing model.
 
 === p492-text-1
 # row: S CS kt = the delta credit spread risk sensitivities for all securitisation
-md:$S_{CS kt}$ = the delta credit spread risk sensitivities for all securitisation
+md:$S_{CS_{kt}}$ = the delta credit spread risk sensitivities for all securitisation
 
 === p492-text-2
 # row: cs kt = the value of the credit spread rate of an issuer j at maturity t;
@@ -2782,7 +2782,7 @@ md:$x , y$ = risk factors other than $EQ_{k}$ in the pricing function $V_{i}$;
 
 === p492-text-10
 # row: S x k = the sensitivities to risk factors consisting of equity repo
-md:$S_{x k}$ = the sensitivities to risk factors consisting of equity repo
+md:$S_{x_{k}}$ = the sensitivities to risk factors consisting of equity repo
 
 === p493-text-1
 # row: x ki = a vector of m components representing the repo term
@@ -3218,7 +3218,7 @@ md:$PLA_{\text{addon}}$ = the additional own funds requirement referred to in
 
 === p528-text-3
 # row: ASA non–aima = the own funds requirements for market risk as
-md:$ASA_{non - \text{aima}}$ = the own funds requirements for market risk as
+md:$ASA_{\text{non-aima}}$ = the own funds requirements for market risk as
 
 === p528-text-4
 # row: ASA all portofolio = the own funds requirements for market risk as
@@ -3606,7 +3606,7 @@ md:parameter $\rho_{kl}$ shall be set as follows:
 
 === p611-text-1
 # row: BACVA ^total = β · BACVA ^csr–unhedged + DS CVA · (1 – β) · BACVA ^csr–hedged
-BACVA^{\text{total}} = \beta \cdot BACVA^{csr - \text{unhedged}} + DS_{CVA} \cdot ( 1 - \beta ) \cdot BACVA^{csr - \text{hedged}}
+BACVA^{\text{total}} = \beta \cdot BACVA^{\text{csr-unhedged}} + DS_{CVA} \cdot ( 1 - \beta ) \cdot BACVA^{\text{csr-hedged}}
 
 === p611-text-2
 # row: BACVA ^total = the own funds requirements for CVA risk under
@@ -3614,7 +3614,7 @@ md:$BACVA^{\text{total}}$ = the own funds requirements for CVA risk under
 
 === p611-text-3
 # row: BACVA ^csr–unhedged = the own funds requirements for CVA risk under
-md:$BACVA^{csr - \text{unhedged}}$ = the own funds requirements for CVA risk under
+md:$BACVA^{\text{csr-unhedged}}$ = the own funds requirements for CVA risk under
 
 === p611-text-4
 # row: DS CVA = 0,65;
@@ -3886,7 +3886,7 @@ md:on the LGDs and $H_{c}$ provided for in Article 230. EBA shall in
 
 === p811-text-1
 # row: K CM i = the own funds requirement;
-md:$K_{CM i}$ = the own funds requirement;
+md:$K_{CM_{i}}$ = the own funds requirement;
 
 === p812-text-1
 # row: K CCP = the hypothetical capital of the QCCP communicated to the
