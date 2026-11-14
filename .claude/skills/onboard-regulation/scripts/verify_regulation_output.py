@@ -10,6 +10,8 @@ ERRORS (exit code 1)
   * garbage glyphs from TeX math fonts (e.g. ``¼``, ``Ä``, ``þ``)
   * leftovers of the PDF layout: page headers, amendment markers, soft hyphens
   * definition lines that lost their symbol (lines starting with ``= ``)
+  * a definition sign that lost its symbol inside a line (``; = ``, ``: = ``,
+    ``, = `` in plain text) and empty brackets ``()`` outside math
   * unbalanced ``$`` or braces in LaTeX
   * a ``,`` ``;`` ``.`` ``:`` or ``=`` doubled at inline math (``$,,``, ``$ = =``)
   * brackets doubled around inline math (``($\left(...\right)$)``)
@@ -64,6 +66,11 @@ DOUBLED_MARK = re.compile(r"\$([,;.:])\1|\$\s*=\s*=|=\s*=\s*\$")
 # brackets doubled around inline math (``($\left(...\right)$)``): the crop
 # shows brackets that are also printed as text
 DOUBLED_BRACKET = re.compile(r"\(\$\\left\(|\\right\)\$\)|\[\$\\left\[|\\right\]\$\]")
+# a definition sign right after a separator in plain text (``k; = the``): the
+# symbol before it (an image or math crop) was dropped
+LOST_SYMBOL = re.compile(r"[;:,] = ")
+# empty brackets in plain text: a symbol that stood between them was dropped
+EMPTY_BRACKETS = re.compile(r"\(\s*\)|\[\s*\]")
 # header fields every article must have
 REQUIRED = ["regulation", "article"]
 # structure fields that most articles have
@@ -172,6 +179,12 @@ def main(argv=None) -> int:
             for tex in re.findall(r"\$([^$]+)\$", line):
                 if not braces_ok(tex):
                     errors["unbalanced braces in inline math"].append(where)
+            # Inline math replaced by "M": what is left is plain text only.
+            masked = re.sub(r"\$[^$]*\$", "M", line)
+            if LOST_SYMBOL.search(masked):
+                errors["definition sign lost its symbol inside a line"].append(where)
+            if EMPTY_BRACKETS.search(masked):
+                errors["empty brackets outside math"].append(where)
             if DOUBLED_MARK.search(line):
                 errors["doubled , ; . : or = at inline math"].append(where)
             if DOUBLED_BRACKET.search(line):

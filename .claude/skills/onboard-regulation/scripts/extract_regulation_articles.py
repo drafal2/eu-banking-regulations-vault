@@ -707,11 +707,14 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
 
     # 3. Formula areas: math-font areas plus embedded pictures.
     fregions = formula_regions(all_lines)
-    # embedded raster images (in EUR-Lex texts these are mostly formulas)
+    # embedded raster images (in EUR-Lex texts these are mostly formulas); an
+    # image already covered by a region is skipped only when its centre lies
+    # inside that region (the padded regions touch images on the next line)
     for info in page.get_image_info():
         box = fitz.Rect(info["bbox"]) & page.rect
+        centre = fitz.Point((box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2)
         if box.width > 15 and box.height > 6 and box.x0 >= MARGIN_X - 10 \
-                and not any(box.intersects(f) for f in fregions):
+                and not any(f.contains(centre) for f in fregions):
             fregions.append(box + (-2, -2, 2, 2))
     fregions.sort(key=lambda r: r.y0)
     # very small embedded images are single symbols inside a line of text;
