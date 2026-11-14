@@ -570,7 +570,7 @@ def _worded_minus_definition(plain: str) -> str | None:
 _SYM = r"(?:[A-Za-z]|[A-Z]{2,4})"
 _NUM_VALUE = r"\d+(?:[.,]\d+)*(?: %| days)?"
 _SYM_IS_RE = re.compile(rf"(where )?({_SYM}) is ((?:the|set by)\b.*)")
-_SYM_VALUE_RE = re.compile(rf"(?<![\w$\\.])({_SYM}) = ({_NUM_VALUE})(?=[\s,;.)]|$)")
+_SYM_VALUE_RE = re.compile(rf"(?<![\w$\\.])({_SYM}) = ({_NUM_VALUE}|[a-z]/[a-z])(?=[\s,;.)]|$)")
 _SYM_WORDS_RE = re.compile(rf"({_SYM}) = ([a-z][a-z' -]*[;,.:]?)")
 _WORDED_LEFT = r"[a-z]+(?:[ -][a-z]+){0,7}"
 _WORDED_EXPR_RE = re.compile(r"(?:[A-Z][A-Za-z]*|\d+(?:[.,]\d+)*|[()/+*·-]|\s)+")
