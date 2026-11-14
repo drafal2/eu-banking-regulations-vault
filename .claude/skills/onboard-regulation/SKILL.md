@@ -21,7 +21,7 @@ The work is done by the scripts in `.claude/skills/onboard-regulation/scripts/` 
 ## Ground rules (why they matter)
 
 - **Never create a regulation folder in `sources/` without the user's confirmation.** Always propose the folder name (the regulatory title) and wait for the answer: the folder name is how the user finds the regulation in the vault.
-- **Nothing is written into `sources/` until the output has been verified.** Extract into the scratchpad, check, then copy. `sources/` is generated output: only these scripts replace its files, and only after the user confirms which files will be overwritten or deleted.
+- **Nothing is written into `sources/` until the output has been verified.** Extract into the scratchpad, check, then copy. `sources/` is generated output: only these scripts replace its files. The files replaced or deleted are listed in the report and in the pull request, where the user reviews them.
 - **Article files are never edited by hand.** They are rebuilt on every run, so a hand edit is lost. Fix the formulas file or the script and re-run.
 - **Formulas are LaTeX only, never images, never OCR.** The user wants machine-readable, professional-looking sources. You transcribe formulas yourself by reading crop images. Crops and sheets stay in the scratchpad.
 - **Every formula has an id, and the article text is rebuilt from the formulas file on each run.** Ids are positional: `p<page>-formula-<n>` (math fonts or images), `p<page>-symbol-<n>` (tiny symbol images), `p<page>-text-<n>` (formulas in ordinary fonts). Because they are positional, changing the detection code can renumber them. So finish any script changes before hand-correcting drafts, and watch the `WARNING: ... ids ... not found in the PDF` line, which means ids disappeared. Text ids can also shift to other rows without disappearing: each `p*-text-*` entry carries a `# row: <row text>` fingerprint, and the `WARNING: ... text ids now point at a different row` line lists the ids whose row changed, with `-> now <id>` naming the id the old row has now.
@@ -36,7 +36,7 @@ The work is done by the scripts in `.claude/skills/onboard-regulation/scripts/` 
 2. Propose to the user, with AskUserQuestion, and **wait for confirmation** before creating the subdirectory:
    - folder name: kebab-case of the regulation's common title, e.g. `capital-requirements-regulation`;
    - short name used in file names and frontmatter, e.g. `CRR` (files become `crr-article-92a.md`).
-3. If the folder already exists (a re-extraction), say so and confirm that its article files will be regenerated.
+3. If the folder already exists (a re-extraction), say so in the report: its article files will be regenerated.
 
 ## Step 2: First extraction (dry run with crops)
 
