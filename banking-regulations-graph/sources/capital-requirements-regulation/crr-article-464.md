@@ -11,7 +11,6 @@ description: "CRR Article 464: European Banking Committee"
 tags: ["crr", "article", "part-nine"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "756-756"
-timestamp: 2026-11-06
 ---
 
 # Article 464 - European Banking Committee

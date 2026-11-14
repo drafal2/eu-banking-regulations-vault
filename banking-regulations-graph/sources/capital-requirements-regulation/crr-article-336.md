@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-2", "section-2", "su
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "558-559"
-timestamp: 2026-11-06
 ---
 
 # Article 336 - Own funds requirement for non-securitisation debt instruments

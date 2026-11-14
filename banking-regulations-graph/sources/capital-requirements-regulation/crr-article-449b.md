@@ -13,7 +13,6 @@ description: "CRR Article 449b: Disclosure of aggregate exposure to shadow banki
 tags: ["crr", "article", "part-eight", "title-ii"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "737-737"
-timestamp: 2026-11-06
 ---
 
 # Article 449b - Disclosure of aggregate exposure to shadow banking entities

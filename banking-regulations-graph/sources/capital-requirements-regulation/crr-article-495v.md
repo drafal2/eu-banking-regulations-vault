@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 amended_by: ["M10", "M22"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "810-811"
-timestamp: 2026-11-06
 ---
 
 # Article 495v - Transitional provisions on the application of a multiplier to own funds requirements for market risk

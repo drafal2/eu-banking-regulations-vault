@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-6", "section-6"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "423-424"
-timestamp: 2026-11-06
 ---
 
 # Article 286 - Management of CCR — Policies, processes and systems

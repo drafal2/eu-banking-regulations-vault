@@ -17,7 +17,6 @@ description: "CRR Article 428j: Residual maturity of a liability or of own funds
 tags: ["crr", "article", "part-six", "title-iv", "chapter-3", "section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "668-668"
-timestamp: 2026-11-06
 ---
 
 # Article 428j - Residual maturity of a liability or of own funds

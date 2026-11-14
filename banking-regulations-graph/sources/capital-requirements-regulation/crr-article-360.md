@@ -15,7 +15,6 @@ description: "CRR Article 360: Simplified approach"
 tags: ["crr", "article", "part-three", "title-iv", "chapter-4"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "578-578"
-timestamp: 2026-11-06
 ---
 
 # Article 360 - Simplified approach

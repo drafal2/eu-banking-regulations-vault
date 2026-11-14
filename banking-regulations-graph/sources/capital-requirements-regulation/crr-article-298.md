@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-6", "section-7"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "439-439"
-timestamp: 2026-11-06
 ---
 
 # Article 298 - Effects of recognition of netting as risk-reducing

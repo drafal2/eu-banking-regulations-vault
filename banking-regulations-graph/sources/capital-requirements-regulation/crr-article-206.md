@@ -19,7 +19,6 @@ description: "CRR Article 206: Requirements for master netting agreements coveri
 tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-3", "sub-section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "296-296"
-timestamp: 2026-11-06
 ---
 
 # Article 206 - Requirements for master netting agreements covering repurchase transactions or securities or commodities lending or borrowing transactions or other capital market driven transactions

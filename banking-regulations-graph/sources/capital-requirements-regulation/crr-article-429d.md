@@ -12,7 +12,6 @@ tags: ["crr", "article", "part-seven"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "703-705"
-timestamp: 2026-11-06
 ---
 
 # Article 429d - Additional provisions on the calculation of the exposure value of written credit derivatives

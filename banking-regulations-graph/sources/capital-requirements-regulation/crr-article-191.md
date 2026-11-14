@@ -19,7 +19,6 @@ description: "CRR Article 191: Internal Audit"
 tags: ["crr", "article", "part-three", "title-ii", "chapter-3", "section-6", "sub-section-5"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "281-281"
-timestamp: 2026-11-06
 ---
 
 # Article 191 - Internal Audit

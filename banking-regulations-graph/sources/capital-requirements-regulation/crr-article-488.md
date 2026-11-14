@@ -19,7 +19,6 @@ description: "CRR Article 488: Amortisation of items grandfathered as Tier 2 ite
 tags: ["crr", "article", "part-ten", "title-i", "chapter-2", "section-2", "sub-section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "789-789"
-timestamp: 2026-11-06
 ---
 
 # Article 488 - Amortisation of items grandfathered as Tier 2 items

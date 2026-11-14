@@ -12,7 +12,6 @@ tags: ["crr", "article", "part-seven-a"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "714-715"
-timestamp: 2026-11-06
 ---
 
 # Article 430c - Feasibility report on the integrated reporting system

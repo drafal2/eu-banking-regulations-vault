@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-2", "section-2"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "174-176"
-timestamp: 2026-11-06
 ---
 
 # Article 121 - Exposures to unrated institutions

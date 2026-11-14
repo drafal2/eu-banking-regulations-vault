@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-2", "section-1"]
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "55-56"
-timestamp: 2026-11-06
 ---
 
 # Article 27 - Capital instruments of mutuals, cooperative societies, savings institutions or similar institutions in Common Equity Tier 1 items

@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-six", "title-iv", "chapter-3", "section-2"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "670-670"
-timestamp: 2026-11-06
 ---
 
 # Article 428m - 90 % available stable funding factor

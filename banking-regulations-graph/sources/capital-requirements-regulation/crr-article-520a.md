@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-ten", "title-iii"]
 amended_by: ["M21"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "850-850"
-timestamp: 2026-11-06
 ---
 
 # Article 520a - Application of own funds requirements for market risk

@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-4", "su
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "329-329"
-timestamp: 2026-11-06
 ---
 
 # Article 235 - Calculating risk-weighted exposure amounts under the substitution approach where the guaranteed exposure is treated under the Standardised Approach

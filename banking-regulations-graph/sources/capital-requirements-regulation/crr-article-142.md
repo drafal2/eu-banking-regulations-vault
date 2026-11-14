@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-3", "section-1"]
 amended_by: ["C2", "M5", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "214-216"
-timestamp: 2026-11-06
 ---
 
 # Article 142 - Definitions

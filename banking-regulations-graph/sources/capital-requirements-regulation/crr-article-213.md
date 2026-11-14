@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-3", "su
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "304-305"
-timestamp: 2026-11-06
 ---
 
 # Article 213 - Requirements common to guarantees and credit derivatives

@@ -11,7 +11,6 @@ description: "CRR Article 392: Definition of a large exposure"
 tags: ["crr", "article", "part-four"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "619-619"
-timestamp: 2026-11-06
 ---
 
 # Article 392 - Definition of a large exposure

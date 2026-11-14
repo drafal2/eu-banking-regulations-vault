@@ -61,6 +61,12 @@ Run from the repo root:
     python .claude/skills/create-concepts/scripts/concept_coverage.py
     python .claude/skills/create-concepts/scripts/build_concept_backlog.py
 
+If the change touches a helper the extractor uses (``article_stem``,
+``kebab``, ``utf8_stdout``), also run its dry run. It parses the whole PDF and
+writes nothing:
+
+    python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> <outdir> --dry-run --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt
+
 What is in here
 ~~~~~~~~~~~~~~~
 * Paths: ``REPO_ROOT``, ``VAULT_ROOT``, ``CONCEPTS_DIR``, ``SOURCES_DIR``.
@@ -233,7 +239,8 @@ def section(text: str, heading: str) -> str:
 
 
 def kebab(term: str) -> str:
-    """Concept file stem for a term: "Gross jump-to-default amount" -> "gross-jump-to-default-amount"."""
+    """File-name form of a term or short name, used for concept file stems and
+    tags: "Gross jump-to-default amount" -> "gross-jump-to-default-amount", "CRR" -> "crr"."""
     term = term.lower().replace("’", "").replace("'", "")
     return re.sub(r"[^a-z0-9]+", "-", term).strip("-")
 
@@ -250,5 +257,5 @@ def utf8_stdout() -> None:
     for stream in (sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8")
-        except AttributeError:  # very old Python or redirected stream
+        except AttributeError:  # a replaced stream object such as StringIO has no reconfigure
             pass

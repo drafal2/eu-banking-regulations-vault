@@ -17,7 +17,6 @@ description: "CRR Article 301: Material scope"
 tags: ["crr", "article", "part-three", "title-ii", "chapter-6", "section-9"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "442-442"
-timestamp: 2026-11-06
 ---
 
 # Article 301 - Material scope

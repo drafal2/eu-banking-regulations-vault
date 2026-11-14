@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-2", "section-2", "sub-s
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "786-788"
-timestamp: 2026-11-06
 ---
 
 # Article 486 - Limits for grandfathering of items within Common Equity Tier 1, Additional Tier 1 and Tier 2 items

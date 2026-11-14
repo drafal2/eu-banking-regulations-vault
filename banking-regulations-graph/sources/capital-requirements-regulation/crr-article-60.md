@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-3", "section-2"]
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "94-95"
-timestamp: 2026-11-06
 ---
 
 # Article 60 - Deduction of holdings of Additional Tier 1 instruments where an institution does not have a significant investment in a financial sector entity

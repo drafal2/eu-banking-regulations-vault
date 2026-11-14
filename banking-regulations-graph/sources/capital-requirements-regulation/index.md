@@ -8,7 +8,6 @@ consolidated_version: "2027-01-01"
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 articles: 751
 tags: ["index", "crr"]
-timestamp: 2026-11-07
 ---
 
 # Regulation (EU) No 575/2013 (CRR)

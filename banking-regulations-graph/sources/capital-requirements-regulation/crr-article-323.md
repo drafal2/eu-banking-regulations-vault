@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-three", "title-iii", "chapter-2"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "462-463"
-timestamp: 2026-11-06
 ---
 
 # Article 323 - Operational risk management framework

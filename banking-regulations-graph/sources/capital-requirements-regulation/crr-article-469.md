@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-1", "section-3", "sub-s
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "762-763"
-timestamp: 2026-11-06
 ---
 
 # Article 469 - Deductions from Common Equity Tier 1 items

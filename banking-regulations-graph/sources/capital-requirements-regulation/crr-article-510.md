@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-ten", "title-ii"]
 amended_by: ["C2", "M8", "M20"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "834-837"
-timestamp: 2026-11-06
 ---
 
 # Article 510 - Net Stable Funding Requirements

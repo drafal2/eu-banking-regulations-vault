@@ -19,7 +19,6 @@ description: "CRR Article 262: Treatment of STS securitisations under the SEC-SA
 tags: ["crr", "article", "part-three", "title-ii", "chapter-5", "section-3", "sub-section-3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "364-364"
-timestamp: 2026-11-06
 ---
 
 # Article 262 - Treatment of STS securitisations under the SEC-SA

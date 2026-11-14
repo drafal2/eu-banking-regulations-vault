@@ -13,7 +13,6 @@ description: "CRR Article 378: Settlement/delivery risk"
 tags: ["crr", "article", "part-three", "title-v"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "579-579"
-timestamp: 2026-11-06
 ---
 
 # Article 378 - Settlement/delivery risk

@@ -17,7 +17,6 @@ description: "CRR Article 325bl: Scope of the internal default risk model"
 tags: ["crr", "article", "part-three", "title-iv", "chapter-1b", "section-3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "548-548"
-timestamp: 2026-11-06
 ---
 
 # Article 325bl - Scope of the internal default risk model

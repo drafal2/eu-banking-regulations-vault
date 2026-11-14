@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-two", "title-ii"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "133-133"
-timestamp: 2026-11-06
 ---
 
 # Article 88 - Qualifying own funds instruments included in consolidated Tier 2 capital

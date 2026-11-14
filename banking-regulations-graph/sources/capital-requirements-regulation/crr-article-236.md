@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-4", "su
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "331-332"
-timestamp: 2026-11-06
 ---
 
 # Article 236 - Calculating risk-weighted exposure amounts and expected loss amounts under the substitution approach where the guaranteed exposure is treated under the IRB Approach without the use of own estimates of LGD and a comparable direct exposure to the protection provider is treated under the IRB Approach

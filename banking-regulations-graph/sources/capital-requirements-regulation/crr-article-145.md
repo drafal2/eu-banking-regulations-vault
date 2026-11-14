@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-3", "section-1"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "219-219"
-timestamp: 2026-11-06
 ---
 
 # Article 145 - Prior experience of using IRB approaches

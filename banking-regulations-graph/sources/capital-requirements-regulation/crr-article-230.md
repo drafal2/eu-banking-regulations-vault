@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-4", "su
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "324-326"
-timestamp: 2026-11-06
 ---
 
 # Article 230 - Calculating risk-weighted exposure amounts and expected loss amounts for an exposure with an eligible funded credit protection under the IRB Approach

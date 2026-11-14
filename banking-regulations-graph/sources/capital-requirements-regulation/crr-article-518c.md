@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-ten", "title-ii"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "840-841"
-timestamp: 2026-11-06
 ---
 
 # Article 518c - Review of the framework for prudential requirements

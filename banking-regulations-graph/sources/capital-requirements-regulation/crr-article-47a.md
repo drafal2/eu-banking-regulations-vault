@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-2", "section-3", "sub-s
 amended_by: ["C4", "M7"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "74-77"
-timestamp: 2026-11-06
 ---
 
 # Article 47a - Non-performing exposures

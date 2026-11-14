@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-two", "title-ii"]
 amended_by: ["C2", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "127-128"
-timestamp: 2026-11-06
 ---
 
 # Article 83 - Qualifying Additional Tier 1 and Tier 2 capital issued by a special purpose entity

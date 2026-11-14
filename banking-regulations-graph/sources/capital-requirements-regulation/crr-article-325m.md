@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-1a", "section-3", "s
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "486-486"
-timestamp: 2026-11-06
 ---
 
 # Article 325m - Credit spread risk factors for non-securitisation

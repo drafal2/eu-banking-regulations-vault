@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 amended_by: ["C2", "M4", "M8", "M9", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "794-797"
-timestamp: 2026-11-06
 ---
 
 # Article 493 - Transitional provisions for large exposures

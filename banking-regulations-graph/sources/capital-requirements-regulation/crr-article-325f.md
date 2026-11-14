@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-1a", "section-2"]
 amended_by: ["C7", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "473-475"
-timestamp: 2026-11-11
 ---
 
 # Article 325f - Own funds requirements for delta and vega risks

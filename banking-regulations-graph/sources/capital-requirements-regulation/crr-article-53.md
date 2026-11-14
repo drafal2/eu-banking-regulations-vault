@@ -17,7 +17,6 @@ description: "CRR Article 53: Restrictions on the cancellation of distributions 
 tags: ["crr", "article", "part-two", "title-i", "chapter-3", "section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "90-90"
-timestamp: 2026-11-06
 ---
 
 # Article 53 - Restrictions on the cancellation of distributions on Additional Tier 1 instruments and features that could hinder the recapitalisation of the institution

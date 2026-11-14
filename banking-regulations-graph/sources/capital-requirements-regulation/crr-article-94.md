@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-i", "chapter-1", "section-1"]
 amended_by: ["M8", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "141-143"
-timestamp: 2026-11-06
 ---
 
 # Article 94 - Derogation for small trading book business

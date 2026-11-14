@@ -19,7 +19,6 @@ description: "CRR Article 218: Credit linked notes"
 tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-4", "sub-section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "309-309"
-timestamp: 2026-11-06
 ---
 
 # Article 218 - Credit linked notes

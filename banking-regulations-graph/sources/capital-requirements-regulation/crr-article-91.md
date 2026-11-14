@@ -13,7 +13,6 @@ description: "CRR Article 91: Exceptions"
 tags: ["crr", "article", "part-two", "title-iii"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "135-135"
-timestamp: 2026-11-06
 ---
 
 # Article 91 - Exceptions

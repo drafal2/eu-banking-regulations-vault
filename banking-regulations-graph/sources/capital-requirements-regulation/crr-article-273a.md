@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-6", "section-2"]
 amended_by: ["M8", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "385-386"
-timestamp: 2026-11-06
 ---
 
 # Article 273a - Conditions for using simplified methods for calculating the exposure value

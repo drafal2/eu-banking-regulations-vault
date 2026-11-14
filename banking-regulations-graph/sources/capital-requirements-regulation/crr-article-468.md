@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-1", "section-2"]
 amended_by: ["M11", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "761-762"
-timestamp: 2026-11-06
 ---
 
 # Article 468 - Temporary treatment of unrealised gains and losses measured at fair value through other comprehensive income

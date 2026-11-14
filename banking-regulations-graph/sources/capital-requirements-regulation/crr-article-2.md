@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-one", "title-i"]
 amended_by: ["M8", "M9"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "3-4"
-timestamp: 2026-11-06
 ---
 
 # Article 2 - Supervisory powers

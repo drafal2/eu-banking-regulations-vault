@@ -17,7 +17,6 @@ description: "CRR Article 55: Consequences of the conditions for Additional Tier
 tags: ["crr", "article", "part-two", "title-i", "chapter-3", "section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "92-92"
-timestamp: 2026-11-06
 ---
 
 # Article 55 - Consequences of the conditions for Additional Tier 1 instruments ceasing to be met

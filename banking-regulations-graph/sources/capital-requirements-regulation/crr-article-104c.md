@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-three", "title-i", "chapter-3"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "151-152"
-timestamp: 2026-11-06
 ---
 
 # Article 104c - Treatment of foreign exchange risk hedges of capital ratios

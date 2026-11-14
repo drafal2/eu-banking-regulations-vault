@@ -17,7 +17,6 @@ description: "CRR Article 57: Deductions of holdings of own Additional Tier 1 in
 tags: ["crr", "article", "part-two", "title-i", "chapter-3", "section-2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "93-93"
-timestamp: 2026-11-06
 ---
 
 # Article 57 - Deductions of holdings of own Additional Tier 1 instruments

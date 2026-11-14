@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-1"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "159-161"
-timestamp: 2026-11-06
 ---
 
 # Article 108 - Use of credit risk mitigation techniques under the Standardised Approach and the IRB Approach for credit risk and dilution risk

@@ -15,7 +15,6 @@ description: "CRR Article 495m: Transitional provisions on the calculation frequ
 tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "807-807"
-timestamp: 2026-11-06
 ---
 
 # Article 495m - Transitional provisions on the calculation frequency for the alternative internal model approach

@@ -17,7 +17,6 @@ description: "CRR Article 24: Valuation of assets and off-balance sheet items"
 tags: ["crr", "article", "part-one", "title-ii", "chapter-2", "section-3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "53-53"
-timestamp: 2026-11-06
 ---
 
 # Article 24 - Valuation of assets and off-balance sheet items

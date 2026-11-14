@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-one", "title-ii", "chapter-1"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "38-39"
-timestamp: 2026-11-06
 ---
 
 # Article 7 - Derogation from the application of prudential requirements on an individual basis

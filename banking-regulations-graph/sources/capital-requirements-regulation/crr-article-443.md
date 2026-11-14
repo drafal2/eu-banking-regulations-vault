@@ -13,7 +13,6 @@ description: "CRR Article 443: Disclosure of encumbered and unencumbered assets"
 tags: ["crr", "article", "part-eight", "title-ii"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "729-729"
-timestamp: 2026-11-06
 ---
 
 # Article 443 - Disclosure of encumbered and unencumbered assets

@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-2", "section-3", "sub-s
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "73-74"
-timestamp: 2026-11-06
 ---
 
 # Article 46 - Deduction of holdings of Common Equity Tier 1 instruments where an institution does not have a significant investment in a financial sector entity

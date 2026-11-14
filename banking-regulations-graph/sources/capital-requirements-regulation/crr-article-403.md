@@ -12,7 +12,6 @@ tags: ["crr", "article", "part-four"]
 amended_by: ["M5", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "634-636"
-timestamp: 2026-11-06
 ---
 
 # Article 403 - Substitution approach

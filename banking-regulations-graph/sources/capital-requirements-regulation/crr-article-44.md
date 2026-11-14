@@ -19,7 +19,6 @@ description: "CRR Article 44: Deduction of holdings of Common Equity Tier 1 inst
 tags: ["crr", "article", "part-two", "title-i", "chapter-2", "section-3", "sub-section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "72-72"
-timestamp: 2026-11-06
 ---
 
 # Article 44 - Deduction of holdings of Common Equity Tier 1 instruments of financial sector entities and where an institution has a reciprocal cross holding designed artificially to inflate own funds

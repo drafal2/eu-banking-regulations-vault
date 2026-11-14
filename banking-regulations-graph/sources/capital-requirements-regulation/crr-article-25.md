@@ -15,7 +15,6 @@ description: "CRR Article 25: Tier 1 capital"
 tags: ["crr", "article", "part-two", "title-i", "chapter-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "53-53"
-timestamp: 2026-11-06
 ---
 
 # Article 25 - Tier 1 capital

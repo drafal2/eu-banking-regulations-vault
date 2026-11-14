@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-one", "title-ii", "chapter-2", "section-3"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "51-52"
-timestamp: 2026-11-06
 ---
 
 # Article 21 - Joint decisions on the level of application of liquidity requirements

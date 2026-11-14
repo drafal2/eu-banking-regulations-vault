@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 amended_by: ["M13"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "799-799"
-timestamp: 2026-11-06
 ---
 
 # Article 494c - Grandfathering of senior securitisation positions

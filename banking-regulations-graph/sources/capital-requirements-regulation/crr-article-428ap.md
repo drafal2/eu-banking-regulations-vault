@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-six", "title-iv", "chapter-6", "section-2"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "685-686"
-timestamp: 2026-11-06
 ---
 
 # Article 428ap - 100 % available stable funding factor

@@ -19,7 +19,6 @@ description: "CRR Article 266: Calculation of risk-weighted exposure amounts und
 tags: ["crr", "article", "part-three", "title-ii", "chapter-5", "section-3", "sub-section-3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "370-370"
-timestamp: 2026-11-06
 ---
 
 # Article 266 - Calculation of risk-weighted exposure amounts under the Internal Assessment Approach

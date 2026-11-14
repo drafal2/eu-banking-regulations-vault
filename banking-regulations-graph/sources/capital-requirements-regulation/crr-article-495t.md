@@ -15,7 +15,6 @@ description: "CRR Article 495t: Transitional provisions on the treatment of inst
 tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "809-809"
-timestamp: 2026-11-06
 ---
 
 # Article 495t - Transitional provisions on the treatment of instruments in the ACTP portfolio

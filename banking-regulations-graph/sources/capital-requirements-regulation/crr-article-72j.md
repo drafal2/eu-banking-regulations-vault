@@ -17,7 +17,6 @@ description: "CRR Article 72j: Trading book exception from deductions from eligi
 tags: ["crr", "article", "part-two", "title-i", "chapter-5a", "section-2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "115-115"
-timestamp: 2026-11-06
 ---
 
 # Article 72j - Trading book exception from deductions from eligible liabilities items

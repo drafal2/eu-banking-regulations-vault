@@ -13,7 +13,6 @@ description: "CRR Article 1: Scope"
 tags: ["crr", "article", "part-one", "title-i"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "3-3"
-timestamp: 2026-11-06
 ---
 
 # Article 1 - Scope

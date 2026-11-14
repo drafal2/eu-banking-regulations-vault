@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-six", "title-iv", "chapter-4", "section-2"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "680-681"
-timestamp: 2026-11-06
 ---
 
 # Article 428ag - 85 % required stable funding factor

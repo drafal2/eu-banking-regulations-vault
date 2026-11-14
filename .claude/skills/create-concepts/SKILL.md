@@ -12,7 +12,7 @@ Three scripts in `.claude/skills/create-concepts/scripts/` support the work (all
 | Script | Purpose |
 |---|---|
 | `build_concept_backlog.py` | writes `concept-backlog.md`: every defined term (from the definitions articles), its aliases, where it is defined, how many articles mention it, and the concept that covers it |
-| `concept_coverage.py` | how many source articles are cited by a concept, per part, title or chapter; `--filter "PART THREE/TITLE IV" --uncited` lists the gaps |
+| `concept_coverage.py` | how many source articles are cited by a concept, per part, title or chapter; `--filter "PART THREE/TITLE IV" --uncited` lists the gaps; delegated, transitional and final-provision articles are skipped unless `--all` is given |
 | `lint_concepts.py` | checks the notes (links, sections, two-way Related, index, em dashes, LaTeX delimiters); exit code 1 on errors |
 
 ## Ground rules (why they matter)

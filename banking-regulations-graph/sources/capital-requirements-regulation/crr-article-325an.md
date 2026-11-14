@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-1a", "section-6", "s
 amended_by: ["C7", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "516-517"
-timestamp: 2026-11-06
 ---
 
 # Article 325an - Intra-bucket correlations for credit spread risk for securitisations not included in the ACTP

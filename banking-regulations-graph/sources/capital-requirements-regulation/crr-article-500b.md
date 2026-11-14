@@ -15,7 +15,6 @@ description: "CRR Article 500b: Temporary exclusion of certain exposures to cent
 tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "815-815"
-timestamp: 2026-11-06
 ---
 
 # Article 500b - Temporary exclusion of certain exposures to central banks from the total exposure measure in view of the COVID-19 pandemic

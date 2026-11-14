@@ -19,7 +19,6 @@ description: "CRR Article 258: Conditions for the use of the Internal Ratings Ba
 tags: ["crr", "article", "part-three", "title-ii", "chapter-5", "section-3", "sub-section-3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "359-359"
-timestamp: 2026-11-06
 ---
 
 # Article 258 - Conditions for the use of the Internal Ratings Based Approach (SEC-IRBA)

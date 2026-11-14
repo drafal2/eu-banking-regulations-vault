@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-ten", "title-iia"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "843-843"
-timestamp: 2026-11-06
 ---
 
 # Article 519d - Minimum haircut floor framework for securities financing transactions

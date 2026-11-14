@@ -17,7 +17,6 @@ description: "CRR Article 246: Operational requirements for early amortisation p
 tags: ["crr", "article", "part-three", "title-ii", "chapter-5", "section-2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "345-345"
-timestamp: 2026-11-06
 ---
 
 # Article 246 - Operational requirements for early amortisation provisions

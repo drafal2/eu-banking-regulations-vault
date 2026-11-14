@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-three", "title-vi"]
 amended_by: ["C2", "M17", "M19"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "581-583"
-timestamp: 2026-11-06
 ---
 
 # Article 382 - Scope

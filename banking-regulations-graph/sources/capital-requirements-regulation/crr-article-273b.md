@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-6", "section-2"]
 amended_by: ["M8", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "386-387"
-timestamp: 2026-11-06
 ---
 
 # Article 273b - Non-compliance with the conditions for using simplified methods for calculating the exposure value of derivatives and the simplified approach for calculating the own funds requirements for CVA risk

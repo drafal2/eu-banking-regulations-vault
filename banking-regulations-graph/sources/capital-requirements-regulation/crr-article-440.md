@@ -13,7 +13,6 @@ description: "CRR Article 440: Disclosure of countercyclical capital buffers"
 tags: ["crr", "article", "part-eight", "title-ii"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "728-728"
-timestamp: 2026-11-06
 ---
 
 # Article 440 - Disclosure of countercyclical capital buffers

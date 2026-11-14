@@ -15,7 +15,6 @@ description: "CRR Article 495h: Transitional arrangements for the use of the alt
 tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "805-805"
-timestamp: 2026-11-06
 ---
 
 # Article 495h - Transitional arrangements for the use of the alternative internal model approach for market risk

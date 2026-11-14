@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-one", "title-ii", "chapter-2", "section-1"]
 amended_by: ["M9"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "45-45"
-timestamp: 2026-11-06
 ---
 
 # Article 14 - Application of requirements of Article 5 of Regulation (EU) 2017/2402 on a consolidated basis

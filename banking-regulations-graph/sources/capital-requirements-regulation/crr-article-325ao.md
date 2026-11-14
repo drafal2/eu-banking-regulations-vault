@@ -19,7 +19,6 @@ description: "CRR Article 325ao: Correlations across buckets for credit spread r
 tags: ["crr", "article", "part-three", "title-iv", "chapter-1a", "section-6", "sub-section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "517-517"
-timestamp: 2026-11-06
 ---
 
 # Article 325ao - Correlations across buckets for credit spread risk for securitisations not included in the ACTP

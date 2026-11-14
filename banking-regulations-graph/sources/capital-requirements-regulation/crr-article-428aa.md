@@ -17,7 +17,6 @@ description: "CRR Article 428aa: 30 % required stable funding factor"
 tags: ["crr", "article", "part-six", "title-iv", "chapter-4", "section-2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "678-678"
-timestamp: 2026-11-06
 ---
 
 # Article 428aa - 30 % required stable funding factor

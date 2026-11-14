@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-4", "section-2"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "100-100"
-timestamp: 2026-11-06
 ---
 
 # Article 67 - Deductions of holdings of own Tier 2 instruments

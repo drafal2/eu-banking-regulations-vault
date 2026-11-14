@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-5"]
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "334-335"
-timestamp: 2026-11-06
 ---
 
 # Article 239 - Valuation of protection

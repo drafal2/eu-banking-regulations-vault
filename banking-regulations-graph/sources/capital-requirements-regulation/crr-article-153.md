@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-3", "section-2", "su
 amended_by: ["C2", "M5", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "231-234"
-timestamp: 2026-11-06
 ---
 
 # Article 153 - Risk-weighted exposure amounts for exposures to central governments and central banks, exposures to regional governments, local authorities and public sector entities, exposures to institutions and exposures to corporates

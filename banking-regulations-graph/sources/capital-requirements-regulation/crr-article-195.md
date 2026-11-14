@@ -19,7 +19,6 @@ description: "CRR Article 195: On-balance sheet netting"
 tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-2", "sub-section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "284-284"
-timestamp: 2026-11-06
 ---
 
 # Article 195 - On-balance sheet netting

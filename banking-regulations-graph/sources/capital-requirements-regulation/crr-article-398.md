@@ -11,7 +11,6 @@ description: "CRR Article 398: Procedures to prevent institutions from avoiding 
 tags: ["crr", "article", "part-four"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "627-627"
-timestamp: 2026-11-06
 ---
 
 # Article 398 - Procedures to prevent institutions from avoiding the additional own funds requirement

@@ -2,7 +2,6 @@
 title: "Concept backlog"
 description: "Defined terms of the onboarded regulations, ranked by number of articles that mention them"
 tags: ["backlog", "generated"]
-timestamp: 2026-11-07
 ---
 
 # Concept backlog

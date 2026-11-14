@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-5", "section-3", "su
 amended_by: ["M13"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "357-358"
-timestamp: 2026-11-06
 ---
 
 # Article 256 - Determination of attachment point (A) and detachment point (D)

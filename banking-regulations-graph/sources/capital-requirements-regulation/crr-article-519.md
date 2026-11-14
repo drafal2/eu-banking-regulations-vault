@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-ten", "title-ii"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "841-841"
-timestamp: 2026-11-06
 ---
 
 # Article 519 - Deduction of defined benefit pension fund assets from Common Equity Tier 1 items

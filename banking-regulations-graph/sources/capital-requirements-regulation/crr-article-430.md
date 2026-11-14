@@ -12,7 +12,6 @@ tags: ["crr", "article", "part-seven-a"]
 amended_by: ["M8", "M13", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "708-712"
-timestamp: 2026-11-06
 ---
 
 # Article 430 - Reporting on prudential requirements and financial information

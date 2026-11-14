@@ -38,7 +38,6 @@ from __future__ import annotations
 
 import argparse
 import collections
-import datetime as dt
 import re
 import sys
 from pathlib import Path
@@ -143,14 +142,12 @@ def main(argv=None) -> int:
         rows.append({**e, "mentions": mentions, "concept": covered})
     rows.sort(key=lambda r: (-r["mentions"], r["term"].lower()))
 
-    today = dt.date.today().isoformat()
     n_cov = sum(1 for r in rows if r["concept"])
     lines = [
         "---",
         'title: "Concept backlog"',
         'description: "Defined terms of the onboarded regulations, ranked by number of articles that mention them"',
         'tags: ["backlog", "generated"]',
-        f"timestamp: {today}",
         "---",
         "",
         "# Concept backlog",

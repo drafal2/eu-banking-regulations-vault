@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-six", "title-iv", "chapter-2"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "666-667"
-timestamp: 2026-11-06
 ---
 
 # Article 428h - Preferential treatment within a group or within an institutional protection scheme

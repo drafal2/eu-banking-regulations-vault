@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 amended_by: ["C7", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "797-798"
-timestamp: 2026-11-06
 ---
 
 # Article 494 - Transitional provisions concerning the requirement for own funds and eligible liabilities

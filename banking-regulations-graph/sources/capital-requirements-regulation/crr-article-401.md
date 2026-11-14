@@ -12,7 +12,6 @@ tags: ["crr", "article", "part-four"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "632-633"
-timestamp: 2026-11-06
 ---
 
 # Article 401 - Calculating the effect of the use of credit risk mitigation techniques

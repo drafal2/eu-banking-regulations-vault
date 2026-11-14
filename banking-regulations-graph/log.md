@@ -1,5 +1,9 @@
 # Log
 
+## [2026-11-14 17:37] update | generation timestamps removed from generated files
+
+- The generation date (`timestamp`) is no longer written in the CRR articles, `sources/index.md`, `sources/capital-requirements-regulation/index.md`, `concept-backlog.md` and the formula review page. They were regenerated without it; the only change in them is the removed `timestamp:` line. Concept notes keep `timestamp`.
+
 ## [2026-11-11 22:10] update | concepts: sensitivities-based-method, alternative specification as LaTeX
 
 - `sensitivities-based-method` now carries the alternative specification of `S_b` and `S_c` (Art. 325f(8)) as LaTeX, copied word for word from the corrected article, replacing the version with the minus sign as plain text.

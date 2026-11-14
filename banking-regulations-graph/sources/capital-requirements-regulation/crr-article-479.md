@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-1", "section-4"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "780-781"
-timestamp: 2026-11-06
 ---
 
 # Article 479 - Recognition in consolidated Common Equity Tier 1 capital of instruments and items that do not qualify as minority interests

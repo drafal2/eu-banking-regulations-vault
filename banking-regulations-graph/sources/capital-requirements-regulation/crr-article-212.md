@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-3", "su
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "303-304"
-timestamp: 2026-11-06
 ---
 
 # Article 212 - Requirements for other funded credit protection

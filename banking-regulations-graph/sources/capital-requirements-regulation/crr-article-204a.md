@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-2", "su
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "295-295"
-timestamp: 2026-11-06
 ---
 
 # Article 204a - Eligible types of equity derivatives

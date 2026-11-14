@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-2", "su
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "285-285"
-timestamp: 2026-11-06
 ---
 
 # Article 196 - Master netting agreements covering repurchase transactions or securities or commodities lending or borrowing transactions or other capital market-driven transactions

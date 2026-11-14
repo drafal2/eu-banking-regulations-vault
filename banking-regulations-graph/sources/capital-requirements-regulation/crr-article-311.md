@@ -17,7 +17,6 @@ description: "CRR Article 311: Own funds requirements for exposures to CCPs that
 tags: ["crr", "article", "part-three", "title-ii", "chapter-6", "section-9"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "449-449"
-timestamp: 2026-11-06
 ---
 
 # Article 311 - Own funds requirements for exposures to CCPs that cease to meet certain conditions

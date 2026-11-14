@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 amended_by: ["M22"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "808-809"
-timestamp: 2026-11-06
 ---
 
 # Article 495p - Transitional provisions on own funds requirements for residual risk add-on under the alternative standardised approach

@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-5", "section-4"]
 amended_by: ["M5"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "377-378"
-timestamp: 2026-11-06
 ---
 
 # Article 270d - Use of credit assessments

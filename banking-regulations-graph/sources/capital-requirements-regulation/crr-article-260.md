@@ -19,7 +19,6 @@ description: "CRR Article 260: Treatment of STS securitisations under the SEC-IR
 tags: ["crr", "article", "part-three", "title-ii", "chapter-5", "section-3", "sub-section-3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "362-362"
-timestamp: 2026-11-06
 ---
 
 # Article 260 - Treatment of STS securitisations under the SEC-IRBA

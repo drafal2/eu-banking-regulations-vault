@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-2", "su
 amended_by: ["C2", "M5", "M9", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "285-288"
-timestamp: 2026-11-06
 ---
 
 # Article 197 - Eligibility of collateral under all approaches and methods

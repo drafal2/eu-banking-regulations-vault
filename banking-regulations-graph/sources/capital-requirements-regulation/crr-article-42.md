@@ -19,7 +19,6 @@ description: "CRR Article 42: Deduction of holdings of own Common Equity Tier 1 
 tags: ["crr", "article", "part-two", "title-i", "chapter-2", "section-3", "sub-section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "71-71"
-timestamp: 2026-11-06
 ---
 
 # Article 42 - Deduction of holdings of own Common Equity Tier 1 instruments

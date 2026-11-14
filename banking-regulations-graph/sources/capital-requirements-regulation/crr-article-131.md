@@ -17,7 +17,6 @@ description: "CRR Article 131: Exposures to institutions and corporates with a s
 tags: ["crr", "article", "part-three", "title-ii", "chapter-2", "section-2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "199-199"
-timestamp: 2026-11-06
 ---
 
 # Article 131 - Exposures to institutions and corporates with a short-term credit assessment
