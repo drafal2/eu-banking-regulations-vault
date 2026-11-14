@@ -83,6 +83,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import fitz  # PyMuPDF
+from pymupdf.table import extract_cells
 
 # Shared vault helpers live in .claude/lib/vault_lib.py (read its docstring
 # before changing them): the article file name convention.
@@ -757,6 +758,71 @@ def _prose_words(text: str) -> int:
     return sum(1 for w in re.findall(r"[A-Za-z]+", text) if w.lower() in PROSE_WORDS)
 
 
+def _cell_with_scripts(lines: list[list[dict]]) -> str | None:
+    """Rebuild a table cell from the spans of its PDF lines when it holds a
+    sub- or superscript (a span smaller than the main size of the cell): the
+    script becomes inline math on the token before it, as in text rows.
+    Returns None when the cell has no such span. The PDF lines are joined with
+    <br> as PyMuPDF does; a script that continues on the next line is merged."""
+    lines = [[s for s in ln if s["text"].strip()] for ln in lines]
+    lines = [ln for ln in lines if ln]
+    if not lines:
+        return None
+    main = max(s["size"] for ln in lines for s in ln)
+    if not any(s["size"] < main * 0.8 for ln in lines for s in ln):
+        return None
+    all_main = sorted(s["bbox"][3] for ln in lines for s in ln if s["size"] >= main * 0.8)
+    parts: list[tuple[str, str]] = []
+    for ln in lines:
+        own = sorted(s["bbox"][3] for s in ln if s["size"] >= main * 0.8)
+        base_y1 = (own or all_main)[len(own or all_main) // 2]
+        lp: list[tuple[str, str]] = []
+        for s in sorted(ln, key=lambda s: s["bbox"][0]):
+            if s["size"] < main * 0.8:
+                role = "sup" if s["bbox"][3] < base_y1 - 2 else "sub"
+                text = s["text"].strip()
+            else:
+                role, text = "norm", s["text"]
+            if lp and lp[-1][0] == role and role != "norm":
+                lp[-1] = (role, lp[-1][1] + text)
+            else:
+                lp.append((role, text))
+        if parts and parts[-1][0] != "norm" and parts[-1][0] == lp[0][0]:
+            parts[-1] = (parts[-1][0], parts[-1][1] + lp[0][1])
+            lp = lp[1:]
+        elif parts:
+            parts.append(("norm", "\n"))
+        parts += lp
+    md = md_from_parts(parts)
+    return re.sub(r" ?\n ?", "<br>", md)
+
+
+def table_markdown(t, all_lines) -> str:
+    """t.to_markdown(), with the cells that hold sub- or superscripts rebuilt
+    by _cell_with_scripts (the other cells stay as PyMuPDF wrote them)."""
+    md = t.to_markdown().strip()
+    for row in t.rows:
+        for cell in row.cells:
+            if cell is None:
+                continue
+            box = fitz.Rect(cell)
+            cell_lines = [[s for s in ss
+                           if box.contains(fitz.Point((s["bbox"][0] + s["bbox"][2]) / 2,
+                                                      (s["bbox"][1] + s["bbox"][3]) / 2))]
+                          for _, ss in all_lines]
+            new = _cell_with_scripts(cell_lines)
+            if new is None or "|" in new:
+                continue
+            old = extract_cells(t.textpage, cell, markdown=True)
+            if not old:
+                continue
+            md = re.sub(r"(?<=\|)" + re.escape(old) + r"(?=\|)", lambda _m: new, md)
+            old_header = old.replace("\n", "<br>")
+            if old_header != old:
+                md = re.sub(r"(?<=\|)" + re.escape(old_header) + r"(?=\|)", lambda _m: new, md)
+    return md
+
+
 def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
               image_prefix: str = "img") -> list[Row]:
     """Turn one PDF page into a list of rows (lines), top to bottom.
@@ -959,7 +1025,7 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
 
     # 7. Tables become markdown tables ("| a | b |").
     for t, tb in zip(tables, tboxes):
-        md = t.to_markdown().strip()
+        md = table_markdown(t, all_lines)
         md = MARKER_RE.sub("", md).replace("◄", "")
         md = md.replace("\xad<br>", "").replace("\xad", "")
         rows.append(Row(pno, tb.y0, tb.x0, 9.5, md, False, False, is_table=True))
