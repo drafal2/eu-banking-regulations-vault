@@ -32,7 +32,11 @@ The script relies on the layout of EUR-Lex consolidated texts:
   ``p<page>-text-<n>``, with an automatic LaTeX draft built from the spans.
   A draft is used in the article when the formulas file has no entry for the
   id. ``--draft-text-formulas`` appends the drafts to the ``--formulas``
-  file so they can be corrected there.
+  file so they can be corrected there. Each draft gets a ``# row: <text>``
+  comment line with the plain text of its row (a fingerprint). On every run
+  the fingerprints are compared with the rows the ids point at now, and a
+  warning lists ids that shifted because ids are positional (a new text
+  formula on a page renumbers the later ones).
 * ``--review PATH`` writes a markdown page that renders every formula of the
   formulas file, grouped by article with a link to its PDF page, for
   validation against the PDF.
@@ -250,6 +254,60 @@ def latex_display(fid: str) -> str:
     return f"$$\n{tex.strip()}\n$$"
 
 
+def load_row_fingerprints(path: Path) -> tuple[dict[str, str], int]:
+    """Read the ``# row: <text>`` fingerprints of a formulas file.
+
+    ``--draft-text-formulas`` writes the plain text of the row a text id
+    (``p<page>-text-<n>``) was drafted for, as a comment directly under its
+    ``=== <id>`` line. Returns ``(id -> fingerprint, number of text ids in the
+    file without one)``. ``load_formulas`` ignores these lines, so values do
+    not change. Not read for ``.json`` files.
+    """
+    if path.suffix == ".json":
+        return {}, 0
+    out: dict[str, str] = {}
+    texts: set[str] = set()
+    fid = None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^===\s*(\S+)\s*$", line)
+        if m:
+            fid = m.group(1)
+            if "-text-" in fid:
+                texts.add(fid)
+        elif fid and line.startswith("# row:"):
+            out[fid] = " ".join(line[len("# row:"):].split())
+    return out, len(texts - set(out))
+
+
+def report_drift(path: Path | None) -> None:
+    """Warn about text ids whose row changed since the formulas file was made.
+
+    Text ids are positional, so a new text formula on a page shifts the later
+    ids and their entries would silently apply to other rows. Compare each
+    stored fingerprint with the row the id points at in this run.
+    """
+    if not path or not path.exists():
+        return
+    stored, nofp = load_row_fingerprints(path)
+    by_row: dict[tuple[int, str], str] = {}
+    for fid, row in ROW_TEXT.items():
+        by_row[(int(fid.split("-")[0][1:]), row)] = fid
+    moved = []
+    for fid in sorted(stored, key=fid_key):
+        if fid in ROW_TEXT and stored[fid] != ROW_TEXT[fid]:
+            moved.append(fid)
+    if moved:
+        print(f"WARNING: {len(moved)} text ids now point at a different row (ids shifted?):")
+        for fid in moved:
+            page = int(fid.split("-")[0][1:])
+            new_id = by_row.get((page, stored[fid]))
+            print(f"  {fid}: file row: {stored[fid]!r}; PDF row now: {ROW_TEXT[fid]!r}"
+                  + (f" -> now {new_id}" if new_id else ""))
+    if nofp:
+        print(f"{nofp} text ids in the formulas file have no '# row:' fingerprint "
+              "(drift cannot be checked for them)")
+
+
 def load_formulas(path: Path) -> dict[str, str]:
     """Read a formula file.
 
@@ -345,6 +403,7 @@ TEX_FUNCS = {"max", "min", "ln", "exp", "log"}
 TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)*|[A-Za-z][A-Za-z'’]*(?:-[A-Za-z]+)*|\s+|.")
 WORD_RE = re.compile(r"[A-Z]?[a-z]{2,}(?:-[A-Za-z]+)*|[a-z]{2,}")
 DRAFTS: dict[str, str] = {}  # text-formula id -> automatic LaTeX draft
+ROW_TEXT: dict[str, str] = {}  # text-formula id -> plain text of its row(s), the fingerprint
 
 
 def tex_from_text(text: str, script: bool = False) -> str:
@@ -771,7 +830,8 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
                 if bx.x0 >= MARGIN_X:
                     box |= bx
             bold = bool(main) and all("Bold" in s["font"] for s in main)  # e.g. a title
-            text_units.append([row_y, tf[0], tf[1], box, markers, size, bold])
+            text_units.append([row_y, tf[0], tf[1], box, markers, size, bold,
+                               " ".join(text.split())])
             continue
         rows.append(Row(
             page=pno,
@@ -817,19 +877,21 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
     for u in text_units:
         prev = merged[-1] if merged else None
         if u[1] == "cont" and not (prev and prev[1] == "display"
-                                   and u[0] - prev[7] < max(u[5], 8) * 1.6):
+                                   and u[0] - prev[8] < max(u[5], 8) * 1.6):
             u = [u[0], "inline", "md:" + _inline_fragment(u[2])] + u[3:]
         if prev and prev[1] == "display" and u[1] in ("display", "cont") \
-                and u[0] - prev[7] < max(u[5], 8) * 1.6:
+                and u[0] - prev[8] < max(u[5], 8) * 1.6:
             prev[2] += " " + u[2]
             prev[3] |= u[3]
             prev[4] += u[4]
-            prev[7] = u[0]
+            prev[7] += " " + u[7]
+            prev[8] = u[0]
         else:
             merged.append(u + [u[0]])
-    for k, (y, kind, draft, box, markers, size, bold, y_last) in enumerate(merged, 1):
+    for k, (y, kind, draft, box, markers, size, bold, plain, y_last) in enumerate(merged, 1):
         fid = f"p{pno}-text-{k}"
         DRAFTS[fid] = draft
+        ROW_TEXT[fid] = plain
         if image_dir is not None:
             image_dir.mkdir(parents=True, exist_ok=True)
             page.get_pixmap(clip=box + (-4, -3, 4, 3), dpi=200).save(image_dir / f"{fid}.png")
@@ -1262,7 +1324,8 @@ def main(argv=None) -> int:
                     help="folder where formula crops (PNG) are saved for transcription")
     ap.add_argument("--draft-text-formulas", action="store_true",
                     help="append automatic LaTeX drafts of formulas written in ordinary "
-                         "fonts (ids p<page>-text-<n>) to the --formulas file")
+                         "fonts (ids p<page>-text-<n>) to the --formulas file, each "
+                         "with a '# row:' fingerprint used to warn about shifted ids")
     ap.add_argument("--review", type=Path,
                     help="write a markdown page rendering every transcribed formula, "
                          "grouped by article, for visual validation")
@@ -1297,6 +1360,7 @@ def main(argv=None) -> int:
                 render(art, footnotes, args), encoding="utf-8", newline="\n")
     # Final report: formula ids in the file that no longer match the PDF,
     # automatic drafts, the review page, and formulas still without LaTeX.
+    report_drift(args.formulas)
     stale = sorted(FILE_IDS - SEEN, key=fid_key)
     if stale:
         print(f"WARNING: {len(stale)} ids in the formulas file were not found in the PDF "
@@ -1309,7 +1373,7 @@ def main(argv=None) -> int:
                 fh.write("\n# Formulas written in ordinary fonts: automatic drafts "
                          f"added {today}, review against the PDF\n")
                 for fid in ids:
-                    fh.write(f"\n=== {fid}\n{DRAFTS[fid]}\n")
+                    fh.write(f"\n=== {fid}\n# row: {ROW_TEXT[fid]}\n{DRAFTS[fid]}\n")
             print(f"{len(ids)} text-formula drafts appended to {args.formulas}")
         else:
             print(f"{len(AUTO)} text formulas use automatic drafts "
