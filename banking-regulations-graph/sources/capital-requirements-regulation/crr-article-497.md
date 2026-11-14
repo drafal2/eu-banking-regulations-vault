@@ -40,7 +40,7 @@ $$
 
 where:
 
-$K_{CM i}$ = the own funds requirement;
+$K_{CM_{i}}$ = the own funds requirement;
 
 $K_{CCP}$ = the hypothetical capital of the QCCP communicated to the institution by the QCCP in accordance with Article 50c of Regulation (EU) No 648/2012;
 

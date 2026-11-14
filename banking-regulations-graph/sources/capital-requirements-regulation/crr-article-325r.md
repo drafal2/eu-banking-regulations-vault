@@ -34,7 +34,7 @@ $$
 
 where:
 
-$S_{r kt}$ = the sensitivities to risk factors consisting of risk-free rates;
+$S_{r_{kt}}$ = the sensitivities to risk factors consisting of risk-free rates;
 
 $r_{kt}$ = the rate of a risk-free curve k with maturity t;
 
@@ -50,7 +50,7 @@ $$
 
 where:
 
-$S_{x j}$ = the sensitivities to risk factors consisting of inflation risk and cross-currency basis;
+$S_{x_{j}}$ = the sensitivities to risk factors consisting of inflation risk and cross-currency basis;
 
 $\overline{x}_{ji}$ = a vector of m components representing the implied inflation curve or the cross-currency basis curve for a given currency j with m being equal to the number of inflation or cross-currency related variables used in the pricing model of instrument i;
 
@@ -68,7 +68,7 @@ $$
 
 where:
 
-$S_{CS kt}$ = the delta credit spread risk sensitivities for all securitisation and non-securitisation positions;
+$S_{CS_{kt}}$ = the delta credit spread risk sensitivities for all securitisation and non-securitisation positions;
 
 $\text{cs}_{kt}$ = the value of the credit spread rate of an issuer j at maturity t;
 
@@ -100,7 +100,7 @@ $$
 
 where:
 
-$S_{x k}$ = the sensitivities to risk factors consisting of equity repo rates;
+$S_{x_{k}}$ = the sensitivities to risk factors consisting of equity repo rates;
 
 $k$ = the index that denotes the equity;
 

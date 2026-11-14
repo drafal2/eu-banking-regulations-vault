@@ -27,7 +27,7 @@ pages: "234-236"
 1. The risk-weighted exposure amounts for retail exposures shall be calculated in accordance with the following formulae:
 
 $$
-\text{Risk} - \text{weighted exposure amount} = RW \cdot \text{exposure value}
+\text{Risk-weighted exposure amount} = RW \cdot \text{exposure value}
 $$
 
 where the risk weight RW is defined as follows:

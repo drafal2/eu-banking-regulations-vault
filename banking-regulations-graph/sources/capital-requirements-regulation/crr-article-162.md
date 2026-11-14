@@ -58,13 +58,13 @@ $$
 
 where:
 
-$S_{t k}$ = a dummy variable whose value at future period $t_{k}$ is equal to 0 if $t_{k} > 1$ year and to 1 if $t_{k} \leq 1$;
+$S_{t_{k}}$ = a dummy variable whose value at future period $t_{k}$ is equal to 0 if $t_{k} > 1$ year and to 1 if $t_{k} \leq 1$;
 
-$EE_{t k}$ = the expected exposure at the future period $t_{k}$;
+$EE_{t_{k}}$ = the expected exposure at the future period $t_{k}$;
 
-$\text{Effective} EE_{t k}$ = the effective expected exposure at the future period $t_{k}$;
+$\text{Effective} EE_{t_{k}}$ = the effective expected exposure at the future period $t_{k}$;
 
-$\text{df}_{t k}$ = the risk-free discount factor for future time period $t_{k}$;
+$\text{df}_{t_{k}}$ = the risk-free discount factor for future time period $t_{k}$;
 
 $\Delta t_{k} = t_{k} - t_{k-1}$;
 

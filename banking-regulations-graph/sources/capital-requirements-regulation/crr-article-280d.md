@@ -40,7 +40,7 @@ $AddOn^{\text{Equity}}$ = the equity risk category add-on;
 
 $j$ = the index that denotes all the equity risk hedging sets established in accordance with point (d) of Article 277a(1) and Article 277a(2) for the netting set; and
 
-$AddOn^{\text{Equity}}$ = the equity risk category add-on for hedging set j calculated in accordance with paragraph 3.
+$AddOn^{\text{Equity}}_{j}$ = the equity risk category add-on for hedging set j calculated in accordance with paragraph 3.
 
 3. Institutions shall calculate the equity risk category add-on for hedging set j as follows:
 

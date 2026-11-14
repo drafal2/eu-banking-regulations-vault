@@ -434,6 +434,7 @@ TEX_SYMBOLS = {
 TEX_FUNCS = {"max", "min", "ln", "exp", "log"}
 TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)*|[A-Za-z][A-Za-z'’]*(?:-[A-Za-z]+)*|\s+|.")
 WORD_RE = re.compile(r"[A-Z]?[a-z]{2,}(?:-[A-Za-z]+)*|[a-z]{2,}")
+INWORD_DASH_RE = re.compile(r"(?<=[A-Za-z]{2})[–—](?=[A-Za-z]{2})")  # "csr–unhedged"
 DRAFTS: dict[str, str] = {}  # text-formula id -> automatic LaTeX draft
 ROW_TEXT: dict[str, str] = {}  # text-formula id -> plain text of its row(s), the fingerprint
 
@@ -441,7 +442,14 @@ ROW_TEXT: dict[str, str] = {}  # text-formula id -> plain text of its row(s), th
 def tex_from_text(text: str, script: bool = False) -> str:
     """LaTeX for a run of plain characters: words become \text{}, symbols
     are mapped to LaTeX commands, decimal commas are protected. In sub- and
-    superscripts (script=True) short lowercase tokens stay symbols."""
+    superscripts (script=True) short lowercase tokens stay symbols.
+
+    A dash with no space around it between two words of at least two letters
+    is a hyphen inside one word ("csr–unhedged" -> \text{csr-unhedged}). A
+    dash between single letters ("D–K") or with spaces stays a minus: code
+    cannot tell "Risk – weighted" from "gross loss – recovery".
+    """
+    text = INWORD_DASH_RE.sub("-", text)
     out: list[str] = []
     words: list[str] = []
 
@@ -480,7 +488,13 @@ def tex_from_text(text: str, script: bool = False) -> str:
 
 
 def _span_roles(spans: list[dict]) -> list[tuple[str, str]]:
-    """Split a row into (role, text) parts: norm, sub or sup."""
+    """Split a row into (role, text) parts: norm, sub or sup.
+
+    A script span clearly smaller than the script span before it is a nested
+    level, with role sub2 or sup2: S with subscript t and sub-subscript k
+    (three font sizes) becomes S_{t_{k}}, not S_{t k}. Callers that only ask
+    whether a part is "norm" are not affected.
+    """
     spans = [s for s in spans if s["text"].strip()]
     if not spans:
         return []
@@ -488,15 +502,26 @@ def _span_roles(spans: list[dict]) -> list[tuple[str, str]]:
     base = sorted(s["bbox"][3] for s in spans if s["size"] >= main * 0.8)
     base_y1 = base[len(base) // 2]
     parts: list[tuple[str, str]] = []
+    last_script = 0.0  # size of the previous script span
     for s in sorted(spans, key=lambda s: s["bbox"][0]):
         role = "norm"
         if s["size"] < main * 0.8:
             role = "sup" if s["bbox"][3] < base_y1 - 2 else "sub"
-        if parts and parts[-1][0] == role and role != "norm":
-            parts[-1] = (role, parts[-1][1] + s["text"])
+        prev = parts[-1][0] if parts else ""
+        if role != "norm" and prev.rstrip("2") == role:
+            if prev == role and s["size"] < last_script * 0.8:
+                parts.append((role + "2", s["text"]))  # nested level
+            else:
+                parts[-1] = (prev, parts[-1][1] + s["text"])
         else:
             parts.append((role, s["text"]))
+        if role != "norm":
+            last_script = s["size"]
     return parts
+
+
+def _script_open(role: str) -> str:
+    return "_{" if role.startswith("sub") else "^{"
 
 
 def tex_from_parts(parts: list[tuple[str, str]]) -> str:
@@ -504,8 +529,11 @@ def tex_from_parts(parts: list[tuple[str, str]]) -> str:
     for role, t in parts:
         if role == "norm":
             out += " " + tex_from_text(t)
+        elif role.endswith("2") and out.endswith("}"):
+            # nested level inside the script just written: S_{t} -> S_{t_{k}}
+            out = out[:-1] + _script_open(role) + tex_from_text(t, True) + "}}"
         else:
-            out = out.rstrip() + ("_{" if role == "sub" else "^{") + tex_from_text(t, True) + "}"
+            out = out.rstrip() + _script_open(role) + tex_from_text(t, True) + "}"
     out = re.sub(r"\s+", " ", out).strip()
     # a full-size star after a symbol is a superscript: "t * = 0,25"
     out = re.sub(r"(?<=[A-Za-z}])\s\*(?=\s*(?:=|$|\)|,|;))", "^{*}", out)
@@ -520,7 +548,12 @@ def md_from_parts(parts: list[tuple[str, str]]) -> str:
         if role == "norm":
             out += t
             continue
-        script = ("_{" if role == "sub" else "^{") + tex_from_text(t, True) + "}"
+        m = re.search(r"\}\$\s*$", out)
+        if role.endswith("2") and m:
+            # nested level inside the script just written: $S_{t}$ -> $S_{t_{k}}$
+            out = out[:m.start()] + _script_open(role) + tex_from_text(t, True) + "}}$ "
+            continue
+        script = _script_open(role) + tex_from_text(t, True) + "}"
         if re.search(r"\$\s*$", out):  # second script on the symbol just written
             out = re.sub(r"\$\s*$", "", out) + script + "$ "
             continue
@@ -530,7 +563,7 @@ def md_from_parts(parts: list[tuple[str, str]]) -> str:
             base, out = m.group(1), out[:m.start()]
         lead = re.match(r"^[(\[‘'“]*", base).group(0)
         base = base[len(lead):]
-        sym = tex_from_text(base) + ("_{" if role == "sub" else "^{") + tex_from_text(t, True) + "}"
+        sym = tex_from_text(base) + _script_open(role) + tex_from_text(t, True) + "}"
         out += lead + "$" + sym + "$ "
     out = re.sub(r"\$\s+\$", " ", out)
     out = re.sub(r"[ \t]+", " ", out).strip()

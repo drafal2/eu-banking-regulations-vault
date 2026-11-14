@@ -1,5 +1,15 @@
 # Log
 
+## [2026-11-14 23:02] update | Risk weights and correlations (ASA), theta of Art. 325af
+
+- `risk-weights-and-correlations-asa` writes the intra-bucket parameter as `$\theta = 3\,\%$`, copied from the corrected Art. 325af.
+
+## [2026-11-14 23:02] update | CRR Articles 92, 153, 154, 156, 162, 239, 278, 279a, 280d, 325af, 325ba, 325r, 384 and 497, reviewed text formulas
+
+- Nested subscripts are written as printed: `S_{t_{k}}`, `EE_{t_{k}}`, `\text{df}_{t_{k}}` (Art. 162), `S_{r_{kt}}`, `S_{x_{j}}`, `S_{CS_{kt}}`, `S_{x_{k}}` (Art. 325r) and `K_{CM_{i}}` (Art. 497), matching the formulas that use them.
+- Words joined by a dash stay one word: `BACVA^{\text{csr-unhedged}}` (Art. 384), `ASA_{\text{non-aima}}` (Art. 325ba) and `\text{Risk-weighted exposure amount}` (Arts. 153, 154, 156), no longer rendered as a minus between words.
+- After a review against the PDF: `G^{*}` in Art. 239, `and` out of the math in Art. 279a, the lost subscript of `AddOn^{\text{Equity}}_{j}` in Art. 280d, `\text{Floor}_{m}` in Art. 278 and `ASA_{all\ portofolio}` as printed in Art. 325ba; percentages with a thin space in Arts. 92, 156, 278 and 325af.
+
 ## [2026-11-14 22:31] update | CRR Articles 325ah, 325ak, 325am, 325as and 397, amendment markers in table cells
 
 - Arts. 325ah (1 cell), 325ak (3 cells), 325am (3 cells) and 325as (1 cell): the table cells that began with an empty `****` (a bold `►M17` marker) now begin with their text.

@@ -27,7 +27,7 @@ pages: "236-236"
 The risk-weighted exposure amounts for other non credit-obligation assets shall be calculated in accordance with the following formula:
 
 $$
-\text{Risk} - \text{weighted exposure amount} = 100 \% \cdot \text{exposure value} ,
+\text{Risk-weighted exposure amount} = 100\,\% \cdot \text{exposure value},
 $$
 
 except for:

@@ -50,7 +50,7 @@ $$
 
 where:
 
-$G_{A}$ = G* adjusted for any maturity mismatch;
+$G_{A}$ = $G^{*}$ adjusted for any maturity mismatch;
 
 $G^{*}$ = the amount of the protection adjusted for any currency mismatch;
 

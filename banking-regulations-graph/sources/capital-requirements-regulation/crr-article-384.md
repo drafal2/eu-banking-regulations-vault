@@ -29,14 +29,14 @@ The approaches set out in the first subparagraph, points (a) and (b), shall not 
 2. An institution that meets the condition referred to in paragraph 1, point (a), shall calculate the own funds requirements for CVA risk as follows:
 
 $$
-BACVA^{\text{total}} = \beta \cdot BACVA^{csr - \text{unhedged}} + DS_{CVA} \cdot ( 1 - \beta ) \cdot BACVA^{csr - \text{hedged}}
+BACVA^{\text{total}} = \beta \cdot BACVA^{\text{csr-unhedged}} + DS_{CVA} \cdot ( 1 - \beta ) \cdot BACVA^{\text{csr-hedged}}
 $$
 
 where:
 
 $BACVA^{\text{total}}$ = the own funds requirements for CVA risk under the basic approach;
 
-$BACVA^{csr - \text{unhedged}}$ = the own funds requirements for CVA risk under the basic approach as calculated in accordance with paragraph 3 for an institution that meets the condition set out in paragraph 1, point (b);
+$BACVA^{\text{csr-unhedged}}$ = the own funds requirements for CVA risk under the basic approach as calculated in accordance with paragraph 3 for an institution that meets the condition set out in paragraph 1, point (b);
 
 $$
 DS_{CVA} = 0{,}65 ;

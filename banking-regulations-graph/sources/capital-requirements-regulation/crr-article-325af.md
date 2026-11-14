@@ -36,7 +36,7 @@ where:
 
 $T_{k}$ (respectively $T_{l}$) = the maturity that relates to the risk free rate;
 
-$\theta = 3 \%$
+$\theta = 3\,\%$
 
 3. Between two weighted sensitivities of general interest rate risk factors $WS_{k}$ and $WS_{l}$ within the same bucket, corresponding to different curves and having different maturities, the correlation $\rho_{kl}$ shall be equal to the correlation parameter specified in paragraph 2, multiplied by 99,90 %.
 

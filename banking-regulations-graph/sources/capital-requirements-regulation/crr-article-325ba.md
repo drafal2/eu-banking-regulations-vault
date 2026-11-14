@@ -52,8 +52,8 @@ $AIMA$ = the sum of the own funds requirements referred to in paragraphs 1 and 2
 
 $PLA_{\text{addon}}$ = the additional own funds requirement referred to in Article 325bg(2);
 
-$ASA_{non - \text{aima}}$ = the own funds requirements for market risk as calculated under the alternative standardised approach referred to in Article 325(1), point (a), for the portfolio of trading book positions and non-trading book positions generating foreign exchange risk or commodity risk for which the institution uses the alternative standardised approach to calculate the own funds requirements for market risk;
+$ASA_{\text{non-aima}}$ = the own funds requirements for market risk as calculated under the alternative standardised approach referred to in Article 325(1), point (a), for the portfolio of trading book positions and non-trading book positions generating foreign exchange risk or commodity risk for which the institution uses the alternative standardised approach to calculate the own funds requirements for market risk;
 
-$ASA_{all \text{portofolio}}$ = the own funds requirements for market risk as calculated under the alternative standardised approach referred to in Article 325(1), point (a), for the portfolio of all trading book positions and all non-trading book positions generating foreign exchange risk or commodity risk;
+$ASA_{all\ portofolio}$ = the own funds requirements for market risk as calculated under the alternative standardised approach referred to in Article 325(1), point (a), for the portfolio of all trading book positions and all non-trading book positions generating foreign exchange risk or commodity risk;
 
 $ASA_{\text{aima}}$ = the own funds requirements for market risk as calculated under the alternative standardised approach referred to in Article 325(1), point (a), for the portfolio of trading book positions and non-trading book positions generating foreign exchange risk or commodity risk for which the institution uses the approach referred to in Article 325(1), point (b), to calculate the own funds requirements for market risk.
