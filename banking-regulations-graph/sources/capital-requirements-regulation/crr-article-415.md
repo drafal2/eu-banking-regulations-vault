@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-six", "title-ii"]
 amended_by: ["C2", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "640-642"
-timestamp: 2026-11-06
 ---
 
 # Article 415 - Reporting obligation and reporting format

@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-4"]
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "578-578"
-timestamp: 2026-11-06
 ---
 
 # Article 361 - Extended maturity ladder approach

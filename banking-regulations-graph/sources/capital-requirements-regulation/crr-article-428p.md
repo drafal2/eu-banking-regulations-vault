@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-six", "title-iv", "chapter-4", "section-1"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "671-674"
-timestamp: 2026-11-06
 ---
 
 # Article 428p - Calculation of the amount of required stable funding

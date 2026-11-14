@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-3", "section-2"]
 amended_by: ["C2", "C3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "92-93"
-timestamp: 2026-11-06
 ---
 
 # Article 56 - Deductions from Additional Tier 1 items

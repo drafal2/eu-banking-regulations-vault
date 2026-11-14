@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-three", "title-vi"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "599-600"
-timestamp: 2026-11-06
 ---
 
 # Article 383j - Vega risk sensitivities

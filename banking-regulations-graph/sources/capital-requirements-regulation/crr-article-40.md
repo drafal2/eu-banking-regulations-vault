@@ -19,7 +19,6 @@ description: "CRR Article 40: Deduction of negative amounts resulting from the c
 tags: ["crr", "article", "part-two", "title-i", "chapter-2", "section-3", "sub-section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "70-70"
-timestamp: 2026-11-06
 ---
 
 # Article 40 - Deduction of negative amounts resulting from the calculation of expected loss amounts

@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-1a", "section-3", "s
 amended_by: ["C7", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "491-493"
-timestamp: 2026-11-06
 ---
 
 # Article 325r - Delta risk sensitivities

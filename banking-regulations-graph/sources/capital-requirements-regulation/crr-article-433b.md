@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-eight", "title-i"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "718-718"
-timestamp: 2026-11-06
 ---
 
 # Article 433b - Disclosures by small and non-complex institutions

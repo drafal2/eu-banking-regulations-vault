@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-1a", "section-2"]
 amended_by: ["M12"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "475-478"
-timestamp: 2026-11-06
 ---
 
 # Article 325g - Own funds requirements for curvature risk

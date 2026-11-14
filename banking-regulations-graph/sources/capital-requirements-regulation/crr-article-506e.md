@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-ten", "title-ii"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "828-829"
-timestamp: 2026-11-06
 ---
 
 # Article 506e - Recognition of capped or floored unfunded credit protection

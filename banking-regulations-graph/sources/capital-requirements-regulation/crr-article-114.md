@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-2", "section-2"]
 amended_by: ["C2", "M11"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "167-168"
-timestamp: 2026-11-06
 ---
 
 # Article 114 - Exposures to central governments or central banks

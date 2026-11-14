@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-1", "section-3", "sub-s
 amended_by: ["C2", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "764-765"
-timestamp: 2026-11-06
 ---
 
 # Article 471 - Exemption from Deduction of Equity Holdings in Insurance Companies from Common Equity Tier 1 Items

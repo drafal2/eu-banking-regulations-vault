@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-1", "section-3", "sub-s
 amended_by: ["M4", "M11"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "768-775"
-timestamp: 2026-11-09
 ---
 
 # Article 473a - Introduction of IFRS 9

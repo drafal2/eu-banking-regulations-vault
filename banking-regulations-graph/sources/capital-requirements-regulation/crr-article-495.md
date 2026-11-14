@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "800-800"
-timestamp: 2026-11-06
 ---
 
 # Article 495 - Treatment of equity exposures under the IRB Approach

@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-2", "section-1"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "60-61"
-timestamp: 2026-11-06
 ---
 
 # Article 29 - Capital instruments issued by mutuals, cooperative societies, savings institutions and similar institutions

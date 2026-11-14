@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-eight", "title-iii"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "745-746"
-timestamp: 2026-11-06
 ---
 
 # Article 455 - Use of internal models for market risk

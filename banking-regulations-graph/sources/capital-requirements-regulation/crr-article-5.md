@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-one", "title-i"]
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "33-34"
-timestamp: 2026-11-06
 ---
 
 # Article 5 - Definitions specific to capital requirements for credit risk

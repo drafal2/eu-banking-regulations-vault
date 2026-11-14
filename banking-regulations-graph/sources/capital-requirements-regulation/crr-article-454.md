@@ -13,7 +13,6 @@ description: "CRR Article 454: Disclosure of the use of the Advanced Measurement
 tags: ["crr", "article", "part-eight", "title-iii"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "745-745"
-timestamp: 2026-11-06
 ---
 
 # Article 454 - Disclosure of the use of the Advanced Measurement Approaches to operational risk

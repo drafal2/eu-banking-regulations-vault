@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-eight", "title-i"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "717-717"
-timestamp: 2026-11-06
 ---
 
 # Article 433 - Frequency and scope of disclosures

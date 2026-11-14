@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-2", "section-3", "sub-s
 amended_by: ["C2", "C3", "M5", "M7", "M8", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "65-68"
-timestamp: 2026-11-06
 ---
 
 # Article 36 - Deductions from Common Equity Tier 1 items

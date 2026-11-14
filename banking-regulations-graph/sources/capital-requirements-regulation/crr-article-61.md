@@ -17,7 +17,6 @@ description: "CRR Article 61: Additional Tier 1 capital"
 tags: ["crr", "article", "part-two", "title-i", "chapter-3", "section-3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "96-96"
-timestamp: 2026-11-06
 ---
 
 # Article 61 - Additional Tier 1 capital

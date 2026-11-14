@@ -15,7 +15,6 @@ description: "CRR Article 495j: Transitional operational relief measure on own f
 tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "806-806"
-timestamp: 2026-11-06
 ---
 
 # Article 495j - Transitional operational relief measure on own funds requirements for non-modellable risk factors

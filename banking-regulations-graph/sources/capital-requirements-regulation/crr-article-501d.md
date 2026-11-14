@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-ten", "title-ii"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "822-823"
-timestamp: 2026-11-06
 ---
 
 # Article 501d - Transitional provisions on the prudential treatment of crypto-assets

@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-6", "section-9"]
 amended_by: ["C2", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "447-448"
-timestamp: 2026-11-06
 ---
 
 # Article 308 - Own funds requirements for pre-funded contributions to the default fund of a QCCP

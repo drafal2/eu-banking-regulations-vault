@@ -13,7 +13,6 @@ description: "CRR Article 519c: Compliance tool"
 tags: ["crr", "article", "part-ten", "title-iia"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "842-842"
-timestamp: 2026-11-06
 ---
 
 # Article 519c - Compliance tool

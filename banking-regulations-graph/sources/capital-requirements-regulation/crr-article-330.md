@@ -17,7 +17,6 @@ description: "CRR Article 330: Swaps"
 tags: ["crr", "article", "part-three", "title-iv", "chapter-2", "section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "555-555"
-timestamp: 2026-11-06
 ---
 
 # Article 330 - Swaps

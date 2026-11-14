@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-3"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "793-794"
-timestamp: 2026-11-06
 ---
 
 # Article 492 - Disclosure of own funds

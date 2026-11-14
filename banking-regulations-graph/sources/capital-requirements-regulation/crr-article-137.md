@@ -19,7 +19,6 @@ description: "CRR Article 137: Use of credit assessments by export credit agenci
 tags: ["crr", "article", "part-three", "title-ii", "chapter-2", "section-3", "sub-section-3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "211-211"
-timestamp: 2026-11-06
 ---
 
 # Article 137 - Use of credit assessments by export credit agencies

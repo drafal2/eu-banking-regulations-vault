@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-ten", "title-ii"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "828-828"
-timestamp: 2026-11-06
 ---
 
 # Article 506c - Credit risk — interaction between Common Equity Tier 1 capital reductions and credit risk parameters

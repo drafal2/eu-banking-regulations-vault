@@ -17,7 +17,6 @@ description: "CRR Article 342: Specific risk of equity instruments"
 tags: ["crr", "article", "part-three", "title-iv", "chapter-2", "section-3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "565-565"
-timestamp: 2026-11-06
 ---
 
 # Article 342 - Specific risk of equity instruments

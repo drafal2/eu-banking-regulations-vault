@@ -12,7 +12,6 @@ tags: ["crr", "article", "part-seven"]
 amended_by: ["M8", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "707-708"
-timestamp: 2026-11-06
 ---
 
 # Article 429g - Calculation of the exposure value of regular-way purchases and sales awaiting settlement

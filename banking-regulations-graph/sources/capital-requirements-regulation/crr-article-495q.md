@@ -15,7 +15,6 @@ description: "CRR Article 495q: Transitional provisions on the calculation of th
 tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "809-809"
-timestamp: 2026-11-06
 ---
 
 # Article 495q - Transitional provisions on the calculation of the own funds requirements for default risk under the alternative standardised approach

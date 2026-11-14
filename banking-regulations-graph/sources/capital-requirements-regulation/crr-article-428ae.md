@@ -17,7 +17,6 @@ description: "CRR Article 428ae: 55 % required stable funding factor"
 tags: ["crr", "article", "part-six", "title-iv", "chapter-4", "section-2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "680-680"
-timestamp: 2026-11-06
 ---
 
 # Article 428ae - 55 % required stable funding factor

@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-2", "section-5"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "566-568"
-timestamp: 2026-11-06
 ---
 
 # Article 346 - Allowance for hedges by credit derivatives

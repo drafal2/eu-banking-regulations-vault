@@ -13,7 +13,6 @@ description: "CRR Article 432: Non-material, proprietary or confidential informa
 tags: ["crr", "article", "part-eight", "title-i"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "716-716"
-timestamp: 2026-11-06
 ---
 
 # Article 432 - Non-material, proprietary or confidential information

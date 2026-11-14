@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-1a", "section-6", "s
 amended_by: ["M8", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "522-523"
-timestamp: 2026-11-06
 ---
 
 # Article 325ax - Vega and curvature risk weights

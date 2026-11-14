@@ -17,7 +17,6 @@ description: "CRR Article 10a: Application of prudential requirements on a conso
 tags: ["crr", "article", "part-one", "title-ii", "chapter-2", "section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "42-42"
-timestamp: 2026-11-06
 ---
 
 # Article 10a - Application of prudential requirements on a consolidated basis where investment firms are parent undertakings

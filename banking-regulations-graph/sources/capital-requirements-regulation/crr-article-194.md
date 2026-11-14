@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-1"]
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "283-284"
-timestamp: 2026-11-06
 ---
 
 # Article 194 - Principles governing the eligibility of credit risk mitigation techniques

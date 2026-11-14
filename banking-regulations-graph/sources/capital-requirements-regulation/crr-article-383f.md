@@ -13,7 +13,6 @@ description: "CRR Article 383f: Reference credit spread risk factors"
 tags: ["crr", "article", "part-three", "title-vi"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "594-594"
-timestamp: 2026-11-06
 ---
 
 # Article 383f - Reference credit spread risk factors

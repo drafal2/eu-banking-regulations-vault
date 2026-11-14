@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-2", "section-2"]
 amended_by: ["M8", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "204-205"
-timestamp: 2026-11-06
 ---
 
 # Article 132c - Treatment of off-balance-sheet exposures to CIUs

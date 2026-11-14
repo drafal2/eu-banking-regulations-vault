@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-3", "section-1"]
 amended_by: ["C2", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "90-92"
-timestamp: 2026-11-06
 ---
 
 # Article 54 - Write down or conversion of Additional Tier 1 instruments

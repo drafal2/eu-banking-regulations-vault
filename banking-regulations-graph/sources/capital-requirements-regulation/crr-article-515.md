@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-ten", "title-ii"]
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "839-839"
-timestamp: 2026-11-06
 ---
 
 # Article 515 - Monitoring and evaluation

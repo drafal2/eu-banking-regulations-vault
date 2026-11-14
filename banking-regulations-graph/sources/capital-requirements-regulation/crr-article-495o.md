@@ -15,7 +15,6 @@ description: "CRR Article 495o: Transitional provisions on own funds requirement
 tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "808-808"
-timestamp: 2026-11-06
 ---
 
 # Article 495o - Transitional provisions on own funds requirements for positions in CIUs under the alternative standardised approach

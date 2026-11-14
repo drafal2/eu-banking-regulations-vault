@@ -12,7 +12,6 @@ tags: ["crr", "article", "part-nine"]
 amended_by: ["C2", "M8", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "749-752"
-timestamp: 2026-11-06
 ---
 
 # Article 458 - Macroprudential or systemic risk identified at the level of a Member State

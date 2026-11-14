@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-2", "section-4"]
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "213-213"
-timestamp: 2026-11-06
 ---
 
 # Article 139 - Issuer and issue credit assessment

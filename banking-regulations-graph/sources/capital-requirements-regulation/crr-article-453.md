@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-eight", "title-iii"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "744-745"
-timestamp: 2026-11-06
 ---
 
 # Article 453 - Disclosure of the use of credit risk mitigation techniques

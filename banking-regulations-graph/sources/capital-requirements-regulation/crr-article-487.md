@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-2", "section-2", "sub-s
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "788-789"
-timestamp: 2026-11-06
 ---
 
 # Article 487 - Items excluded from grandfathering in Common Equity Tier 1 or Additional Tier 1 items in other elements of own funds

@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-4", "section-2"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "100-101"
-timestamp: 2026-11-06
 ---
 
 # Article 68 - Deduction of holdings of Tier 2 instruments of financial sector entities and where an institution has a reciprocal cross holding designed artificially to inflate own funds

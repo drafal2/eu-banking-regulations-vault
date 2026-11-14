@@ -17,7 +17,6 @@ description: "CRR Article 280: Hedging set supervisory factor coefficient"
 tags: ["crr", "article", "part-three", "title-ii", "chapter-6", "section-3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "403-403"
-timestamp: 2026-11-06
 ---
 
 # Article 280 - Hedging set supervisory factor coefficient

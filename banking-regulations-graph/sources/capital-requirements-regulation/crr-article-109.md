@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-1"]
 amended_by: ["M5"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "161-161"
-timestamp: 2026-11-06
 ---
 
 # Article 109 - Treatment of securitisation positions

@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-eight", "title-i"]
 amended_by: ["M16"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "721-722"
-timestamp: 2026-11-06
 ---
 
 # Article 434b - Accessibility of information on the European single access point

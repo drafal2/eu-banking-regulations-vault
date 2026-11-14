@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-2", "section-1"]
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "165-167"
-timestamp: 2026-11-06
 ---
 
 # Article 113 - Calculation of risk-weighted exposure amounts

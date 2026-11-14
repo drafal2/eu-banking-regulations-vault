@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-two", "title-ii"]
 amended_by: ["C2", "M8", "M9"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "125-126"
-timestamp: 2026-11-06
 ---
 
 # Article 81 - Minority interests that qualify for inclusion in consolidated Common Equity Tier 1 capital

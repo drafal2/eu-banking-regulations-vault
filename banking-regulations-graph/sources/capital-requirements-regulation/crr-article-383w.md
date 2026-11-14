@@ -13,7 +13,6 @@ description: "CRR Article 383w: Correlations across buckets for equity risk"
 tags: ["crr", "article", "part-three", "title-vi"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "609-609"
-timestamp: 2026-11-06
 ---
 
 # Article 383w - Correlations across buckets for equity risk

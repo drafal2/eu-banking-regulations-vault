@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-six", "title-ii"]
 amended_by: ["C2", "M8", "M10"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "642-645"
-timestamp: 2026-11-06
 ---
 
 # Article 416 - Reporting on liquid assets

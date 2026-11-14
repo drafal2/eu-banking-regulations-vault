@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-1"]
 amended_by: ["C7", "M8", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "467-468"
-timestamp: 2026-11-06
 ---
 
 # Article 325a - Conditions for using the simplified standardised approach

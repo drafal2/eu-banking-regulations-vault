@@ -13,7 +13,6 @@ description: "CRR Article 383m: Correlation across buckets for interest rate ris
 tags: ["crr", "article", "part-three", "title-vi"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "601-601"
-timestamp: 2026-11-06
 ---
 
 # Article 383m - Correlation across buckets for interest rate risk

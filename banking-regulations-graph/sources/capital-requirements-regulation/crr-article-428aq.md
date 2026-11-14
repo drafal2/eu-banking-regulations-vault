@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-six", "title-iv", "chapter-7", "section-1"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "686-689"
-timestamp: 2026-11-06
 ---
 
 # Article 428aq - Simplified calculation of the amount of required stable funding

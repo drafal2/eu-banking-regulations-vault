@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-4", "section-2"]
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "101-102"
-timestamp: 2026-11-06
 ---
 
 # Article 70 - Deduction of Tier 2 instruments where an institution does not have a significant investment in a relevant entity

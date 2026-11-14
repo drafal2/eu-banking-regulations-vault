@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-one", "title-i"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "4-4"
-timestamp: 2026-11-06
 ---
 
 # Article 3 - Application of stricter requirements by institutions

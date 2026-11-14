@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-2", "section-3", "sub-s
 amended_by: ["C2", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "69-70"
-timestamp: 2026-11-06
 ---
 
 # Article 39 - Tax overpayments, tax loss carry backs and deferred tax assets that do not rely on future profitability

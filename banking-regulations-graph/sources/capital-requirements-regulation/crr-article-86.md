@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-two", "title-ii"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "131-131"
-timestamp: 2026-11-06
 ---
 
 # Article 86 - Qualifying Tier 1 capital included in consolidated Additional Tier 1 capital

@@ -13,7 +13,6 @@ description: "CRR Article 380: Waiver"
 tags: ["crr", "article", "part-three", "title-v"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "580-580"
-timestamp: 2026-11-06
 ---
 
 # Article 380 - Waiver

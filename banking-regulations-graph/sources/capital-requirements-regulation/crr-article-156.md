@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-3", "section-2", "su
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "236-236"
-timestamp: 2026-11-06
 ---
 
 # Article 156 - Risk-weighted exposure amounts for other non credit-obligation assets

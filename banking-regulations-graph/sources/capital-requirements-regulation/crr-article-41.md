@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-2", "section-3", "sub-s
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "70-71"
-timestamp: 2026-11-06
 ---
 
 # Article 41 - Deduction of defined benefit pension fund assets

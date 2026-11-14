@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-two", "title-ii"]
 amended_by: ["C2", "C5", "M9", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "130-131"
-timestamp: 2026-11-06
 ---
 
 # Article 85 - Qualifying Tier 1 instruments included in consolidated Tier 1 capital

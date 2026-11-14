@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-two", "title-iii"]
 amended_by: ["C2", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "134-135"
-timestamp: 2026-11-06
 ---
 
 # Article 89 - Risk weighting and prohibition of qualifying holdings outside the financial sector

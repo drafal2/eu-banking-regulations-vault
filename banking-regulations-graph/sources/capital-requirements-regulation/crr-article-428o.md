@@ -17,7 +17,6 @@ description: "CRR Article 428o: 100 % available stable funding factor"
 tags: ["crr", "article", "part-six", "title-iv", "chapter-3", "section-2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "671-671"
-timestamp: 2026-11-06
 ---
 
 # Article 428o - 100 % available stable funding factor

@@ -17,7 +17,6 @@ description: "CRR Article 72k: Eligible liabilities"
 tags: ["crr", "article", "part-two", "title-i", "chapter-5a", "section-3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "116-116"
-timestamp: 2026-11-06
 ---
 
 # Article 72k - Eligible liabilities

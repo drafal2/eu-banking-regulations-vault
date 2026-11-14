@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-i", "chapter-1", "section-1"]
 amended_by: ["C7", "M8", "M15", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "139-139"
-timestamp: 2026-11-06
 ---
 
 # Article 92a - Requirements for own funds and eligible liabilities for G-SIIs

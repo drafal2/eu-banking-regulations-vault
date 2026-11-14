@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-1", "section-3", "sub-s
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "775-776"
-timestamp: 2026-11-06
 ---
 
 # Article 474 - Deductions from Additional Tier 1 items

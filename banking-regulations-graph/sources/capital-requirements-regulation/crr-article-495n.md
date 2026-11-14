@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 amended_by: ["M22"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "807-808"
-timestamp: 2026-11-06
 ---
 
 # Article 495n - Transitional provisions on own funds requirements for positions in CIUs under the alternative internal model approach

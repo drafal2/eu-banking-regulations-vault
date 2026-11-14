@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-6"]
 amended_by: ["C2", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "124-125"
-timestamp: 2026-11-06
 ---
 
 # Article 80 - Continuing review of the quality of own funds and eligible liabilities instruments

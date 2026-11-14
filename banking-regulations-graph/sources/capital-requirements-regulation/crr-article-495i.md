@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-4"]
 amended_by: ["M22"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "806-806"
-timestamp: 2026-11-06
 ---
 
 # Article 495i - Transitional provisions as regards the profit and loss attribution test under the alternative internal model approach for market risk

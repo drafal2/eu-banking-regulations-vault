@@ -19,7 +19,6 @@ description: "CRR Article 231: Calculating risk-weighted exposure amounts and ex
 tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-4", "sub-section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "326-326"
-timestamp: 2026-11-06
 ---
 
 # Article 231 - Calculating risk-weighted exposure amounts and expected loss amounts in the case of pools of eligible funded credit protection for an exposure treated under the IRB Approach

@@ -17,7 +17,6 @@ description: "CRR Article 482: Scope of application for derivatives transactions
 tags: ["crr", "article", "part-ten", "title-i", "chapter-1", "section-5"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "783-783"
-timestamp: 2026-11-06
 ---
 
 # Article 482 - Scope of application for derivatives transactions with pension funds

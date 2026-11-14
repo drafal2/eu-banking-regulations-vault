@@ -14,7 +14,6 @@ tags: ["crr", "article", "part-one", "title-i"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "35-36"
-timestamp: 2026-11-06
 ---
 
 # Article 5a - Definitions specific to crypto-assets

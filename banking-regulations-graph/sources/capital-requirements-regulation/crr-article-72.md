@@ -15,7 +15,6 @@ description: "CRR Article 72: Own funds"
 tags: ["crr", "article", "part-two", "title-i", "chapter-5"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "103-103"
-timestamp: 2026-11-06
 ---
 
 # Article 72 - Own funds

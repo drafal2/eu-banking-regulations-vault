@@ -17,7 +17,6 @@ description: "CRR Article 428q: Residual maturity of an asset"
 tags: ["crr", "article", "part-six", "title-iv", "chapter-4", "section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "674-674"
-timestamp: 2026-11-06
 ---
 
 # Article 428q - Residual maturity of an asset

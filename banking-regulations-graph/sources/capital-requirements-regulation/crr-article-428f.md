@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-six", "title-iv", "chapter-2"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "664-666"
-timestamp: 2026-11-06
 ---
 
 # Article 428f - Interdependent assets and liabilities

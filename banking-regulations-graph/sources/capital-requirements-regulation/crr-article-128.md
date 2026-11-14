@@ -17,7 +17,6 @@ description: "CRR Article 128: Subordinated debt exposures"
 tags: ["crr", "article", "part-three", "title-ii", "chapter-2", "section-2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "194-194"
-timestamp: 2026-11-06
 ---
 
 # Article 128 - Subordinated debt exposures

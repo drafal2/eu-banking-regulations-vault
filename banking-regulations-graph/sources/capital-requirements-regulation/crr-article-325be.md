@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-1b", "section-2"]
 amended_by: ["M8", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "536-537"
-timestamp: 2026-11-06
 ---
 
 # Article 325be - Assessment of the modellability of risk factors

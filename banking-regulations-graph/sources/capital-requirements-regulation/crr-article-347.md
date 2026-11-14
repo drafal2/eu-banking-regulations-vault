@@ -17,7 +17,6 @@ description: "CRR Article 347: Allowance for hedges by first and nth-to default 
 tags: ["crr", "article", "part-three", "title-iv", "chapter-2", "section-5"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "568-568"
-timestamp: 2026-11-06
 ---
 
 # Article 347 - Allowance for hedges by first and nth-to default credit derivatives

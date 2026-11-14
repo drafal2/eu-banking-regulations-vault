@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-3", "section-4", "su
 amended_by: ["C2", "M9", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "243-246"
-timestamp: 2026-11-06
 ---
 
 # Article 162 - Maturity

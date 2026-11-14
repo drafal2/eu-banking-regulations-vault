@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-1a", "section-5", "s
 amended_by: ["C7", "M8", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "508-508"
-timestamp: 2026-11-06
 ---
 
 # Article 325ad - Calculation of the own funds requirements for the default risk for the ACTP

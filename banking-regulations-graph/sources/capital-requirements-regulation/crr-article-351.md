@@ -15,7 +15,6 @@ description: "CRR Article 351: De minimis and weighting for foreign exchange ris
 tags: ["crr", "article", "part-three", "title-iv", "chapter-3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "571-571"
-timestamp: 2026-11-06
 ---
 
 # Article 351 - De minimis and weighting for foreign exchange risk

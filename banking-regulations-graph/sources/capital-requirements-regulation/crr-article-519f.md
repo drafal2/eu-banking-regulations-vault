@@ -13,7 +13,6 @@ description: "CRR Article 519f: Proportionality"
 tags: ["crr", "article", "part-ten", "title-iia"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "844-844"
-timestamp: 2026-11-06
 ---
 
 # Article 519f - Proportionality

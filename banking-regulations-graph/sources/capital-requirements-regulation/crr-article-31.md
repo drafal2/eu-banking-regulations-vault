@@ -17,7 +17,6 @@ description: "CRR Article 31: Capital instruments subscribed by public authoriti
 tags: ["crr", "article", "part-two", "title-i", "chapter-2", "section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "62-62"
-timestamp: 2026-11-06
 ---
 
 # Article 31 - Capital instruments subscribed by public authorities in emergency situations

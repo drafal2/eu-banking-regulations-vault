@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-5a", "section-1"]
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "108-109"
-timestamp: 2026-11-06
 ---
 
 # Article 72c - Amortisation of eligible liabilities instruments

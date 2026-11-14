@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-one", "title-ii", "chapter-2", "section-1"]
 amended_by: ["C2", "C7", "M8", "M9"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "42-44"
-timestamp: 2026-11-06
 ---
 
 # Article 11 - General treatment

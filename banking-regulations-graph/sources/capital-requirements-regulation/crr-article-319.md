@@ -15,7 +15,6 @@ description: "CRR Article 319: Loss data thresholds"
 tags: ["crr", "article", "part-three", "title-iii", "chapter-2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "460-460"
-timestamp: 2026-11-06
 ---
 
 # Article 319 - Loss data thresholds

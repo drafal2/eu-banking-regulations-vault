@@ -15,7 +15,6 @@ description: "CRR Article 321: Inclusion of losses from merged or acquired entit
 tags: ["crr", "article", "part-three", "title-iii", "chapter-2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "462-462"
-timestamp: 2026-11-06
 ---
 
 # Article 321 - Inclusion of losses from merged or acquired entities or activities

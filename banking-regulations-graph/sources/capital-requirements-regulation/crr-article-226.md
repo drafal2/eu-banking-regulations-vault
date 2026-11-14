@@ -19,7 +19,6 @@ description: "CRR Article 226: Scaling up of volatility adjustment under the Fin
 tags: ["crr", "article", "part-three", "title-ii", "chapter-4", "section-4", "sub-section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "321-321"
-timestamp: 2026-11-06
 ---
 
 # Article 226 - Scaling up of volatility adjustment under the Financial Collateral Comprehensive Method

@@ -19,7 +19,6 @@ description: "CRR Article 485: Eligibility for inclusion in the Common Equity Ti
 tags: ["crr", "article", "part-ten", "title-i", "chapter-2", "section-2", "sub-section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "786-786"
-timestamp: 2026-11-06
 ---
 
 # Article 485 - Eligibility for inclusion in the Common Equity Tier 1 of share premium accounts related to items that qualified as own funds under national transposition measures for Directive 2006/48/EC

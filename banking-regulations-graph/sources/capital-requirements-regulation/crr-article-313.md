@@ -15,7 +15,6 @@ description: "CRR Article 313: Business indicator component"
 tags: ["crr", "article", "part-three", "title-iii", "chapter-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "450-450"
-timestamp: 2026-11-06
 ---
 
 # Article 313 - Business indicator component

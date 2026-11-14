@@ -19,7 +19,6 @@ description: "CRR Article 335: Cap on the own funds requirement for a net positi
 tags: ["crr", "article", "part-three", "title-iv", "chapter-2", "section-2", "sub-section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "558-558"
-timestamp: 2026-11-06
 ---
 
 # Article 335 - Cap on the own funds requirement for a net position

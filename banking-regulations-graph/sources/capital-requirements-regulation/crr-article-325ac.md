@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-1a", "section-5", "s
 amended_by: ["M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "506-507"
-timestamp: 2026-11-11
 ---
 
 # Article 325ac - Jump-to-default amounts for the ACTP

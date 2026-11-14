@@ -17,7 +17,6 @@ description: "CRR Article 71: Tier 2 capital"
 tags: ["crr", "article", "part-two", "title-i", "chapter-4", "section-3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "102-102"
-timestamp: 2026-11-06
 ---
 
 # Article 71 - Tier 2 capital

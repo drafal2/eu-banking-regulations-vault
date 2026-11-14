@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-2", "section-1"]
 amended_by: ["C2", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "56-60"
-timestamp: 2026-11-06
 ---
 
 # Article 28 - Common Equity Tier 1 instruments

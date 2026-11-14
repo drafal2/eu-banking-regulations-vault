@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-3", "section-6", "su
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "261-262"
-timestamp: 2026-11-06
 ---
 
 # Article 177 - Stress tests used in assessment of capital adequacy

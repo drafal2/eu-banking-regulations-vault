@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-2", "section-6"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "568-569"
-timestamp: 2026-11-06
 ---
 
 # Article 349 - General criteria for CIUs

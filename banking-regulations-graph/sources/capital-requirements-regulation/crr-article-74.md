@@ -16,7 +16,6 @@ tags: ["crr", "article", "part-two", "title-i", "chapter-6"]
 amended_by: ["M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "117-117"
-timestamp: 2026-11-06
 ---
 
 # Article 74 - Holdings of capital instruments issued by regulated financial sector entities that do not qualify as regulatory capital

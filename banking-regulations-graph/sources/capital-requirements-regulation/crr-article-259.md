@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-5", "section-3", "su
 amended_by: ["M5"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "359-362"
-timestamp: 2026-11-06
 ---
 
 # Article 259 - Calculation of risk-weighted exposure amounts under the SEC-IRBA

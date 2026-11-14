@@ -15,7 +15,6 @@ description: "CRR Article 428ai: Derogation for small and non-complex institutio
 tags: ["crr", "article", "part-six", "title-iv", "chapter-5"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "682-682"
-timestamp: 2026-11-06
 ---
 
 # Article 428ai - Derogation for small and non-complex institutions

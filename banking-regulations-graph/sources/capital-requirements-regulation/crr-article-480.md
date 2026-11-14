@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-ten", "title-i", "chapter-1", "section-4"]
 amended_by: ["C2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "781-782"
-timestamp: 2026-11-06
 ---
 
 # Article 480 - Recognition in consolidated own funds of minority interests and qualifying Additional Tier 1 and Tier 2 capital

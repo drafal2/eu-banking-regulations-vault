@@ -17,7 +17,6 @@ description: "CRR Article 50: Common Equity Tier 1 capital"
 tags: ["crr", "article", "part-two", "title-i", "chapter-2", "section-4"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "86-86"
-timestamp: 2026-11-06
 ---
 
 # Article 50 - Common Equity Tier 1 capital

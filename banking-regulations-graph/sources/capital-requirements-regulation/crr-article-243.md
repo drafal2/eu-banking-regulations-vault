@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-5", "section-1"]
 amended_by: ["M5", "M9"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "337-339"
-timestamp: 2026-11-06
 ---
 
 # Article 243 - Criteria for STS securitisations qualifying for differentiated capital treatment

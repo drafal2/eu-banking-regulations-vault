@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-ii", "chapter-6", "section-6"]
 amended_by: ["C2", "C3"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "418-420"
-timestamp: 2026-11-06
 ---
 
 # Article 284 - Exposure value

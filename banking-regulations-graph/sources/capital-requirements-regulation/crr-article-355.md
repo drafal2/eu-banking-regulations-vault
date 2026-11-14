@@ -15,7 +15,6 @@ description: "CRR Article 355: Choice of method for commodities risk"
 tags: ["crr", "article", "part-three", "title-iv", "chapter-4"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "574-574"
-timestamp: 2026-11-06
 ---
 
 # Article 355 - Choice of method for commodities risk

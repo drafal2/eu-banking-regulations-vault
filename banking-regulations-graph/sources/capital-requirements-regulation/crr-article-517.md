@@ -13,7 +13,6 @@ description: "CRR Article 517: Definition of eligible capital"
 tags: ["crr", "article", "part-ten", "title-ii"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "839-839"
-timestamp: 2026-11-06
 ---
 
 # Article 517 - Definition of eligible capital

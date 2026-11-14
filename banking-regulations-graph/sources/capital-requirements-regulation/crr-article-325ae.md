@@ -20,7 +20,6 @@ tags: ["crr", "article", "part-three", "title-iv", "chapter-1a", "section-6", "s
 amended_by: ["M12", "M17"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "509-509"
-timestamp: 2026-11-06
 ---
 
 # Article 325ae - Risk weights for general interest rate risk

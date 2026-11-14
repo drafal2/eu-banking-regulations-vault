@@ -15,7 +15,6 @@ description: "CRR Article 428c: Calculation of the net stable funding ratio"
 tags: ["crr", "article", "part-six", "title-iv", "chapter-2"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "663-663"
-timestamp: 2026-11-06
 ---
 
 # Article 428c - Calculation of the net stable funding ratio

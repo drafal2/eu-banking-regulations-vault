@@ -18,7 +18,6 @@ tags: ["crr", "article", "part-three", "title-i", "chapter-1", "section-1"]
 amended_by: ["C2", "M9"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "140-140"
-timestamp: 2026-11-06
 ---
 
 # Article 93 - Initial capital requirement on going concern

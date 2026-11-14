@@ -19,7 +19,6 @@ description: "CRR Article 253: Reduction in risk-weighted exposure amounts"
 tags: ["crr", "article", "part-three", "title-ii", "chapter-5", "section-3", "sub-section-1"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "353-353"
-timestamp: 2026-11-06
 ---
 
 # Article 253 - Reduction in risk-weighted exposure amounts
