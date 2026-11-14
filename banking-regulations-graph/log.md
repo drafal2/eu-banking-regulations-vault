@@ -1,5 +1,12 @@
 # Log
 
+## [2026-11-14 20:24] update | CRR Articles 162, 259, 280e, 308, 325g, 340 and 383b, dropped and doubled formulas
+
+- Art. 383b: the formula `S_c = max{-K_c; min(sum WS_k; K_c)}` is back after the definition of `S_b`.
+- Art. 325g(2): the downward net curvature risk position now shows its symbol `CVR_k^-` between the brackets, which were empty.
+- Art. 280e: the supervisory factor `SF_k^Com` is back in front of its definition.
+- Arts. 162, 259, 308 and 340: a formula that the regulation prints once was shown twice; the repeated block is removed.
+
 ## [2026-11-14 19:46] update | CRR Articles 280e, 325ae, 325f, 325g, 325h, 384 and 473a, doubled marks around formulas
 
 - Doubled punctuation after inline formulas removed (`;;`, `..`, `,,` in Arts. 280e, 325ae, 325f, 325h and 473a) and the doubled `=` in Art. 384.

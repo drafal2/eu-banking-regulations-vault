@@ -26,7 +26,7 @@ pages: "475-478"
 
 For a given risk factor, institutions shall perform those calculations on a net basis across all the positions of the instruments subject to the own funds requirement for curvature risk that contain that risk factor.
 
-2. For a given risk factor k included in one or more instruments referred to in paragraph 1, institutions shall calculate the upward net curvature risk position of that risk factor ($CVR_{k}^{+}$) and the downward net curvature risk position of that risk factor () as follows:
+2. For a given risk factor k included in one or more instruments referred to in paragraph 1, institutions shall calculate the upward net curvature risk position of that risk factor ($CVR_{k}^{+}$) and the downward net curvature risk position of that risk factor ($CVR_{k}^{-}$) as follows:
 
 $$
 CVR_{k}^{+} = -\sum_{i} CVR_{ik}^{+}

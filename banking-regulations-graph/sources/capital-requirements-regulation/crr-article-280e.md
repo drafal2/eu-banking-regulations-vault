@@ -64,7 +64,7 @@ $$
 
 where:
 
-$AddOn(Type_{k}^{j})$ = the add-on for the commodity reference type k; = the supervisory factor applicable to the commodity reference type k;
+$AddOn(Type_{k}^{j})$ = the add-on for the commodity reference type k; $SF_{k}^{Com}$ = the supervisory factor applicable to the commodity reference type k;
 
 where the commodity reference type k corresponds to transactions allocated to the hedging set referred to in point (e) of Article 277a(1), excluding transactions concerning electricity, $SF_{k}^{Com} = 18\,\%$; for transactions concerning electricity, $SF_{k}^{Com} = 40\,\%$; and
 

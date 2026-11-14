@@ -30,10 +30,6 @@ $$
 K_{i} = \max\left\{ K_{CCP} \cdot \frac{DF_{i}}{DF_{CCP} + DF_{CM}},\ 8\,\% \cdot 2\,\% \cdot DF_{i} \right\}
 $$
 
-$$
-K_{i} = \max\left\{ K_{CCP} \cdot \frac{DF_{i}}{DF_{CCP} + DF_{CM}},\ 8\,\% \cdot 2\,\% \cdot DF_{i} \right\}
-$$
-
 where:
 
 $K_{i}$ = the own funds requirement;

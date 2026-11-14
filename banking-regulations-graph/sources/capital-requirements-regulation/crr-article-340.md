@@ -42,10 +42,6 @@ $$
 D = \frac{\sum_{t=1}^{M} \frac{t \cdot C_{t}}{(1 + R)^{t}}}{\sum_{t=1}^{M} \frac{C_{t}}{(1 + R)^{t}}}
 $$
 
-$$
-D = \frac{\sum_{t=1}^{M} \frac{t \cdot C_{t}}{(1 + R)^{t}}}{\sum_{t=1}^{M} \frac{C_{t}}{(1 + R)^{t}}}
-$$
-
 where:
 
 $R$ = yield to maturity;

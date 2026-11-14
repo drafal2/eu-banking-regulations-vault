@@ -106,10 +106,6 @@ $$
 LGD = \frac{\sum_{i} LGD_{i} \cdot EAD_{i}}{\sum_{i} EAD_{i}}
 $$
 
-$$
-LGD = \frac{\sum_{i} LGD_{i} \cdot EAD_{i}}{\sum_{i} EAD_{i}}
-$$
-
 where $LGD_{i}$ represents the average LGD associated with all exposures to the ith obligor.
 
 Where credit and dilution risks for purchased receivables are managed in an aggregate manner in a securitisation, the LGD input shall be construed as a weighted average of the LGD for credit risk and 100 % LGD for dilution risk. The weights shall be the stand-alone IRB Approach capital requirements for credit risk and dilution risk, respectively. For these purposes, the presence of a single reserve fund or overcollateralisation available to cover losses from either credit or dilution risk may be regarded as an indication that these risks are managed in an aggregate manner.
