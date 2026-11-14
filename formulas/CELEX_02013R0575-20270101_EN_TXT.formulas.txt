@@ -2057,8 +2057,8 @@ md:$A = ( n - 1 ) / k ; \text{and}$
 md:$D$ = the detachment point of the tranche; for a nth-to-default credit
 
 === p398-text-4
-# row: D = n/k;
-md:$D = n/k$;
+# row: derivative transaction based on reference entities k, D = n/k;
+md:derivative transaction based on reference entities k, $D = n/k$;
 
 === p399-text-1
 # row: R = the supervisory discount rate; R = 5 %;
