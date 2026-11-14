@@ -1103,7 +1103,7 @@ def yaml_str(s) -> str:
     return json.dumps(s, ensure_ascii=False)
 
 
-def render(art: Article, footnotes: dict, args, today: str) -> str:
+def render(art: Article, footnotes: dict, args) -> str:
     """Build the full text of one article's markdown file: header block,
     "# Article n - title", the paragraphs, and the footnotes at the end."""
     # fm = frontmatter, the header block between "---" lines
@@ -1137,7 +1137,6 @@ def render(art: Article, footnotes: dict, args, today: str) -> str:
         fm.append("amended_by: [" + ", ".join(yaml_str(m) for m in amended) + "]")
     fm.append(f"source_file: {yaml_str(args.pdf.name)}")
     fm.append(f"pages: {yaml_str(f'{art.first_page}-{art.last_page}')}")
-    fm.append(f"timestamp: {today}")
     fm.append("---")
 
     title = f"# Article {art.number}"
@@ -1197,7 +1196,6 @@ def write_review(path: Path, args) -> None:
         f"description: {yaml_str('Rendered LaTeX of every formula in ' + args.pdf.name + ', for validation against the PDF')}",
         f"source_file: {yaml_str(args.pdf.name)}",
         f"formulas_file: {yaml_str(args.formulas.name if args.formulas else '')}",
-        f"timestamp: {dt.date.today().isoformat()}",
         "---",
         "",
         f"# {args.short} formula review",
@@ -1287,7 +1285,7 @@ def main(argv=None) -> int:
                   f"written as {name}.md", file=sys.stderr)
         if not args.dry_run:
             (args.outdir / f"{name}.md").write_text(
-                render(art, footnotes, args, today), encoding="utf-8", newline="\n")
+                render(art, footnotes, args), encoding="utf-8", newline="\n")
     # Final report: formula ids in the file that no longer match the PDF,
     # automatic drafts, the review page, and formulas still without LaTeX.
     stale = sorted(FILE_IDS - SEEN, key=_fid_key)

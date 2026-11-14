@@ -61,6 +61,12 @@ Run from the repo root:
     python .claude/skills/create-concepts/scripts/concept_coverage.py
     python .claude/skills/create-concepts/scripts/build_concept_backlog.py
 
+If the change touches a helper the extractor uses (``article_stem``,
+``kebab``, ``utf8_stdout``), also run its dry run. It parses the whole PDF and
+writes nothing:
+
+    python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> <outdir> --dry-run --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt
+
 What is in here
 ~~~~~~~~~~~~~~~
 * Paths: ``REPO_ROOT``, ``VAULT_ROOT``, ``CONCEPTS_DIR``, ``SOURCES_DIR``.

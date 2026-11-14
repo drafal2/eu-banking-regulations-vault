@@ -4,7 +4,7 @@ Run it after every extraction, before the files replace anything in
 ``sources/``. It reports:
 
 ERRORS (exit code 1)
-  * missing frontmatter fields (regulation, article, timestamp)
+  * missing frontmatter fields (regulation, article)
   * duplicate articles (files named ``...-article-<n>-2.md``)
   * formulas without LaTeX (``<!-- formula ... not transcribed -->``)
   * garbage glyphs from TeX math fonts (e.g. ``¼``, ``Ä``, ``þ``)
@@ -57,7 +57,7 @@ LAYOUT = re.compile(r"\d{5}[A-Z]\d{4} — [A-Z]{2} —|[▼►◄]|\xad")
 # math symbols that should normally be inside $...$ (LaTeX), not in plain text
 MATH_LEFT = re.compile(r"[αβγδεθλμρσψΔΣ√≤≥∈×··]")
 # header fields every article must have
-REQUIRED = ["regulation", "article", "timestamp"]
+REQUIRED = ["regulation", "article"]
 # structure fields that most articles have
 STRUCTURE = ["part", "title", "chapter"]
 

@@ -30,7 +30,6 @@ pass a path as the first argument to index another folder.
 from __future__ import annotations  # lets newer type hints work on older Python
 
 import argparse          # reads the options typed on the command line
-import datetime as dt    # gives today's date
 import json              # writes values like "text" or ["a", "b"]
 import sys               # lets us tell Python where the shared module is
 from pathlib import Path  # convenient handling of file and folder paths
@@ -50,7 +49,7 @@ def heading(meta: dict, level: str) -> str:
     return f"{value} - {name}" if name else str(value)
 
 
-def build_regulation_index(folder: Path, today: str) -> dict | None:
+def build_regulation_index(folder: Path) -> dict | None:
     """Write sources/<regulation>/index.md and return a short summary of the
     regulation (used later for the overall sources/index.md table)."""
     # Find all article files in the folder and put them in legal order.
@@ -74,7 +73,6 @@ def build_regulation_index(folder: Path, today: str) -> dict | None:
         f"source_file: {json.dumps(first.get('source_file', ''))}",
         f"articles: {len(files)}",
         f"tags: {json.dumps(['index', short.lower()] if short else ['index'])}",
-        f"timestamp: {today}",
         "---",
         "",
         f"# {reg}" + (f" ({short})" if short else ""),
@@ -109,14 +107,13 @@ def build_regulation_index(folder: Path, today: str) -> dict | None:
             "source_file": first.get("source_file", ""), "articles": len(files)}
 
 
-def build_sources_index(sources: Path, entries: list[dict], today: str) -> None:
+def build_sources_index(sources: Path, entries: list[dict]) -> None:
     """Write sources/index.md: one table row per regulation."""
     lines = [
         "---",
         'title: "Sources index"',
         'description: "Regulations onboarded into the vault, one folder per regulation"',
         'tags: ["index", "sources"]',
-        f"timestamp: {today}",
         "---",
         "",
         "# Sources",
@@ -140,7 +137,6 @@ def main(argv=None) -> int:
                     help="the vault's sources folder (default: banking-regulations-graph/sources)")
     ap.add_argument("--only", help="rebuild only this regulation folder's index")
     args = ap.parse_args(argv)
-    today = dt.date.today().isoformat()  # e.g. "2026-11-06"
 
     entries = []
     # Go through every sub-folder of sources/ (one per regulation).
@@ -158,12 +154,12 @@ def main(argv=None) -> int:
                                 "articles": meta.get("articles", "")})
             continue
         # Rebuild this regulation's own index page.
-        entry = build_regulation_index(folder, today)
+        entry = build_regulation_index(folder)
         if entry:
             entries.append(entry)
             print(f"{folder.name}/index.md: {entry['articles']} articles")
     # Finally write the overall table.
-    build_sources_index(args.sources, entries, today)
+    build_sources_index(args.sources, entries)
     print(f"sources/index.md: {len(entries)} regulations")
     return 0  # 0 means "finished without problems"
 
