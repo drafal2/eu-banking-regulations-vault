@@ -5,9 +5,9 @@ next batch.
 An article counts as cited when any concept note contains a wikilink
 (``[[sources/...]]``) or a markdown link to its file.
 
-By default the procedural parts are left out: PART NINE (delegated and
-implementing acts), PART TEN (transitional provisions, reports, reviews and
-amendments) and PART ELEVEN (final provisions). ``--all`` includes them.
+By default the procedural articles are left out: those whose part or title
+name starts with DELEGATED, TRANSITIONAL or FINAL PROVISIONS (for CRR, parts
+nine to eleven). ``--all`` includes them.
 
 Usage
 -----
@@ -37,7 +37,13 @@ from vault_lib import (
     utf8_stdout, wikilinks)
 
 LEVELS = ["part", "title", "chapter"]
-SKIPPED_PARTS = {"PART NINE", "PART TEN", "PART ELEVEN"}
+SKIPPED_NAME_PREFIXES = ("DELEGATED", "TRANSITIONAL", "FINAL PROVISIONS")
+
+
+def is_procedural(meta: dict) -> bool:
+    """True when the article's part or title name marks it as procedural."""
+    return any(str(meta.get(k, "")).upper().startswith(SKIPPED_NAME_PREFIXES)
+               for k in ("part_name", "title_name"))
 
 
 def cited_articles(vault: Path) -> set[Path]:
@@ -61,7 +67,7 @@ def main(argv=None) -> int:
     ap.add_argument("--level", choices=LEVELS, default="title", help="grouping depth (default: title)")
     ap.add_argument("--filter", default="", help='only groups starting with this, e.g. "PART THREE/TITLE IV"')
     ap.add_argument("--uncited", action="store_true", help="list the uncited articles of the shown groups")
-    ap.add_argument("--all", action="store_true", help="include PART NINE, TEN and ELEVEN")
+    ap.add_argument("--all", action="store_true", help="include the procedural articles (delegated acts, transitional and final provisions)")
     args = ap.parse_args(argv)
     vault = args.vault.resolve()
     depth = LEVELS.index(args.level) + 1
@@ -73,7 +79,7 @@ def main(argv=None) -> int:
         names: dict[str, str] = {}
         for f in files:
             meta = read_frontmatter(f)
-            if not args.all and meta.get("part") in SKIPPED_PARTS:
+            if not args.all and is_procedural(meta):
                 continue
             keys = [meta.get(lv) for lv in LEVELS[:depth] if meta.get(lv)]
             key = "/".join(keys) or "(no part)"
