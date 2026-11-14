@@ -9,7 +9,7 @@ article: "397"
 article_title: "Calculating additional own funds requirements for large exposures in the trading book"
 description: "CRR Article 397: Calculating additional own funds requirements for large exposures in the trading book"
 tags: ["crr", "article", "part-four"]
-amended_by: ["C2"]
+amended_by: ["C2", "M8"]
 source_file: "CELEX_02013R0575-20270101_EN_TXT.pdf"
 pages: "626-627"
 ---

@@ -43,7 +43,7 @@ Table 4
 |10|Credit quality steps 2 to 3|Credit quality steps 2 to 3|2,5 %|
 |11|Credit quality step 4 to 6<br>and unrated|Central government, including central banks, of a third<br>country, multilateral development banks and international<br>organisations referred to in Article 117(2) or Article 118|2 %|
 |12|12|Regional or local authority and public sector entities|4,0 %|
-|13|13|**** Financial sector entities, including credit institutions<br>incorporated<br>or<br>established<br>by<br>a <br>central<br>government, a regional government or a local authority,<br>promotional lenders and covered bonds |12,0 %|
+|13|13|Financial sector entities, including credit institutions<br>incorporated<br>or<br>established<br>by<br>a <br>central<br>government, a regional government or a local authority,<br>promotional lenders and covered bonds |12,0 %|
 |14|14|Basic materials, energy, industrials, agriculture, manufacturing, mining and quarrying|7,0 %|
 |15|15|Consumer goods and services, transportation and storage,<br>administrative and support service activities|8,5 %|
 |16|16|Technology, telecommunications|5,5 %|
