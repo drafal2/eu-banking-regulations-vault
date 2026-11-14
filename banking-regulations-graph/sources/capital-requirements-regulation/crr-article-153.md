@@ -27,7 +27,7 @@ pages: "231-234"
 1. Subject to the application of the specific treatments laid down in paragraphs 2 and 4, the risk-weighted exposure amounts for exposures to central governments and central banks, exposures to regional governments, local authorities and public sector entities, exposures to institutions and exposures to corporates shall be calculated according to the following formulae:
 
 $$
-\text{Risk} - \text{weighted exposure amount} = RW \cdot \text{exposure value}
+\text{Risk-weighted exposure amount} = RW \cdot \text{exposure value}
 $$
 
 where the risk weight RW is defined as

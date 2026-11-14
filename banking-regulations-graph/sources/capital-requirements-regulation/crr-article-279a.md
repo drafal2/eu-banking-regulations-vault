@@ -86,7 +86,7 @@ $$
 \text{sign} = \begin{cases} +1 & \text{where credit protection has been obtained through the transaction} \\ -1 & \text{where credit protection has been provided through the transaction} \end{cases}
 $$
 
-$A$ = the attachment point of the tranche; for a nth-to-default credit derivative transaction based on reference entities k, $A = (n - 1) / k; \text{and}$
+$A$ = the attachment point of the tranche; for a nth-to-default credit derivative transaction based on reference entities k, $A = (n - 1) / k$; and
 
 $D$ = the detachment point of the tranche; for a nth-to-default credit derivative transaction based on reference entities k, $D = n/k$;
 

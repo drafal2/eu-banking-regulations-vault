@@ -51,11 +51,11 @@ $$
 where:
 
 $$
-\text{Floor}_{m} = 5 \% ;
+\text{Floor}_{m} = 5\,\%;
 $$
 
 $$
-y = 2 \cdot (1 - Floor_{m}) \cdot \sum_{a} AddOn^{(a)}
+y = 2 \cdot (1 - \text{Floor}_{m}) \cdot \sum_{a} AddOn^{(a)}
 $$
 
 $$
