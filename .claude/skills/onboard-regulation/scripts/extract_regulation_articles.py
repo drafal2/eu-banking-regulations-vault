@@ -25,12 +25,24 @@ The script relies on the layout of EUR-Lex consolidated texts:
   surrounding paragraph. Ids without LaTeX are left as an HTML comment and
   listed at the end of the run. ``make_formula_sheets.py`` tiles the crops
   into contact sheets for transcription.
+* Two more kinds of id are used in the same way. Small embedded images that
+  are single symbols inside a line of text get ``p<page>-symbol-<n>``.
+  Formulas printed in ordinary text fonts (standalone lines, ``where:``
+  definitions, symbols with subscripts in running text) get
+  ``p<page>-text-<n>``, with an automatic LaTeX draft built from the spans.
+  A draft is used in the article when the formulas file has no entry for the
+  id. ``--draft-text-formulas`` appends the drafts to the ``--formulas``
+  file so they can be corrected there.
+* ``--review PATH`` writes a markdown page that renders every formula of the
+  formulas file, grouped by article with a link to its PDF page, for
+  validation against the PDF.
 * Extraction stops at the first ``ANNEX`` heading.
 
 Usage
 -----
 python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py PDF OUTDIR \
     --regulation "Regulation (EU) No 575/2013" --short CRR
+    [--formulas FILE] [--crops-dir DIR] [--draft-text-formulas] [--review PATH] [--dry-run]
 
 Requires PyMuPDF (``pip install pymupdf``).
 """
@@ -1245,7 +1257,8 @@ def main(argv=None) -> int:
     ap.add_argument("--short", required=True, help="short name, e.g. CRR")
     ap.add_argument("--celex", help="CELEX number of the consolidated text")
     ap.add_argument("--version-date", help="consolidated version date, YYYY-MM-DD")
-    ap.add_argument("--first-page", type=int, default=1)
+    ap.add_argument("--first-page", type=int, default=1,
+                    help="first PDF page to read, 1-based (default: 1), to skip a cover or contents")
     ap.add_argument("--dry-run", action="store_true", help="do not write article files (crops, drafts and the review page are still written)")
     ap.add_argument("--formulas", type=Path,
                     help="file mapping formula ids (e.g. p232-formula-1) to LaTeX")
