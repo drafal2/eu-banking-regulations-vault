@@ -348,7 +348,8 @@ def formula_regions(lines: list) -> list[fitz.Rect]:
 
     In plain words: find the lines printed in math fonts, then draw a box
     around each formula (including any normal-font lines that stick into it),
-    so the box can later be saved as a picture."""
+    so the box can later be saved as a picture. Regions that mostly overlap
+    (one formula split into two bands) are merged."""
     # lines that contain at least some math-font text
     seeds = [box for box, spans in lines
              if any(_is_formula_font(s["font"]) and s["text"].strip() for s in spans)]
@@ -376,6 +377,24 @@ def formula_regions(lines: list) -> list[fitz.Rect]:
         x0 = min(b.x0 for b in xs)
         x1 = max(b.x1 for b in xs)
         regions.append(fitz.Rect(x0 - 4, y0 - 3, x1 + 4, y1 + 3))
+    # A fraction can give two bands (numerator and denominator more than 2 pt
+    # apart) that absorb the same lines and grow into one rectangle: merge
+    # regions that mostly overlap, so one formula gets one id. Neighbouring
+    # formulas only touch through their padding and stay apart.
+    merged = True
+    while merged:
+        merged = False
+        for i, a in enumerate(regions):
+            for j in range(i + 1, len(regions)):
+                b = regions[j]
+                inter = a & b
+                if not inter.is_empty and inter.get_area() > 0.5 * min(a.get_area(), b.get_area()):
+                    regions[i] = a | b
+                    del regions[j]
+                    merged = True
+                    break
+            if merged:
+                break
     return regions
 
 

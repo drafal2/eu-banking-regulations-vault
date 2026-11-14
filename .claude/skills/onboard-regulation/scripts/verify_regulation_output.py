@@ -13,6 +13,8 @@ ERRORS (exit code 1)
   * a definition sign that lost its symbol inside a line (``; = ``, ``: = ``,
     ``, = `` in plain text) and empty brackets ``()`` outside math
   * unbalanced ``$`` or braces in LaTeX
+  * the same ``$$`` block twice in a row, with only blank lines between (one
+    formula cropped twice)
   * a ``,`` ``;`` ``.`` ``:`` or ``=`` doubled at inline math (``$,,``, ``$ = =``)
   * brackets doubled around inline math (``($\left(...\right)$)``)
   * body lines starting with ``#`` other than the ``# Article`` title (also
@@ -155,6 +157,14 @@ def main(argv=None) -> int:
         for tex in display:
             if not braces_ok(tex):
                 errors["unbalanced braces in $$ block"].append(f"{f.name}: {tex[:60]}")
+        # The same block twice with only blank lines between is one formula
+        # cropped twice. A formula repeated in a later paragraph (Arts. 383q,
+        # 383t) has text between the blocks and is fine.
+        blocks = list(re.finditer(r"\$\$\n(.*?)\n\$\$", body, flags=re.S))
+        for a, b in zip(blocks, blocks[1:]):
+            if a.group(1).strip() and a.group(1) == b.group(1) and not body[a.end():b.start()].strip():
+                line_no = header_lines + 1 + body.count("\n", 0, b.start())
+                errors["same $$ block twice in a row"].append(f"{f.name}:{line_no}: {b.group(1)[:80]}")
         # Each block is replaced by as many empty lines as it had, so the line
         # numbers below still match the file.
         text = re.sub(r"\$\$\n.*?\n\$\$", lambda b: "\n" * b.group(0).count("\n"), body, flags=re.S)

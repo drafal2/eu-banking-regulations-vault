@@ -25,7 +25,6 @@ RENDER   problems that stop or break rendering in Obsidian
 LOST     a formula or symbol went missing or was doubled
   L1 definition sign that lost its symbol in a concept note (``; = ``, or a
      line starting ``= ``); the verifier reports it for articles
-  L5 the same ``$$`` block twice in a row, with only blank lines between
 PLAIN    math left as plain text
   P1 definition line whose symbol is plain text (``D is the ...``)
   P2 symbol = value inside a sentence (``PD = 0``)
@@ -143,7 +142,6 @@ class Scan:
         lines = body.split("\n")
         # display blocks: line ranges they cover, so inline checks skip them
         covered: set[int] = set()
-        blocks = []
         for m in DISPLAY.finditer(body):
             first = body.count("\n", 0, m.start())
             last = body.count("\n", 0, m.end())
@@ -151,16 +149,10 @@ class Scan:
             tex = m.group(1).strip()
             inner = m.start(1) + len(m.group(1)) - len(m.group(1).lstrip())
             n = body.count("\n", 0, inner) + offset + 1  # line of the LaTeX itself
-            blocks.append((n, tex, m.start(), m.end()))
             self.snippets.setdefault(("display", tex), []).append((label, n))
             if not tex:
                 self.add("R3 empty math", label, n, "$$ $$")
             self.latex_checks(tex, label, n)
-        # only blank lines between the two blocks: a formula repeated in a
-        # later paragraph (Arts. 383q, 383t) is printed twice in the PDF too
-        for (_, x, _, end), (b, y, start, _) in zip(blocks, blocks[1:]):
-            if x and x == y and not body[end:start].strip():
-                self.add("L5 same $$ block twice in a row", label, b, x)
         for i, line in enumerate(lines):
             if i in covered or not line.strip():
                 continue
