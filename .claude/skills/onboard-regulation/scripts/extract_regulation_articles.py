@@ -434,6 +434,7 @@ TEX_SYMBOLS = {
 TEX_FUNCS = {"max", "min", "ln", "exp", "log"}
 TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)*|[A-Za-z][A-Za-z'’]*(?:-[A-Za-z]+)*|\s+|.")
 WORD_RE = re.compile(r"[A-Z]?[a-z]{2,}(?:-[A-Za-z]+)*|[a-z]{2,}")
+INWORD_DASH_RE = re.compile(r"(?<=[A-Za-z]{2})[–—](?=[A-Za-z]{2})")  # "csr–unhedged"
 DRAFTS: dict[str, str] = {}  # text-formula id -> automatic LaTeX draft
 ROW_TEXT: dict[str, str] = {}  # text-formula id -> plain text of its row(s), the fingerprint
 
@@ -441,7 +442,14 @@ ROW_TEXT: dict[str, str] = {}  # text-formula id -> plain text of its row(s), th
 def tex_from_text(text: str, script: bool = False) -> str:
     """LaTeX for a run of plain characters: words become \text{}, symbols
     are mapped to LaTeX commands, decimal commas are protected. In sub- and
-    superscripts (script=True) short lowercase tokens stay symbols."""
+    superscripts (script=True) short lowercase tokens stay symbols.
+
+    A dash with no space around it between two words of at least two letters
+    is a hyphen inside one word ("csr–unhedged" -> \text{csr-unhedged}). A
+    dash between single letters ("D–K") or with spaces stays a minus: code
+    cannot tell "Risk – weighted" from "gross loss – recovery".
+    """
+    text = INWORD_DASH_RE.sub("-", text)
     out: list[str] = []
     words: list[str] = []
 
