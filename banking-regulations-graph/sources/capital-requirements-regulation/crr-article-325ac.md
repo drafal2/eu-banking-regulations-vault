@@ -38,7 +38,7 @@ pages: "506-507"
 
 (a) $\text{attachment point} = (N - 1) / \text{Total Names}$;
 
-(b) detachment point = N / Total Names;
+(b) $\text{detachment point} = N / \text{Total Names}$;
 
 where ‘Total Names’ shall be the total number of names in the underlying basket or pool.
 

@@ -36,9 +36,9 @@ $$
 
 where:
 
-D is the detachment point as determined in accordance with Article 256;
+$D$ is the detachment point as determined in accordance with Article 256;
 
-A is the attachment point as determined in accordance with Article 256;
+$A$ is the attachment point as determined in accordance with Article 256;
 
 $K_{A}$ is a parameter calculated in accordance with paragraph 2;
 

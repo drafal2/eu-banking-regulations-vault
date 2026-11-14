@@ -32,7 +32,7 @@ $$
 
 where the risk weight RW is defined as follows:
 
-(i) if PD = 1, i.e., for defaulted exposures, RW shall be
+(i) if $PD = 1$, i.e., for defaulted exposures, RW shall be
 
 $$
 RW = \max\left\{0;\ 12.5 \cdot \left(LGD - EL_{BE}\right)\right\};

@@ -48,7 +48,7 @@ $R$ = yield to maturity;
 
 $C_{t}$ = cash payment in time t;
 
-M = total maturity.
+$M$ = total maturity.
 
 Correction shall be made to the calculation of the modified duration for debt instruments which are subject to prepayment risk. EBA shall, in accordance with Article 16 of Regulation (EU) No 1093/2010, issue guidelines about how to apply such corrections.
 

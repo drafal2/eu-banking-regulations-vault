@@ -40,4 +40,4 @@ $$
 \frac{1}{t} \cdot 100\,\% \cdot \text{exposure value}
 $$
 
-where t is the greater of 1 and the nearest number of whole years of the lease remaining.
+where $t$ is the greater of 1 and the nearest number of whole years of the lease remaining.

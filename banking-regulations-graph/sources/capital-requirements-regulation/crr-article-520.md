@@ -46,7 +46,7 @@ $DF_{i}$ = the pre-funded contribution of clearing member i;
 
 $RW$ = a risk weight of 20 %;
 
-capital ratio = 8 %.
+$\text{capital ratio} = 8\,\%$.
 
 All values in the formula in the first subparagraph shall relate to the valuation at the end of the day before the margin called on the final margin call of that day is exchanged.
 

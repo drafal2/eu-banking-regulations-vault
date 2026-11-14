@@ -25,6 +25,6 @@ pages: "364-364"
 
 Under the SEC-SA the risk weight for a position in an STS securitisation shall be calculated in accordance with Article 261, subject to the following modifications:
 
-risk-weight floor for senior securitisation positions = 10 %
+$\text{risk-weight floor for senior securitisation positions} = 10\,\%$
 
 $p = 0{,}5$

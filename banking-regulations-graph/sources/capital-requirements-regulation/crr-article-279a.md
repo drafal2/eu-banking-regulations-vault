@@ -88,7 +88,7 @@ $$
 
 $A$ = the attachment point of the tranche; for a nth-to-default credit derivative transaction based on reference entities k, $A = (n - 1) / k; \text{and}$
 
-$D$ = the detachment point of the tranche; for a nth-to-default credit derivative transaction based on reference entities k, D = n/k;
+$D$ = the detachment point of the tranche; for a nth-to-default credit derivative transaction based on reference entities k, $D = n/k$;
 
 (c) for transactions not referred to in point (a) or (b), institutions shall use the following supervisory delta:
 
