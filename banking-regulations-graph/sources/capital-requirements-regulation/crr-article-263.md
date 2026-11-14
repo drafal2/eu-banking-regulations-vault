@@ -72,9 +72,9 @@ $$
 
 where $T$ = tranche thickness measured as $D - A$
 
-where D is the detachment point as determined in accordance with Article 256
+where $D$ is the detachment point as determined in accordance with Article 256
 
-A is the attachment point as determined in accordance with Article 256 6. The risk weights for non-senior tranches resulting from paragraphs 3, 4 and 5 shall be subject to a floor of 15 %. In addition, the resulting risk weights shall be no lower than the risk weight corresponding to a hypothetical senior tranche of the same securitisation with the same credit assessment and maturity.
+$A$ is the attachment point as determined in accordance with Article 256 6. The risk weights for non-senior tranches resulting from paragraphs 3, 4 and 5 shall be subject to a floor of 15 %. In addition, the resulting risk weights shall be no lower than the risk weight corresponding to a hypothetical senior tranche of the same securitisation with the same credit assessment and maturity.
 
 7. For the purposes of using inferred ratings, institutions shall attribute to an unrated position an inferred rating equivalent to the credit assessment of a rated reference position which meets all of the following conditions:
 

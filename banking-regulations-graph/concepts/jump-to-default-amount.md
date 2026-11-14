@@ -61,7 +61,7 @@ The gross JTD amount is the market value of the securitisation exposure, or its 
 
 ## ACTP
 
-In the [alternative correlation trading portfolio](alternative-correlation-trading-portfolio.md), gross JTD amounts of securitisation and non-securitisation exposures are their market value, or fair value if no market value is available (Art. 325ac(2)). Nth-to-default products are treated as tranches with attachment point $(N - 1) / \text{Total Names}$ and detachment point $N / \text{Total Names}$ (Art. 325ac(3)). Offsetting is only possible between exposures that are otherwise identical except for maturity, across maturities within the same index family, series and tranche, and by replication or decomposition. Decomposition is not allowed for resecuritisations or derivatives on securitisations, and different tranches, series or index families may not offset each other (Art. 325ac(4)).
+In the [alternative correlation trading portfolio](alternative-correlation-trading-portfolio.md), gross JTD amounts of securitisation and non-securitisation exposures are their market value, or fair value if no market value is available (Art. 325ac(2)). Nth-to-default products are treated as tranches with $\text{attachment point} = (N - 1) / \text{Total Names}$ and $\text{detachment point} = N / \text{Total Names}$ (Art. 325ac(3)). Offsetting is only possible between exposures that are otherwise identical except for maturity, across maturities within the same index family, series and tranche, and by replication or decomposition. Decomposition is not allowed for resecuritisations or derivatives on securitisations, and different tranches, series or index families may not offset each other (Art. 325ac(4)).
 
 ## Related
 

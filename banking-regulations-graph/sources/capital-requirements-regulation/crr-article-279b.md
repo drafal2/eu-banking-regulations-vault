@@ -32,7 +32,7 @@ $$
 
 where:
 
-$R$ = the supervisory discount rate; R = 5 %;
+$R$ = the supervisory discount rate; $R = 5\,\%$;
 
 $S$ = the period between the start date of a transaction and the reporting date, which shall be expressed in years using the relevant business day convention;
 

@@ -25,9 +25,9 @@ pages: "372-372"
 
 1. For a position in a re-securitisation, institutions shall apply the SEC-SA in accordance with Article 261, with the following changes:
 
-(a) W = 0 for any exposure to a securitisation tranche within the pool of underlying exposures;
+(a) $W = 0$ for any exposure to a securitisation tranche within the pool of underlying exposures;
 
-(b) p = 1,5;
+(b) $p = 1{,}5$;
 
 (c) the resulting risk weight shall be subject to a risk-weight floor of 100 %.
 

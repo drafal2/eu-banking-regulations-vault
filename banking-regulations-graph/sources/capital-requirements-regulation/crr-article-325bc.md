@@ -42,7 +42,7 @@ $j$ = the index that denotes the five liquidity horizons listed in the first col
 
 $LH_{j}$ = the length of liquidity horizons j as expressed in days in Table 1;
 
-$T$ = the base time horizon, where T = 10 days;
+$T$ = the base time horizon, where $T = 10$ days;
 
 $PES_{t} (T)$ = the partial expected shortfall measure that is determined by applying scenarios of future shocks with a 10-day time horizon only to the specific set of modellable risk factors of the positions in the portfolio set out in paragraphs 2, 3 and 4 for each partial expected shortfall measure referred to in Article 325bb(1); and
 

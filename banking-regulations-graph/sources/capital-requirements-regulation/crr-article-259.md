@@ -38,9 +38,9 @@ where:
 
 $K_{IRB}$ is the capital charge of the pool of underlying exposures as defined in Article 255
 
-D is the detachment point as determined in accordance with Article 256
+$D$ is the detachment point as determined in accordance with Article 256
 
-A is the attachment point as determined in accordance with Article 256
+$A$ is the attachment point as determined in accordance with Article 256
 
 $$
 K_{SSFA(K_{IRB})} = \frac{e^{a \cdot u} - e^{a \cdot l}}{a(u - l)}
@@ -68,9 +68,9 @@ $$
 
 where:
 
-N is the effective number of exposures in the pool of underlying exposures, calculated in accordance with paragraph 4;
+$N$ is the effective number of exposures in the pool of underlying exposures, calculated in accordance with paragraph 4;
 
-LGD is the exposure-weighted average loss-given-default of the pool of underlying exposures, calculated in accordance with paragraph 5;
+$LGD$ is the exposure-weighted average loss-given-default of the pool of underlying exposures, calculated in accordance with paragraph 5;
 
 $M_{T}$ is the maturity of the tranche as determined in accordance with Article 257.
 
@@ -121,7 +121,7 @@ where
 
 $C_{m}$ denotes the share of the pool corresponding to the sum of the largest m exposures; and
 
-m is set by the institution.
+$m$ is set by the institution.
 
 If only $C_{1}$ is available and this amount is no more than 0,03, then the institution may set LGD as 0,50 and N as $1 / C_{1}$.
 
@@ -133,7 +133,7 @@ $$
 
 where
 
-d is the share of the exposure amount of underlying exposures for which the institution can calculate $K_{IRB}$ over the exposure amount of all underlying exposures.
+$d$ is the share of the exposure amount of underlying exposures for which the institution can calculate $K_{IRB}$ over the exposure amount of all underlying exposures.
 
 8. Where an institution has a securitisation position in the form of a derivative to hedge market risks, including interest rate or currency risks, the institution may attribute to that derivative an inferred risk weight equivalent to the risk weight of the reference position calculated in accordance with this Article.
 

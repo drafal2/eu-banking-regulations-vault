@@ -32,9 +32,9 @@ $$
 
 where the risk weight RW is defined as
 
-(i) if PD = 0, RW shall be 0;
+(i) if $PD = 0$, RW shall be 0;
 
-(ii) if PD = 1, i.e., for defaulted exposures:
+(ii) if $PD = 1$, i.e., for defaulted exposures:
 
 — where institutions apply the LGD values set out in Article 161(1), RW shall be 0;
 

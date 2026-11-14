@@ -86,9 +86,9 @@ $E$ = the period between the end date of a transaction and the reporting date; a
 
 (i) the maturity factor referred to in Article 279c(1) shall be calculated as follows:
 
-(i) for transactions included in netting sets referred to in Article 275(1), MF = 1;
+(i) for transactions included in netting sets referred to in Article 275(1), $MF = 1$;
 
-(ii) for transactions included in netting sets referred to in Article 275(2) and (3), MF = 0,42;
+(ii) for transactions included in netting sets referred to in Article 275(2) and (3), $MF = 0{,}42$;
 
 (j) the formula referred to in Article 280a(3) that is used to calculate the effective notional amount of hedging set j shall read as follows:
 

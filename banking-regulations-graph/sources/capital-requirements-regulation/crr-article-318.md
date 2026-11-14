@@ -28,9 +28,9 @@ $$
 
 where:
 
-gross loss = a loss linked to an operational risk event before recoveries of any type;
+$\text{gross loss}$ = a loss linked to an operational risk event before recoveries of any type;
 
-recovery = one or multiple independent occurrences, related to the original operational risk event, separated in time, in which funds or inflows of economic benefits are received from a third party.
+$\text{recovery}$ = one or multiple independent occurrences, related to the original operational risk event, separated in time, in which funds or inflows of economic benefits are received from a third party.
 
 Institutions shall maintain on an ongoing basis an updated calculation of the net loss for each specific operational risk event. To that end, institutions shall update the net loss calculation based on the observed or estimated variations of the gross loss and the recovery for each of the last 10 financial years. Where losses, linked to the same operational risk event, are observed during multiple financial years within that 10- year time window, the institution shall calculate and maintain updated:
 

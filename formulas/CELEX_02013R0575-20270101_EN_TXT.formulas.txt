@@ -1093,8 +1093,8 @@ md:$EQ_{i}$ = the accounting value of the equity of $CIU_{i}$.
 \text{Risk} - \text{weighted exposure amount} = RW \cdot \text{exposure value}
 
 === p231-text-2
-# row: ‘EL BE ’) shall be the institution's best estimate of expected loss for
-md:‘$EL_{BE}$ ’) shall be the institution's best estimate of expected loss for
+# row: (i) if PD = 0, RW shall be 0;
+md:(i) if $PD = 0$, RW shall be 0;
 
 === p232-text-1
 # row: N = the cumulative distribution function for a standard normal
@@ -1125,20 +1125,20 @@ md:$M$ = the maturity, expressed in years and determined in accordance
 \text{Risk} - \text{weighted exposure amount} = RW \cdot \text{exposure value}
 
 === p234-text-2
+# row: (i) if PD = 1, i.e., for defaulted exposures, RW shall be
+md:(i) if $PD = 1$, i.e., for defaulted exposures, RW shall be
+
+=== p234-text-3
 # row: where EL BE shall be the institution's best estimate of expected loss
 md:where $EL_{BE}$ shall be the institution's best estimate of expected loss
 
-=== p234-text-3
+=== p234-text-4
 # row: N = the cumulative distribution function for a standard normal
 md:$N$ = the cumulative distribution function for a standard normal
 
-=== p234-text-4
+=== p234-text-5
 # row: G = the inverse cumulative distribution function for a standard
 md:$G$ = the inverse cumulative distribution function for a standard
-
-=== p234-text-5
-# row: R = the coefficient of correlation, which is defined as:
-md:$R$ = the coefficient of correlation, which is defined as:
 
 === p236-text-1
 # row: Risk – weighted exposure amount = 100 % · exposure value,
@@ -1153,16 +1153,16 @@ md:$R$ = the coefficient of correlation, which is defined as:
 \text{expected loss} ( EL ) = PD * LGD
 
 === p238-text-2
-# row: estimates of LGD, EL shall be EL BE , the institution’s best estimate
-md:estimates of LGD, EL shall be $EL_{BE}$, the institution’s best estimate
+# row: expected loss amount = EL [multiplied by] exposure value.
+md:$\text{expected loss amount} = EL\ \text{[multiplied by]}\ \text{exposure value}$.
 
 === p238-text-3
-# row: Expected loss (EL) = PD · LGD
-\text{Expected loss} ( EL ) = PD \cdot LGD
+# row: For defaulted exposures (PD = 100 %) where institutions use own
+md:For defaulted exposures ($PD = 100\,\%$) where institutions use own
 
 === p238-text-4
-# row: Expected loss amount = EL · exposure value
-\text{Expected loss amount} = EL \cdot \text{exposure value}
+# row: estimates of LGD, EL shall be EL BE , the institution’s best estimate
+md:estimates of LGD, EL shall be $EL_{BE}$, the institution’s best estimate
 
 === p242-text-2
 # row: adjustments H c and H fx concerned in accordance with Article 230, is
@@ -1681,24 +1681,24 @@ md:highly dependent on risk drivers not reflected in $K_{IRB}$; or
 md:$K_{IRB}$ is the capital charge of the pool of underlying exposures as
 
 === p360-text-2
+# row: D is the detachment point as determined in accordance with
+md:$D$ is the detachment point as determined in accordance with
+
+=== p360-text-3
+# row: A is the attachment point as determined in accordance with
+md:$A$ is the attachment point as determined in accordance with
+
+=== p360-text-4
 # row: a = – (1/(p * K IRB ))
 a = - ( 1 / ( p * K_{IRB} ) )
 
-=== p360-text-3
+=== p360-text-5
 # row: u=D–K IRB
 u = D - K_{IRB}
 
-=== p360-text-4
+=== p360-text-6
 # row: l = max (A – K IRB ; 0)
 l = \max ( A - K_{IRB} ; 0 )
-
-=== p360-text-5
-# row: M T is the maturity of the tranche as determined in accordance with
-md:$M_{T}$ is the maturity of the tranche as determined in accordance with
-
-=== p360-text-6
-# row: sponding input parameters N, K IRB and LGD) shall be estimated.
-md:sponding input parameters N, $K_{IRB}$ and LGD) shall be estimated.
 
 === p361-text-1
 # row: where EAD i represents the exposure value associated with the ith
@@ -1733,52 +1733,52 @@ md:institution may set LGD as 0,50 and N as $1 / C_{1}$.
 md:is able to calculate $K_{IRB}$ on at least 95 % of the underlying exposure
 
 === p362-text-4
-# row: which the institution can calculate K IRB over the exposure amount of
-md:which the institution can calculate $K_{IRB}$ over the exposure amount of
+# row: d is the share of the exposure amount of underlying exposures for
+md:$d$ is the share of the exposure amount of underlying exposures for
 
 === p363-text-2
+# row: D is the detachment point as determined in accordance with
+md:$D$ is the detachment point as determined in accordance with
+
+=== p363-text-3
+# row: A is the attachment point as determined in accordance with
+md:$A$ is the attachment point as determined in accordance with
+
+=== p363-text-4
 # row: K A is a parameter calculated in accordance with paragraph 2;
 md:$K_{A}$ is a parameter calculated in accordance with paragraph 2;
 
-=== p363-text-3
+=== p363-text-5
 # row: a = – (1/(p · K A ))
 a = - ( 1 / ( p \cdot K_{A} ) )
 
-=== p363-text-4
+=== p363-text-6
 # row: u=D–K A
 u = D - K_{A}
 
-=== p363-text-5
+=== p363-text-7
 # row: l = max (A – K A ; 0)
 l = \max ( A - K_{A} ; 0 )
 
-=== p363-text-6
+=== p363-text-8
 # row: p = 1 for a securitisation exposure that is not a re-securitisation
 md:$p$ = 1 for a securitisation exposure that is not a re-securitisation
 
-=== p363-text-7
+=== p363-text-9
 # row: 2. For the purposes of paragraph 1, K A shall be calculated as
 md:2. For the purposes of paragraph 1, $K_{A}$ shall be calculated as
 
-=== p363-text-8
+=== p363-text-10
 # row: K SA is the capital charge of the underlying pool as defined in
 md:$K_{SA}$ is the capital charge of the underlying pool as defined in
 
-=== p363-text-9
-# row: W = ratio of:
-md:$W$ = ratio of:
-
-=== p363-text-10
-# row: SEC-SA subject to the following adjustment in the calculation K A :
-md:SEC-SA subject to the following adjustment in the calculation $K_{A}$:
-
 === p364-text-1
-# row: p = 0,5
-md:$p = 0{,}5$
+# row: risk-weight floor for senior securitisation positions = 10 %
+md:$\text{risk-weight floor for senior securitisation positions} = 10\,\%$
 
 === p364-text-2
-# row: shall apply, adjusted as applicable for tranche maturity (M T ) in
-md:shall apply, adjusted as applicable for tranche maturity ($M_{T}$) in
+# row: p = 0,5
+md:$p = 0{,}5$
 
 === p365-text-1
 # row: T = tranche thickness measured as D – A
@@ -1789,16 +1789,16 @@ md:$T$ = tranche thickness measured as $D - A$
 md:with Table 4, adjusted for tranche maturity ($M_{T}$) in accordance with
 
 === p372-text-1
-# row: 2. K SA for the underlying securitisation exposures shall be calculated
-md:2. $K_{SA}$ for the underlying securitisation exposures shall be calculated
+# row: (a) W = 0 for any exposure to a securitisation tranche within the pool
+md:(a) $W = 0$ for any exposure to a securitisation tranche within the pool
 
 === p372-text-2
-# row: securitisation tranches and other types of assets, the K A parameter
-md:securitisation tranches and other types of assets, the $K_{A}$ parameter
+# row: (b) p = 1,5;
+md:(b) $p = 1{,}5$;
 
 === p372-text-3
-# row: K A calculated individually for each subset of exposures.
-md:$K_{A}$ calculated individually for each subset of exposures.
+# row: 2. K SA for the underlying securitisation exposures shall be calculated
+md:2. $K_{SA}$ for the underlying securitisation exposures shall be calculated
 
 === p373-text-1
 # row: CR max = the maximum capital requirement in the case of a qual­
@@ -1981,8 +1981,8 @@ md:$a$ = the index that denotes the risk categories included in the
 md:$AddOn^{( a )}$ = the add-on for risk category a calculated in accordance
 
 === p395-text-4
-# row: Floor m = 5 %;
-\text{Floor}_{m} = 5 \% ;
+# row: multiplier = the multiplication factor calculated in accordance with the
+md:$\text{multiplier}$ = the multiplication factor calculated in accordance with the
 
 === p396-text-1
 # row: y = 2 · (1 – Floor m)·Σ a AddOn ^(a)
@@ -2056,9 +2056,13 @@ md:$A = ( n - 1 ) / k ; \text{and}$
 # row: D = the detachment point of the tranche; for a nth-to-default credit
 md:$D$ = the detachment point of the tranche; for a nth-to-default credit
 
+=== p398-text-4
+# row: derivative transaction based on reference entities k, D = n/k;
+md:derivative transaction based on reference entities k, $D = n/k$;
+
 === p399-text-1
 # row: R = the supervisory discount rate; R = 5 %;
-md:$R$ = the supervisory discount rate; R = 5 %;
+md:$R$ = the supervisory discount rate; $R = 5\,\%$;
 
 === p399-text-2
 # row: S = the period between the start date of a trans­
@@ -2369,20 +2373,20 @@ md:$E$ = the period between the end date of a transaction and the
 md:$S$ = the period between the start date of a transaction and the
 
 === p414-text-5
+# row: Article 275(1), MF = 1;
+md:Article 275(1), $MF = 1$;
+
+=== p414-text-6
+# row: Article 275(2) and (3), MF = 0,42;
+md:Article 275(2) and (3), $MF = 0{,}42$;
+
+=== p414-text-7
 # row: EffNot ^IRj = the effective notional amount of hedging set j; and
 md:$EffNot^{IR}_{j}$ = the effective notional amount of hedging set j; and
 
-=== p414-text-6
+=== p414-text-8
 # row: D j,k = the effective notional amount of bucket k of hedging
 md:$D_{j , k}$ = the effective notional amount of bucket k of hedging
-
-=== p414-text-7
-# row: AddOn ^Creditj = the credit risk category add-on for hedging set
-md:$AddOn^{\text{Credit}}_{j}$ = the credit risk category add-on for hedging set
-
-=== p414-text-8
-# row: AddOn(Entity k ) = the add-on for the credit reference entity k;
-md:$AddOn ( \text{Entity}_{k} )$ = the add-on for the credit reference entity k;
 
 === p415-text-1
 # row: AddOn ^Equityj = the equity risk category add-on for hedging set
@@ -2761,24 +2765,24 @@ md:$x , y$ = risk factors other than $\text{cs}_{kt}$ in the pricing function $V
 md:$s_{k}$ = the sensitivities to risk factors consisting of equity spot
 
 === p492-text-6
+# row: k = a specific equity security;
+md:$k$ = a specific equity security;
+
+=== p492-text-7
 # row: EQ k = the value of the spot price of that equity security;
 md:$EQ_{k}$ = the value of the spot price of that equity security;
 
-=== p492-text-7
+=== p492-text-8
 # row: V i (.) = the pricing function of instrument i; and
 md:$V_{i} ( . )$ = the pricing function of instrument i; and
 
-=== p492-text-8
+=== p492-text-9
 # row: x,y = risk factors other than EQ k in the pricing function V i ;
 md:$x , y$ = risk factors other than $EQ_{k}$ in the pricing function $V_{i}$;
 
-=== p492-text-9
+=== p492-text-10
 # row: S x k = the sensitivities to risk factors consisting of equity repo
 md:$S_{x k}$ = the sensitivities to risk factors consisting of equity repo
-
-=== p492-text-10
-# row: k = the index that denotes the equity;
-md:$k$ = the index that denotes the equity;
 
 === p493-text-1
 # row: x ki = a vector of m components representing the repo term
@@ -2801,32 +2805,32 @@ md:$y , z$ = risk factors other than $x_{ki}$ in the pricing function $V_{i}$.
 md:$s_{k}$ = the delta commodity risk sensitivities;
 
 === p493-text-6
+# row: k = a given commodity risk factor;
+md:$k$ = a given commodity risk factor;
+
+=== p493-text-7
 # row: CTY k = the value of risk factor k;
 md:$CTY_{k}$ = the value of risk factor k;
 
-=== p493-text-7
+=== p493-text-8
 # row: V i (.) = the pricing function of instrument i; and
 md:$V_{i} ( . )$ = the pricing function of instrument i; and
 
-=== p493-text-8
+=== p493-text-9
 # row: y, z = risk factors other than CTY k in the pricing model of
 md:$y , z$ = risk factors other than $CTY_{k}$ in the pricing model of
 
-=== p493-text-9
+=== p493-text-10
 # row: s k = the delta foreign exchange risk sensitivities;
 md:$s_{k}$ = the delta foreign exchange risk sensitivities;
 
-=== p493-text-10
-# row: FX k = the value of the risk factor;
-md:$FX_{k}$ = the value of the risk factor;
-
 === p493-text-11
-# row: V i (.) = the pricing function of instrument i; and
-md:$V_{i} ( . )$ = the pricing function of instrument i; and
+# row: k = a given foreign exchange risk factor;
+md:$k$ = a given foreign exchange risk factor;
 
 === p493-text-12
-# row: y, z = risk factors other than FX k in the pricing model of instrument i.
-md:$y , z$ = risk factors other than $FX_{k}$ in the pricing model of instrument i.
+# row: FX k = the value of the risk factor;
+md:$FX_{k}$ = the value of the risk factor;
 
 === p494-text-1
 # row: s k = the vega risk sensitivity of an option;
@@ -3286,7 +3290,7 @@ md:$LH_{j}$ = the length of liquidity horizons j as expressed in
 
 === p531-text-4
 # row: T = the base time horizon, where T = 10 days;
-md:$T$ = the base time horizon, where T = 10 days;
+md:$T$ = the base time horizon, where $T = 10$ days;
 
 === p531-text-5
 # row: PES t (T) = the partial expected shortfall measure that is
@@ -4041,3 +4045,135 @@ md:LGD input floors ($LGD_{\text{floor}}$) for retail exposures
 === p363-text-1
 # row: RW = 1 250 % when D ≤ K A
 -
+
+=== p231-text-3
+# row: (ii) if PD = 1, i.e., for defaulted exposures:
+md:(ii) if $PD = 1$, i.e., for defaulted exposures:
+
+=== p231-text-4
+# row: ‘EL BE ’) shall be the institution's best estimate of expected loss for
+md:‘$EL_{BE}$ ’) shall be the institution's best estimate of expected loss for
+
+=== p234-text-6
+# row: R = the coefficient of correlation, which is defined as:
+md:$R$ = the coefficient of correlation, which is defined as:
+
+=== p236-text-3
+# row: where t is the greater of 1 and the nearest number of whole years
+md:where $t$ is the greater of 1 and the nearest number of whole years
+
+=== p238-text-5
+# row: Expected loss (EL) = PD · LGD
+\text{Expected loss} ( EL ) = PD \cdot LGD
+
+=== p238-text-6
+# row: Expected loss amount = EL · exposure value
+\text{Expected loss amount} = EL \cdot \text{exposure value}
+
+=== p360-text-7
+# row: N is the effective number of exposures in the pool of underlying
+md:$N$ is the effective number of exposures in the pool of underlying
+
+=== p360-text-8
+# row: LGD is the exposure-weighted average loss-given-default of the pool
+md:$LGD$ is the exposure-weighted average loss-given-default of the pool
+
+=== p360-text-9
+# row: M T is the maturity of the tranche as determined in accordance with
+md:$M_{T}$ is the maturity of the tranche as determined in accordance with
+
+=== p360-text-10
+# row: sponding input parameters N, K IRB and LGD) shall be estimated.
+md:sponding input parameters N, $K_{IRB}$ and LGD) shall be estimated.
+
+=== p361-text-6
+# row: m is set by the institution.
+md:$m$ is set by the institution.
+
+=== p362-text-5
+# row: which the institution can calculate K IRB over the exposure amount of
+md:which the institution can calculate $K_{IRB}$ over the exposure amount of
+
+=== p362-text-6
+# row: risk-weight floor for senior securitisation positions = 10 %
+md:$\text{risk-weight floor for senior securitisation positions} = 10\,\%$
+
+=== p363-text-11
+# row: W = ratio of:
+md:$W$ = ratio of:
+
+=== p363-text-12
+# row: SEC-SA subject to the following adjustment in the calculation K A :
+md:SEC-SA subject to the following adjustment in the calculation $K_{A}$:
+
+=== p364-text-3
+# row: shall apply, adjusted as applicable for tranche maturity (M T ) in
+md:shall apply, adjusted as applicable for tranche maturity ($M_{T}$) in
+
+=== p365-text-2
+# row: D is the detachment point as determined in accordance with
+md:$D$ is the detachment point as determined in accordance with
+
+=== p365-text-3
+# row: A is the attachment point as determined in accordance with Article 256
+md:$A$ is the attachment point as determined in accordance with Article 256
+
+=== p372-text-4
+# row: securitisation tranches and other types of assets, the K A parameter
+md:securitisation tranches and other types of assets, the $K_{A}$ parameter
+
+=== p372-text-5
+# row: K A calculated individually for each subset of exposures.
+md:$K_{A}$ calculated individually for each subset of exposures.
+
+=== p395-text-5
+# row: Floor m = 5 %;
+\text{Floor}_{m} = 5 \% ;
+
+=== p414-text-9
+# row: AddOn ^Creditj = the credit risk category add-on for hedging set
+md:$AddOn^{\text{Credit}}_{j}$ = the credit risk category add-on for hedging set
+
+=== p414-text-10
+# row: AddOn(Entity k ) = the add-on for the credit reference entity k;
+md:$AddOn ( \text{Entity}_{k} )$ = the add-on for the credit reference entity k;
+
+=== p458-text-2
+# row: gross loss = a loss linked to an operational risk event before
+md:$\text{gross loss}$ = a loss linked to an operational risk event before
+
+=== p458-text-3
+# row: recovery = one or multiple independent occurrences, related to the
+md:$\text{recovery}$ = one or multiple independent occurrences, related to the
+
+=== p492-text-11
+# row: k = the index that denotes the equity;
+md:$k$ = the index that denotes the equity;
+
+=== p493-text-13
+# row: V i (.) = the pricing function of instrument i; and
+md:$V_{i} ( . )$ = the pricing function of instrument i; and
+
+=== p493-text-14
+# row: y, z = risk factors other than FX k in the pricing model of instrument i.
+md:$y , z$ = risk factors other than $FX_{k}$ in the pricing model of instrument i.
+
+=== p507-text-2
+# row: (b) detachment point = N / Total Names;
+md:(b) $\text{detachment point} = N / \text{Total Names}$;
+
+=== p563-text-4
+# row: M = total maturity.
+md:$M$ = total maturity.
+
+=== p760-text-1
+# row: (a) p = 0,25 for a position in a securitisation to which Article 262
+md:(a) $p = 0{,}25$ for a position in a securitisation to which Article 262
+
+=== p760-text-2
+# row: (b) p = 0,5 for a position in a securitisation to which Article 261
+md:(b) $p = 0{,}5$ for a position in a securitisation to which Article 261
+
+=== p845-text-8
+# row: capital ratio = 8 %.
+md:$\text{capital ratio} = 8\,\%$.

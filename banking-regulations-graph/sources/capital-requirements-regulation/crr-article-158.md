@@ -36,9 +36,9 @@ $$
 \text{expected loss} ( EL ) = PD * LGD
 $$
 
-expected loss amount = EL [multiplied by] exposure value.
+$\text{expected loss amount} = EL\ \text{[multiplied by]}\ \text{exposure value}$.
 
-For defaulted exposures (PD = 100 %) where institutions use own estimates of LGD, EL shall be $EL_{BE}$, the institution’s best estimate of expected loss for the defaulted exposure in accordance with Article 181(1), point (h).
+For defaulted exposures ($PD = 100\,\%$) where institutions use own estimates of LGD, EL shall be $EL_{BE}$, the institution’s best estimate of expected loss for the defaulted exposure in accordance with Article 181(1), point (h).
 
 6. The EL values for specialised lending exposures where institutions use the methods set out in Article 153(5) for assigning risk weights shall be assigned in accordance with Table 2.
 

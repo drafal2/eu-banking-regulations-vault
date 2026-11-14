@@ -25,7 +25,7 @@ pages: "362-362"
 
 Under the SEC-IRBA, the risk weight for a position in an STS securitisation shall be calculated in accordance with Article 259, subject to the following modifications:
 
-risk-weight floor for senior securitisation positions = 10 %
+$\text{risk-weight floor for senior securitisation positions} = 10\,\%$
 
 $$
 p = \max\left[0{,}3;\ 0{,}5 \cdot \left(A + B \cdot (1/N) + C \cdot K_{IRB} + D \cdot LGD + E \cdot M_{T}\right)\right]

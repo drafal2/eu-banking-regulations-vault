@@ -86,7 +86,7 @@ where:
 
 $s_{k}$ = the sensitivities to risk factors consisting of equity spot prices;
 
-k = a specific equity security;
+$k$ = a specific equity security;
 
 $EQ_{k}$ = the value of the spot price of that equity security;
 
@@ -122,7 +122,7 @@ where:
 
 $s_{k}$ = the delta commodity risk sensitivities;
 
-k = a given commodity risk factor;
+$k$ = a given commodity risk factor;
 
 $CTY_{k}$ = the value of risk factor k;
 
@@ -140,7 +140,7 @@ where:
 
 $s_{k}$ = the delta foreign exchange risk sensitivities;
 
-k = a given foreign exchange risk factor;
+$k$ = a given foreign exchange risk factor;
 
 $FX_{k}$ = the value of the risk factor;
 

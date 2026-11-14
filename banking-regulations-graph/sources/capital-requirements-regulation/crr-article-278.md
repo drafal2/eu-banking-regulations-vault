@@ -36,7 +36,7 @@ $a$ = the index that denotes the risk categories included in the calculation of 
 
 $AddOn^{(a)}$ = the add-on for risk category a calculated in accordance with Articles 280a to 280f, as applicable; and
 
-multiplier = the multiplication factor calculated in accordance with the formula referred to in paragraph 3.
+$\text{multiplier}$ = the multiplication factor calculated in accordance with the formula referred to in paragraph 3.
 
 For the purpose of this calculation, institutions shall include the add-on of a given risk category in the calculation of the potential future exposure of a netting set where at least one transaction of the netting set has been mapped to that risk category.
 

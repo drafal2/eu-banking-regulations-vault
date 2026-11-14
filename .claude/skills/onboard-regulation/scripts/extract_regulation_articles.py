@@ -566,13 +566,79 @@ def _worded_minus_definition(plain: str) -> str | None:
     return f"md:{enum}${tex_from_text(left)} = {tex_from_text(right)}${punct}"
 
 
+# a symbol: one letter ("D", "p") or a short capital abbreviation ("LGD", "PD")
+_SYM = r"(?:[A-Za-z]|[A-Z]{2,4})"
+_NUM_VALUE = r"\d+(?:[.,]\d+)*(?: %| days)?"
+_SYM_IS_RE = re.compile(rf"(where )?({_SYM}) is ((?:the|set by)\b.*)")
+_SYM_VALUE_RE = re.compile(rf"(?<![\w$\\.])({_SYM}) = ({_NUM_VALUE}|[a-z]/[a-z])(?=[\s,;.)]|$)")
+_SYM_WORDS_RE = re.compile(rf"({_SYM}) = ([a-z][a-z' -]*[;,.:]?)")
+_WORDED_LEFT = r"[a-z]+(?:[ -][a-z]+){0,7}"
+_WORDED_EXPR_RE = re.compile(r"(?:[A-Z][A-Za-z]*|\d+(?:[.,]\d+)*|[()/+*·-]|\s)+")
+_EL_RE = re.compile(r"(" + _WORDED_LEFT + r") = ([A-Z]{1,3}) \[([a-z ]+)\] ([a-z ]+?)\.?")
+
+
+def _num_tex(value: str) -> str:
+    """LaTeX for a number with an optional unit: "0,25", "5 %", "10 days"."""
+    num, _, unit = value.partition(" ")
+    num = num.replace(",", "{,}")
+    if unit == "%":
+        return num + r"\,\%"
+    return num + (r"\ \text{" + unit + "}" if unit else "")
+
+
+def _plain_symbol_formula(plain: str) -> str | None:
+    """Draft for rows of plain letters that are formulas or symbol definitions
+    but have no sub/superscript, operator or italics (issue #16):
+      "D is the detachment point ..."     -> "$D$ is the detachment point ..."
+      "(b) p = 1,5;", "if PD = 0, ..."    -> only symbol and value become math
+      "k = a specific equity security;"   -> "$k$ = a specific equity security;"
+      "capital ratio = 8 %."              -> "$\\text{capital ratio} = 8\\,\\%$."
+      "(b) detachment point = N / Total Names;"
+      "multiplier = the multiplication factor ..." -> "$\\text{multiplier}$ = ..."
+    Narrow on purpose: the symbol is a letter or a short capital abbreviation,
+    a worded left side has no prose words, so sentences like "It is ...",
+    "A CCP shall ..." and "(a) it is ..." stay prose."""
+    plain = " ".join(plain.split())
+    m = _SYM_IS_RE.fullmatch(plain)
+    if m:
+        return f"md:{m.group(1) or ''}${m.group(2)}$ is {m.group(3)}"
+    m = _EL_RE.fullmatch(plain)
+    if m and not _prose_words(m.group(1)):
+        return (f"md:$\\text{{{m.group(1)}}} = {m.group(2)}\\ \\text{{[{m.group(3)}]}}"
+                f"\\ \\text{{{m.group(4)}}}$.")
+    if _SYM_VALUE_RE.search(plain):
+        return "md:" + _SYM_VALUE_RE.sub(
+            lambda k: f"${k.group(1)} = {_num_tex(k.group(2))}$", plain)
+    m = _SYM_WORDS_RE.fullmatch(plain)
+    if m:
+        return f"md:${m.group(1)}$ = {m.group(2)}"
+    m = re.fullmatch(rf"(\([a-z]\) )?({_WORDED_LEFT}) = (\S.*?)", plain)
+    if not m:
+        return None
+    enum, left, right = m.group(1) or "", m.group(2), m.group(3)
+    # "for" is allowed in the name ("risk-weight floor for senior ... positions")
+    if _prose_words(re.sub(r"\bfor\b", "", left)) or left.startswith("for "):
+        return None
+    body, punct = _split_math_punct(right)
+    if re.fullmatch(_NUM_VALUE, body):
+        return f"md:{enum}$\\text{{{left}}} = {_num_tex(body)}${punct}"
+    if _WORDED_EXPR_RE.fullmatch(body) and re.search(r"[/*+·]", body):
+        return f"md:{enum}${tex_from_text(left)} = {tex_from_text(body)}${punct}"
+    words_left = left.split()
+    if not enum and len(words_left) <= 2 and not _prose_words(left) and re.match(r"[a-z]", right) \
+            and _prose_words(right) >= 1 and not re.search(r"[=$·×≤≥Σ]", right):
+        return f"md:$\\text{{{left}}}$ = {right}"
+    return None
+
+
 def text_formula(spans: list[dict], text: str, size: float):
     """Classify a row written in ordinary fonts: the general rules first, then
-    the worded minus definitions that they leave as prose."""
+    the worded minus definitions and the plain-letter rows that they leave as
+    prose."""
     tf = _text_formula(spans, text, size)
     if tf is None and size >= 8.5 and "[^" not in text:
         plain = "".join(t for _, t in _span_roles(spans))
-        wd = _worded_minus_definition(plain)
+        wd = _worded_minus_definition(plain) or _plain_symbol_formula(plain)
         if wd:
             return "inline", wd
     return tf
