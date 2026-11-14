@@ -44,7 +44,8 @@ Current users
 ~~~~~~~~~~~~~
 * ``onboard-regulation``: ``extract_regulation_articles.py``,
   ``build_sources_index.py``, ``verify_regulation_output.py``,
-  ``make_formula_sheets.py``
+  ``make_formula_sheets.py``, ``audit_formula_detection.py``,
+  ``audit_formula_markdown.py``
 * ``create-concepts``: ``build_concept_backlog.py``, ``concept_coverage.py``,
   ``lint_concepts.py``
 
