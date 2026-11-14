@@ -1066,7 +1066,7 @@ md:$\text{S-TREA}$ = the standardised total risk exposure amount of the entity
 
 === p137-text-2
 # row: x = 72,5 %.
-md:$x = 72{,}5 \%$.
+md:$x = 72{,}5\,\%$.
 
 === p204-text-1
 # row: i = the index denoting the CIU:
@@ -1142,7 +1142,7 @@ md:$G$ = the inverse cumulative distribution function for a standard
 
 === p236-text-1
 # row: Risk – weighted exposure amount = 100 % · exposure value,
-\text{Risk-weighted exposure amount} = 100 \% \cdot \text{exposure value} ,
+\text{Risk-weighted exposure amount} = 100\,\% \cdot \text{exposure value},
 
 === p236-text-2
 # row: t ^· 100 % ·^exposure value
@@ -1210,7 +1210,7 @@ md:$S_{t_{k}}$ = a dummy variable whose value at future period
 
 === p245-text-2
 # row: t k is equal to 0 if t k > 1 year and to 1 if t k ≤ 1;
-md:$t_{k}$ is equal to 0 if $t_{k}$ > 1 year and to 1 if $t_{k}$ ≤ 1;
+md:$t_{k}$ is equal to 0 if $t_{k} > 1$ year and to 1 if $t_{k} \leq 1$;
 
 === p245-text-3
 # row: EE t k = the expected exposure at the future period t k ;
@@ -1526,7 +1526,7 @@ md:Institutions shall use $C_{VAM}$ as $C_{VA}$ further adjusted for maturity
 
 === p335-text-5
 # row: G A = G* adjusted for any maturity mismatch;
-md:$G_{A}$ = G* adjusted for any maturity mismatch;
+md:$G_{A}$ = $G^{*}$ adjusted for any maturity mismatch;
 
 === p335-text-6
 # row: G* = the amount of the protection adjusted for any currency
@@ -1986,7 +1986,7 @@ md:$\text{multiplier}$ = the multiplication factor calculated in accordance with
 
 === p396-text-1
 # row: y = 2 · (1 – Floor m)·Σ a AddOn ^(a)
-y = 2 \cdot (1 - Floor_{m}) \cdot \sum_{a} AddOn^{(a)}
+y = 2 \cdot (1 - \text{Floor}_{m}) \cdot \sum_{a} AddOn^{(a)}
 
 === p396-text-2
 # row: NICA i = the net independent collateral amount calculated only for
@@ -2050,7 +2050,7 @@ md:$A$ = the attachment point of the tranche; for a nth-to-default credit
 
 === p398-text-2
 # row: A = (n – 1)/k; and
-md:$A = ( n - 1 ) / k ; \text{and}$
+md:$A = (n - 1) / k$; and
 
 === p398-text-3
 # row: D = the detachment point of the tranche; for a nth-to-default credit
@@ -2214,7 +2214,7 @@ md:$j$ = the index that denotes all the equity risk hedging sets
 
 === p409-text-3
 # row: AddOn ^Equity
-md:$AddOn^{\text{Equity}}$
+md:$AddOn^{\text{Equity}}_{j}$
 
 === p409-text-4
 # row: j calculated in accordance with paragraph 3.
@@ -2734,7 +2734,7 @@ md:$\overline{x}_{ji}$ = a vector of m components representing the implied
 
 === p491-text-7
 # row: I m = the unity matrix of dimension (1 × m);
-md:$I_{m}$ = the unity matrix of dimension (1 × m);
+md:$I_{m}$ = the unity matrix of dimension $(1 \times m)$;
 
 === p491-text-8
 # row: V i (.) = the pricing function of the instrument i; and
@@ -2994,7 +2994,7 @@ md:$T_{k}$ (respectively $T_{l}$) = the maturity that relates to the risk free r
 
 === p510-text-5
 # row: θ =3%
-md:$\theta = 3 \%$
+md:$\theta = 3\,\%$
 
 === p510-text-6
 # row: factors WS k and WS l within the same bucket, corresponding to
@@ -3118,7 +3118,7 @@ md:$WS_{k}$ and $WS_{l}$ within the same bucket shall be set at 99,90 % where on
 
 === p518-text-3
 # row: correlation parameter ρkl between two sensitivities WS k and WS l to
-md:correlation parameter ρkl between two sensitivities $WS_{k}$ and $WS_{l}$ to
+md:correlation parameter $\rho_{kl}$ between two sensitivities $WS_{k}$ and $WS_{l}$ to
 
 === p519-text-1
 # row: 3. The correlation parameter ρ kl between two sensitivities WS k and
@@ -3222,7 +3222,7 @@ md:$ASA_{\text{non-aima}}$ = the own funds requirements for market risk as
 
 === p528-text-4
 # row: ASA all portofolio = the own funds requirements for market risk as
-md:$ASA_{all \text{portofolio}}$ = the own funds requirements for market risk as
+md:$ASA_{all\ portofolio}$ = the own funds requirements for market risk as
 
 === p528-text-5
 # row: ASA aima = the own funds requirements for market risk as
@@ -4128,7 +4128,7 @@ md:$K_{A}$ calculated individually for each subset of exposures.
 
 === p395-text-5
 # row: Floor m = 5 %;
-\text{Floor}_{m} = 5 \% ;
+\text{Floor}_{m} = 5\,\%;
 
 === p414-text-9
 # row: AddOn ^Creditj = the credit risk category add-on for hedging set
