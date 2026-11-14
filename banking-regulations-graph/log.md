@@ -1,5 +1,11 @@
 # Log
 
+## [2026-11-14 22:31] update | CRR Articles 325ah, 325ak, 325am, 325as and 397, amendment markers in table cells
+
+- Arts. 325ah (1 cell), 325ak (3 cells), 325am (3 cells) and 325as (1 cell): the table cells that began with an empty `****` (a bold `►M17` marker) now begin with their text.
+- Art. 325as gains `amended_by: ["M17"]` from its tables. Art. 397 gains `M8` in `amended_by` (now `["C2", "M8"]`), from the `►M8` marker in its table header.
+- Cause: the extractor removed a marker from a table after the cell was already wrapped in bold, and dropped the codes of markers inside tables. It now removes a bold marker with its asterisks and records the codes. The verifier reports `****` as an error. Re-extracted with the corrected script; only these five articles changed.
+
 ## [2026-11-14 22:12] update | CRR Articles 161, 164, 230, 263, 264, 325at and 384, sub- and superscripts in tables
 
 - Symbols in table cells show their subscripts as math instead of flattened text: `$LGD_{\text{U-floor}}$` and `$LGD_{\text{S-floor}}$` (Arts. 161 and 164), `$LGD_{S}$` and `$H_{c}$` (Art. 230), `$M_{T}$` (Arts. 263 and 264), `$\rho_{kl}$` (Art. 325at) and `$r_{hc}$` (Art. 384). Re-extracted with the fixed extractor; only these table cells changed.

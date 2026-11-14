@@ -31,7 +31,7 @@ Table 7
 |Col1|Col2|Table 7|Col4|
 |---|---|---|---|
 |Bucket<br>number|Credit quality|Sector|Risk weight|
-|1|**** Senior and credit<br>quality step 1 to 10 |RMBS — Prime|0,9 %|
+|1|Senior and credit<br>quality step 1 to 10 |RMBS — Prime|0,9 %|
 |2|2|RMBS — Mid-Prime|1,5 %|
 |3|3|RMBS — Sub-Prime|2,0 %|
 |4|4|CMBS|2,0 %|
@@ -39,7 +39,7 @@ Table 7
 |6|6|ABS — Credit cards|1,2 %|
 |7|7|ABS — Auto|1,2 %|
 |8|8|Collateralised loan obligations (CLO) non-ACTP|1,4 %|
-|9|**** Non-senior and<br>credit quality step 1 to<br>10 |RMBS — Prime|1,125 %|
+|9|Non-senior and<br>credit quality step 1 to<br>10 |RMBS — Prime|1,125 %|
 |10|10|RMBS — Mid-Prime|1,875 %|
 |11|11|RMBS — Sub-Prime|2,5 %|
 |12|12|CMBS|2,5 %|
@@ -50,7 +50,7 @@ Table 7
 
 |Bucket<br>number|Credit quality|Sector|Risk weight|
 |---|---|---|---|
-|17|**** Credit quality step<br>11 to 17 and unrated |RMBS — Prime|1,575 %|
+|17|Credit quality step<br>11 to 17 and unrated |RMBS — Prime|1,575 %|
 |18|18|RMBS — Mid-Prime|2,625 %|
 |19|19|RMBS — Sub-Prime|3,5 %|
 |20|20|CMBS|3,5 %|

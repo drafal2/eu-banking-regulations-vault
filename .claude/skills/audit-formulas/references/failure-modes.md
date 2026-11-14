@@ -17,4 +17,4 @@ Root causes found in the first audit (CRR, 2026-11-11). Each row links a symptom
 | `P3` star after a symbol, `B^{*}` in a formula | transcription | A raised `*` printed as a multiplication sign was transcribed as a superscript, or the reverse. Check the crop. |
 | K1 (concept formula not in any article) | `create-concepts` | The concept note was written by hand or copied before a correction to the article. Compare it with the article it cites. |
 
-Not formula problems, report them separately if you see them: paragraphs merged across a page break (`parse()`), `****` left by amendment markers in table cells, M1 emphasis in plain text.
+Not formula problems, report them separately if you see them: paragraphs merged across a page break (`parse()`), `****` left by amendment markers in table cells (the verifier reports it as an error), M1 emphasis in plain text.

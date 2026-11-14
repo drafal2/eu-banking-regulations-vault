@@ -101,7 +101,9 @@ HEADER_RE = re.compile(r"^\d{5}[A-Z]\d{4}\s+—\s+[A-Z]{2}\s+—")
 # amendment markers: "▼M8" = text below was changed by amending act M8,
 # "◄" = end of the changed text
 MARKER_RE = re.compile(r"[▼►]\s*([A-Z]\d*)")
-MARKER_END_RE = re.compile(r"\s*◄")
+# a marker that is a bold span of its own in a table cell ("**►M17** "), removed with its asterisks
+BOLD_MARKER_RE = re.compile(r"\*\*\s*[▼►]\s*[A-Z]\d*\s*\*\*\s*")
+MARKER_END_RE =re.compile(r"\s*◄")
 MARGIN_X = 100  # text left of this x is the amendment-marker margin
 CENTRED_MIN_X = 150  # centred headings start right of this x
 
@@ -1037,9 +1039,14 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
     # 7. Tables become markdown tables ("| a | b |").
     for t, tb in zip(tables, tboxes):
         md = table_markdown(t, all_lines)
+        # the codes go to amended_by; a marker set in bold is removed with
+        # its "**" pair so no empty "****" stays in the cell
+        tmarkers = MARKER_RE.findall(md)
+        md = BOLD_MARKER_RE.sub("", md)
         md = MARKER_RE.sub("", md).replace("◄", "")
         md = md.replace("\xad<br>", "").replace("\xad", "")
-        rows.append(Row(pno, tb.y0, tb.x0, 9.5, md, False, False, is_table=True))
+        rows.append(Row(pno, tb.y0, tb.x0, 9.5, md, False, False, tmarkers,
+                        is_table=True))
 
     # formulas typeset in math fonts (or embedded as images) cannot be
     # extracted as text; their LaTeX comes from the formulas file

@@ -9,6 +9,8 @@ ERRORS (exit code 1)
   * formulas without LaTeX (``<!-- formula ... not transcribed -->``)
   * garbage glyphs from TeX math fonts (e.g. ``¼``, ``Ä``, ``þ``)
   * leftovers of the PDF layout: page headers, amendment markers, soft hyphens
+  * an empty bold pair ``****``, left when an amendment marker set in bold is
+    removed from a table cell
   * definition lines that lost their symbol (lines starting with ``= ``)
   * a definition sign that lost its symbol inside a line (``; = ``, ``: = ``,
     ``, = `` in plain text) and empty brackets ``()`` outside math
@@ -180,6 +182,8 @@ def main(argv=None) -> int:
                 errors["TeX font garbage glyph"].append(where)
             if LAYOUT.search(line):
                 errors["PDF layout leftover (header, marker, soft hyphen)"].append(where)
+            if "****" in line:  # empty bold pair left by a removed marker
+                errors["empty bold pair '****' (marker removed from bold text)"].append(where)
             if line.startswith("= "):  # "= the total amount" with the symbol lost
                 errors["definition without symbol"].append(where)
             # Footnotes ("[^") are skipped for the rest.

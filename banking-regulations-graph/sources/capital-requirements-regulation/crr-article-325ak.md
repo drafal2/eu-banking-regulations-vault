@@ -32,7 +32,7 @@ Table 6
 |---|---|---|---|
 |Bucket<br>number|Credit quality|Sector|Risk weight|
 |1|All|Central government, including central banks, of Member<br>States|4,0 %|
-|2|**** Credit quality step<br>1 to 10 |Central government, including central banks, of a third<br>country, multilateral development banks and international<br>organisations referred to in Article 117(2) or Article 118|4,0 %|
+|2|Credit quality step<br>1 to 10 |Central government, including central banks, of a third<br>country, multilateral development banks and international<br>organisations referred to in Article 117(2) or Article 118|4,0 %|
 |3|3|Regional or local authority and public sector entities|4,0 %|
 |4|4|Financial sector entities including credit institutions incorporated or established by a central government, a regional<br>government or a local authority and promotional lenders|8,0 %|
 |5|5|Basic materials, energy, industrials, agriculture, manufacturing, mining and quarrying|5,0 %|
@@ -41,9 +41,9 @@ Table 6
 |8|8|Health care, utilities, professional and technical activities|2,0 %|
 |9|9|Covered bonds issued by credit institutions established in<br>Member States|3,0 %|
 |10|10|Covered bonds issued by credit institutions in third countries|6,0 %|
-|11|**** Credit quality step<br>11 to 17 |Central government, including central banks, of a third<br>country, multilateral development banks and international<br>organisations referred to in Article 117(2) or Article 118|13,0 %|
+|11|Credit quality step<br>11 to 17 |Central government, including central banks, of a third<br>country, multilateral development banks and international<br>organisations referred to in Article 117(2) or Article 118|13,0 %|
 |12|12|Regional or local authority and public sector entities|13,0 %|
-|13|13|**** Financial sector entities, including credit institutions<br>incorporated or established by a central government,<br>a regional government or a local authority, promotional<br>lenders and covered bonds |16,0 %|
+|13|13|Financial sector entities, including credit institutions<br>incorporated or established by a central government,<br>a regional government or a local authority, promotional<br>lenders and covered bonds |16,0 %|
 |14|14|Basic materials, energy, industrials, agriculture, manufacturing, mining and quarrying|10,0 %|
 |15|15|Consumer goods and services, transportation and storage,<br>administrative and support service activities|12,0 %|
 |16|16|Technology, telecommunications|12,0 %|
