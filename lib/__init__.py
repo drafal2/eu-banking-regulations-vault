@@ -69,5 +69,12 @@ Modules
 * ``texify`` (PyMuPDF): text to LaTeX, text-formula detection and drafts, ``math_in_prose``,
   table cells with scripts.
 * ``extraction`` (PyMuPDF): ``Row``, ``Article``, ``ExtractionRun``, ``page_rows``, tables,
-  ``parse``, headings, footnotes, ``render``, the review page, the extraction run.
+  ``parse``, headings, footnotes, ``render``, the review page, the extraction run.* ``article_checks`` (stdlib): the checks of ``verify_regulation_output.py``.
+* ``sources_index`` (stdlib): the index builders of ``build_sources_index.py``.
+* ``concept_lint`` (stdlib): the checks of ``lint_concepts.py``.
+* ``concept_coverage`` (stdlib): cited articles, procedural parts, the coverage table.
+* ``concept_backlog`` (stdlib): definition parsing, term matching, the backlog page text.
+* ``formula_sheets`` (Pillow): crop tiling and labels.
+* ``markdown_audit`` (stdlib): ``Scan``, the R, L, P, X, M and K checks, the LaTeX compile.
+* ``detection_audit`` (PyMuPDF): the ``Recorder`` observer and the D1 to D5 findings.
 """
