@@ -23,7 +23,8 @@ Rules
    script.
 2. Run scripts from the repo root with ``python -m scripts.<name>``. The repo
    root is then on ``sys.path``, so ``from lib.vault import ...`` works without
-   any ``sys.path`` code. ``python scripts/<name>.py`` does not work.
+   any ``sys.path`` code. Running the file by its path does not work (the import
+   of ``lib`` fails).
 3. Scripts import from ``lib`` only, never from another script. ``lib``
    modules never import from ``scripts``. Imports inside ``lib`` are absolute:
    ``from lib.vault import ...``.
