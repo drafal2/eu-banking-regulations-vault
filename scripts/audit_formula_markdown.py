@@ -47,7 +47,7 @@ OTHER
 
 Usage
 -----
-python scripts/audit_formula_markdown.py --out <scratch-dir> [sources/<regulation> ...] [--no-concepts] [--no-latex]
+python -m scripts.audit_formula_markdown --out <scratch-dir> [sources/<regulation> ...] [--no-concepts] [--no-latex]
 
 Without folders it scans every regulation in ``sources/``. Exit code 0 always:
 the findings are for a person to judge, not a gate.
@@ -63,11 +63,12 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from vault_lib import (REPO_ROOT, SOURCES_DIR, VAULT_ROOT, concept_files,
-                       regulation_articles, split_frontmatter, utf8_stdout)
+from lib.vault import (
+    REPO_ROOT, SOURCES_DIR, VAULT_ROOT, concept_files, regulation_articles, utf8_stdout)
+from lib.notes import split_frontmatter
 
 # The verifier's own character list, so P3 skips exactly what it already warns about.
-from verify_regulation_output import MATH_LEFT
+from scripts.verify_regulation_output import MATH_LEFT
 
 DISPLAY = re.compile(r"\$\$(.*?)\$\$", flags=re.S)
 DOLLAR = re.compile(r"(?<!\\)\$")

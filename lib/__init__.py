@@ -1,0 +1,63 @@
+"""Every function, class and constant of the vault's scripts.
+
+READ THIS FIRST (for agents and people editing code in this repo)
+-----------------------------------------------------------------
+The repo has two folders at its root, next to each other:
+
+* ``lib/`` (this package) holds every function, class and constant, in
+  modules grouped by topic.
+* ``scripts/`` holds runnable scripts only. A script is its docstring (usage),
+  its imports, ``main()`` and ``if __name__ == "__main__": main()``.
+  ``main()`` parses the arguments, calls ``lib``, prints the result and sets
+  the exit code. A script has no other function, class or module-level name.
+
+Both folders have an ``__init__.py``. Without one, ``lib`` and ``scripts`` would
+be namespace packages merged with same-named folders of other packages on
+``sys.path`` (pywin32 has both), instead of this repo's folders. This file
+imports nothing, so ``import lib.vault`` never loads PyMuPDF or Pillow.
+
+Rules
+~~~~~
+1. ``scripts/`` holds only runnable scripts, as defined above. Every function,
+   class and constant is in ``lib/``. A ``lib`` module may serve a single
+   script.
+2. Run scripts from the repo root with ``python -m scripts.<name>``. The repo
+   root is then on ``sys.path``, so ``from lib.vault import ...`` works without
+   any ``sys.path`` code. ``python scripts/<name>.py`` does not work.
+3. Scripts import from ``lib`` only, never from another script. ``lib``
+   modules never import from ``scripts``. Imports inside ``lib`` are absolute:
+   ``from lib.vault import ...``.
+4. Before writing a helper, grep ``lib/`` for one that does the same. Do not
+   copy code between modules.
+5. A name used outside its module is public: no leading underscore.
+6. Modules marked stdlib below use the standard library and other stdlib
+   ``lib`` modules only. The concept scripts and the verifier then run without
+   PyMuPDF or Pillow.
+7. No code replaces another module's functions at runtime. Code that needs to
+   watch the extraction uses the observer.
+8. Changing a module affects every script that uses it. Before you edit a
+   public name, grep the repo for its users, keep the behaviour backward
+   compatible or update every caller, and rerun the checks below.
+
+Verifying a change
+~~~~~~~~~~~~~~~~~~
+Run from the repo root:
+
+    python -m scripts.verify_regulation_output banking-regulations-graph/sources/<regulation>
+    python -m scripts.build_sources_index
+    python -m scripts.lint_concepts
+    python -m scripts.concept_coverage
+    python -m scripts.build_concept_backlog
+
+If the change touches the extractor or a helper it uses (``article_stem``,
+``kebab``, ``utf8_stdout``), also run its dry run. It parses the whole PDF and
+writes nothing:
+
+    python -m scripts.extract_regulation_articles raw-files/<pdf> <outdir> --dry-run --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt
+
+Modules
+~~~~~~~
+* ``vault`` (stdlib): paths, article and concept files, article names,
+  ``HEADING_LEVELS``, ``utf8_stdout``.
+* ``notes`` (stdlib): frontmatter, links, sections, ``kebab``.
+"""

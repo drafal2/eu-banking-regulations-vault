@@ -11,9 +11,9 @@ nine to eleven). ``--all`` includes them.
 
 Usage
 -----
-python scripts/concept_coverage.py                      # per title
-python scripts/concept_coverage.py --level chapter
-python scripts/concept_coverage.py --filter "PART THREE/TITLE IV" --uncited
+python -m scripts.concept_coverage                      # per title
+python -m scripts.concept_coverage --level chapter
+python -m scripts.concept_coverage --filter "PART THREE/TITLE IV" --uncited
 """
 
 # --- What this script does, in plain words -------------------------------
@@ -29,11 +29,9 @@ import argparse
 import collections
 from pathlib import Path
 
-from vault_lib import (
-    VAULT_ROOT, article_files, concept_files, md_links, read_frontmatter,
-    utf8_stdout, wikilinks)
+from lib.vault import HEADING_LEVELS, VAULT_ROOT, article_files, concept_files, utf8_stdout
+from lib.notes import md_links, read_frontmatter, wikilinks
 
-LEVELS = ["part", "title", "chapter"]
 SKIPPED_NAME_PREFIXES = ("DELEGATED", "TRANSITIONAL", "FINAL PROVISIONS")
 
 
@@ -61,13 +59,13 @@ def main(argv=None) -> int:
     utf8_stdout()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--vault", type=Path, default=VAULT_ROOT, help="vault root (default: this vault)")
-    ap.add_argument("--level", choices=LEVELS, default="title", help="grouping depth (default: title)")
+    ap.add_argument("--level", choices=HEADING_LEVELS[:3], default="title", help="grouping depth (default: title)")
     ap.add_argument("--filter", default="", help='only groups starting with this, e.g. "PART THREE/TITLE IV"')
     ap.add_argument("--uncited", action="store_true", help="list the uncited articles of the shown groups")
     ap.add_argument("--all", action="store_true", help="include the procedural articles (delegated acts, transitional and final provisions)")
     args = ap.parse_args(argv)
     vault = args.vault.resolve()
-    depth = LEVELS.index(args.level) + 1
+    depth = HEADING_LEVELS[:3].index(args.level) + 1
 
     cited = cited_articles(vault)
     total_all = cited_all = 0
@@ -78,12 +76,12 @@ def main(argv=None) -> int:
             meta = read_frontmatter(f)
             if not args.all and is_procedural(meta):
                 continue
-            keys = [meta.get(lv) for lv in LEVELS[:depth] if meta.get(lv)]
+            keys = [meta.get(lv) for lv in HEADING_LEVELS[:depth] if meta.get(lv)]
             key = "/".join(keys) or "(no part)"
             if args.filter and not key.startswith(args.filter):
                 continue
             groups.setdefault(key, []).append((f, meta))
-            deepest = next((lv for lv in reversed(LEVELS[:depth]) if meta.get(lv)), None)
+            deepest = next((lv for lv in reversed(HEADING_LEVELS[:depth]) if meta.get(lv)), None)
             names.setdefault(key, meta.get(f"{deepest}_name", "") if deepest else "")
 
         if not groups:

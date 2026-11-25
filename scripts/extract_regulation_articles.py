@@ -44,7 +44,7 @@ The script relies on the layout of EUR-Lex consolidated texts:
 
 Usage
 -----
-python scripts/extract_regulation_articles.py PDF OUTDIR \
+python -m scripts.extract_regulation_articles PDF OUTDIR \
     --regulation "Regulation (EU) No 575/2013" --short CRR
     [--formulas FILE] [--crops-dir DIR] [--draft-text-formulas] [--review PATH] [--dry-run]
 
@@ -85,7 +85,8 @@ from pathlib import Path
 import fitz  # PyMuPDF
 from pymupdf.table import extract_cells
 
-from vault_lib import article_stem, kebab, utf8_stdout
+from lib.vault import HEADING_LEVELS, article_stem, utf8_stdout
+from lib.notes import kebab
 
 # --------------------------------------------------------------------------
 # Patterns
@@ -118,8 +119,6 @@ SECTION_RE = re.compile(r"^Section(\d+[a-z]?)$")
 SUBSECTION_RE = re.compile(r"^Sub-?[Ss]ection(\d+[a-z]?)$")
 ARTICLE_RE = re.compile(r"^Article(\d+[a-z]*)$")
 ANNEX_RE = re.compile(r"^ANNEX\s*[IVXL]+$")
-
-LEVELS = ["part", "title", "chapter", "section", "sub_section"]
 
 
 # --------------------------------------------------------------------------
@@ -1283,8 +1282,8 @@ def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
         rows.extend(page_r)
 
     # "where we are" in the regulation: e.g. part = "PART THREE", names = its heading text
-    context = {k: None for k in LEVELS}
-    names = {k: None for k in LEVELS}
+    context = {k: None for k in HEADING_LEVELS}
+    names = {k: None for k in HEADING_LEVELS}
     articles: list[Article] = []
     art: Article | None = None
     para = ""  # paragraph being built
@@ -1334,14 +1333,14 @@ def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
             name = re.sub(r"\b([a-z]) ([a-z])\b", r"\1\2", name)
             if k == "article":
                 art = Article(number=val, heading=name,
-                              context={lv: (context[lv], names[lv]) for lv in LEVELS},
+                              context={lv: (context[lv], names[lv]) for lv in HEADING_LEVELS},
                               first_page=r.page, last_page=r.page)
                 art.markers += pending_markers + heading_markers
                 articles.append(art)
             else:
-                idx = LEVELS.index(k)
+                idx = HEADING_LEVELS.index(k)
                 context[k], names[k] = val, name
-                for lv in LEVELS[idx + 1:]:
+                for lv in HEADING_LEVELS[idx + 1:]:
                     context[lv] = names[lv] = None
             pending_markers = []
             prev = None
@@ -1420,7 +1419,7 @@ def render(art: Article, footnotes: dict, args) -> str:
     if args.version_date:
         fm.append(f"consolidated_version: {yaml_str(args.version_date)}")
     tags = [kebab(args.short), "article"]
-    for lv in LEVELS:
+    for lv in HEADING_LEVELS:
         val, name = art.context[lv]
         if val:
             fm.append(f"{lv}: {yaml_str(val)}")

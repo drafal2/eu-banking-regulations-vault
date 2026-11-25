@@ -19,8 +19,8 @@ Warnings (do not fail the run)
 
 Usage
 -----
-python scripts/lint_concepts.py
-python scripts/lint_concepts.py --concepts <folder>   # e.g. a test folder
+python -m scripts.lint_concepts
+python -m scripts.lint_concepts --concepts <folder>   # e.g. a test folder
 """
 
 # --- What this script does, in plain words -------------------------------
@@ -36,9 +36,8 @@ import re
 from pathlib import Path
 from urllib.parse import unquote
 
-from vault_lib import (
-    VAULT_ROOT, md_links, read_frontmatter, section, split_frontmatter,
-    utf8_stdout, wikilinks)
+from lib.vault import VAULT_ROOT, utf8_stdout
+from lib.notes import md_links, read_frontmatter, section, split_frontmatter, wikilinks
 
 REQUIRED = ["title", "description", "tags", "timestamp"]
 TIERS = {"tier-1", "tier-2", "tier-3"}

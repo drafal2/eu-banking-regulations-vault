@@ -28,7 +28,7 @@ its own summary, and ``verify_regulation_output.py`` fails on the second.
 
 Usage
 -----
-python scripts/audit_formula_detection.py PDF --formulas FORMULAS --out <scratch-dir>
+python -m scripts.audit_formula_detection PDF --formulas FORMULAS --out <scratch-dir>
     [--crops] [--show 592:520-600 ...]
 
   --crops   also save the extractor's crop of every id to <out>/crops/<id>.png
@@ -47,10 +47,10 @@ import json
 import re
 from pathlib import Path
 
-from vault_lib import REPO_ROOT, utf8_stdout
+from lib.vault import REPO_ROOT, utf8_stdout
 
 import fitz
-import extract_regulation_articles as E
+from scripts import extract_regulation_articles as E
 
 MATH_SIGNS = re.compile(r"[=±×·∙≤≥≠<>∑Σ√∈∞αβγδεθλμρσψΔ–−]")
 SMALL_PRINT = 8.5  # _text_formula() never classifies rows below this size

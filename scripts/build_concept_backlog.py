@@ -22,8 +22,8 @@ The file is generated: do not edit it by hand, rerun the script.
 
 Usage
 -----
-python scripts/build_concept_backlog.py
-python scripts/build_concept_backlog.py --top 50   # also print the top 50
+python -m scripts.build_concept_backlog
+python -m scripts.build_concept_backlog --top 50   # also print the top 50
 """
 
 # --- What this script does, in plain words -------------------------------
@@ -41,9 +41,8 @@ import collections
 import re
 from pathlib import Path
 
-from vault_lib import (
-    REPO_ROOT, VAULT_ROOT, article_files, body_of, concept_files, kebab,
-    read_frontmatter, utf8_stdout)
+from lib.vault import REPO_ROOT, VAULT_ROOT, article_files, concept_files, utf8_stdout
+from lib.notes import body_of, kebab, read_frontmatter
 
 # The sentence that opens a list of definitions.
 DEFINITIONS_INTRO = re.compile(r"following definitions (?:shall )?apply", re.I)

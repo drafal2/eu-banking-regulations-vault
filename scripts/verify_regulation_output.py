@@ -33,7 +33,7 @@ WARNINGS (to look at, may be legitimate)
 
 Usage
 -----
-python scripts/verify_regulation_output.py banking-regulations-graph/sources/<regulation-folder>
+python -m scripts.verify_regulation_output banking-regulations-graph/sources/<regulation-folder>
 """
 
 # --- What this script does, in plain words -------------------------------
@@ -53,7 +53,8 @@ from pathlib import Path
 
 # ARTICLE_FILE matches e.g. crr-article-92a.md; group 3 is set for a "-2"
 # ending, which means a duplicate article.
-from vault_lib import ARTICLE_FILE, parse_frontmatter, utf8_stdout
+from lib.vault import ARTICLE_FILE, HEADING_LEVELS, utf8_stdout
+from lib.notes import parse_frontmatter
 
 # Text patterns ("regular expressions") used by the checks:
 # odd characters that appear when math fonts from the PDF are read as normal text
@@ -76,7 +77,6 @@ EMPTY_BRACKETS = re.compile(r"\(\s*\)|\[\s*\]")
 # header fields every article must have
 REQUIRED = ["regulation", "article"]
 # structure fields that most articles have
-STRUCTURE = ["part", "title", "chapter"]
 
 
 def braces_ok(tex: str) -> bool:
@@ -136,7 +136,7 @@ def main(argv=None) -> int:
         for key in REQUIRED:
             if not meta.get(key):
                 errors[f"missing frontmatter field '{key}'"].append(f.name)
-        for key in STRUCTURE:
+        for key in HEADING_LEVELS[:3]:
             if meta.get(key):
                 structure_count[key] += 1
         if not meta.get("article_title"):
@@ -235,7 +235,7 @@ def main(argv=None) -> int:
 
     # ---- Checks across all files ----
     # If at least 80% of articles have e.g. a "chapter", the ones without are suspicious.
-    for key in STRUCTURE:
+    for key in HEADING_LEVELS[:3]:
         if 0 < structure_count[key] and structure_count[key] >= len(files) * 0.8:
             for f, meta in metas.items():
                 if not meta.get(key):

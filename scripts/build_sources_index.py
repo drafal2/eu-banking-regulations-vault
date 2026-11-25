@@ -10,10 +10,10 @@ Both files are generated: do not edit them by hand, rerun this script after
 
 Usage
 -----
-python scripts/build_sources_index.py            # all regulations
-python scripts/build_sources_index.py --only capital-requirements-regulation
+python -m scripts.build_sources_index            # all regulations
+python -m scripts.build_sources_index --only capital-requirements-regulation
 
-The sources folder defaults to the vault's (``SOURCES_DIR`` in vault_lib.py);
+The sources folder defaults to the vault's (``SOURCES_DIR`` in lib/vault.py);
 pass a path as the first argument to index another folder.
 """
 
@@ -33,10 +33,10 @@ import argparse          # reads the options typed on the command line
 import json              # writes values like "text" or ["a", "b"]
 from pathlib import Path  # convenient handling of file and folder paths
 
-from vault_lib import SOURCES_DIR, read_frontmatter, regulation_articles, utf8_stdout
+from lib.vault import HEADING_LEVELS, SOURCES_DIR, regulation_articles, utf8_stdout
+from lib.notes import read_frontmatter
 
 # The levels of the regulation's structure, from biggest to smallest.
-LEVELS = ["part", "title", "chapter", "section", "sub_section"]
 
 
 def heading(meta: dict, level: str) -> str:
@@ -75,16 +75,16 @@ def build_regulation_index(folder: Path) -> dict | None:
         "",
     ]
     # Remember which part/title/chapter/... we are currently in.
-    current = {lv: None for lv in LEVELS}
+    current = {lv: None for lv in HEADING_LEVELS}
     for f, meta in metas:
         # Walk the levels from biggest to smallest. When a level changes
         # (e.g. a new chapter starts), write a heading for it.
-        for depth, lv in enumerate(LEVELS):
+        for depth, lv in enumerate(HEADING_LEVELS):
             value = meta.get(lv)
             if value != current[lv]:
                 current[lv] = value
                 # A new chapter means a new section too, so reset smaller levels.
-                for deeper in LEVELS[depth + 1:]:
+                for deeper in HEADING_LEVELS[depth + 1:]:
                     current[deeper] = None
                 if value:
                     if lines[-1] != "":

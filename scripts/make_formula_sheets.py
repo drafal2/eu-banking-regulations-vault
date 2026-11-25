@@ -14,8 +14,8 @@ names, so the sheets can be compared with the file.
 
 Usage
 -----
-python scripts/make_formula_sheets.py CROPS SHEETS --formulas F.txt
-python scripts/make_formula_sheets.py CROPS SHEETS --formulas F.txt --all --match text --kind display --list
+python -m scripts.make_formula_sheets CROPS SHEETS --formulas F.txt
+python -m scripts.make_formula_sheets CROPS SHEETS --formulas F.txt --all --match text --kind display --list
 
 Requires Pillow (``pip install pillow``) and PyMuPDF (``pip install pymupdf``): the
 script imports the extractor to read the formulas file, and the extractor needs PyMuPDF.
@@ -36,7 +36,7 @@ import argparse          # reads the options typed on the command line
 import re                # pattern matching on text
 from pathlib import Path  # handling of file and folder paths
 
-from vault_lib import utf8_stdout
+from lib.vault import utf8_stdout
 
 # PIL (Pillow) is an image library: open, resize, draw on and save pictures.
 from PIL import Image, ImageDraw, ImageFont
@@ -63,7 +63,7 @@ def main(argv=None) -> int:
 
     # "done" = formulas that already have LaTeX in the formulas file.
     # The reading function is borrowed from the extraction script.
-    from extract_regulation_articles import fid_key, load_formulas
+    from scripts.extract_regulation_articles import fid_key, load_formulas
     done = {}
     if args.formulas and args.formulas.exists():
         done = load_formulas(args.formulas)
