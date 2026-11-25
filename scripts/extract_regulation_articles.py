@@ -239,23 +239,30 @@ def _is_formula_font(font: str) -> bool:
     return font.startswith(("TeX_", "EUAlbertina"))
 
 
-# Shared "notebooks" filled in while the script runs, used for the final report.
-# formula id -> LaTeX, loaded from --formulas; ids are "p<page>-formula-<n>"
-FORMULAS: dict[str, str] = {}
-MISSING: list[str] = []
-FORMULA_ARTICLE: dict[str, str] = {}  # formula id -> article it was placed in
-AUTO: set[str] = set()  # text-formula ids that used the automatic draft
-SEEN: set[str] = set()  # formula ids found in the PDF during this run
-FILE_IDS: set[str] = set()  # formula ids read from the --formulas file
+@dataclass
+class ExtractionRun:
+    """What one extraction fills in while it runs, used for the final report.
+
+    Made by the caller and passed to ``parse()``, which passes it on, so a run
+    never shares state with another."""
+    # formula id -> LaTeX, loaded from --formulas; ids are "p<page>-formula-<n>"
+    formulas: dict[str, str] = field(default_factory=dict)
+    missing: list[str] = field(default_factory=list)  # ids without LaTeX
+    formula_article: dict[str, str] = field(default_factory=dict)  # formula id -> article it was placed in
+    auto: set[str] = field(default_factory=set)  # text-formula ids that used the automatic draft
+    seen: set[str] = field(default_factory=set)  # formula ids found in the PDF during this run
+    file_ids: set[str] = field(default_factory=set)  # formula ids read from the --formulas file
+    drafts: dict[str, str] = field(default_factory=dict)  # text-formula id -> automatic LaTeX draft
+    row_text: dict[str, str] = field(default_factory=dict)  # text-formula id -> plain text of its row(s), the fingerprint
 
 
-def latex_display(fid: str) -> str:
+def latex_display(run: ExtractionRun, fid: str) -> str:
     """Return what to put in the article for formula `fid`: the LaTeX from the
     formulas file, or a "not transcribed yet" note if there is none."""
-    SEEN.add(fid)
-    tex = FORMULAS.get(fid)
+    run.seen.add(fid)
+    tex = run.formulas.get(fid)
     if tex is None:
-        MISSING.append(fid)
+        run.missing.append(fid)
         return f"<!-- formula {fid}: LaTeX not transcribed yet -->"
     if tex == "-":  # piece of a formula transcribed under a neighbouring id
         return ""
@@ -344,8 +351,6 @@ TEX_FUNCS = {"max", "min", "ln", "exp", "log"}
 TOKEN_RE = re.compile(r"\d+(?:[.,]\d+)*|[A-Za-z][A-Za-z'’]*(?:-[A-Za-z]+)*|\s+|.")
 WORD_RE = re.compile(r"[A-Z]?[a-z]{2,}(?:-[A-Za-z]+)*|[a-z]{2,}")
 INWORD_DASH_RE = re.compile(r"(?<=[A-Za-z]{2})[–—](?=[A-Za-z]{2})")  # "csr–unhedged"
-DRAFTS: dict[str, str] = {}  # text-formula id -> automatic LaTeX draft
-ROW_TEXT: dict[str, str] = {}  # text-formula id -> plain text of its row(s), the fingerprint
 
 
 def tex_from_text(text: str, script: bool = False) -> str:
@@ -777,7 +782,7 @@ def table_markdown(t, all_lines) -> str:
     return md
 
 
-def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
+def page_rows(page: fitz.Page, pno: int, run: ExtractionRun, image_dir: Path | None = None,
               image_prefix: str = "img") -> list[Row]:
     """Turn one PDF page into a list of rows (lines), top to bottom.
 
@@ -850,7 +855,7 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
     # "md:" value) is put back into that line, at its horizontal position
     embedded: set[str] = set()  # ids of formulas put back into a text line
     for fid, fr in region_ids:
-        val = FORMULAS.get(fid, "")
+        val = run.formulas.get(fid, "")
         if not val.startswith("md:") or "$$" in val or fr.height > 26:
             continue
         hosts = [b for b, _ in raw_lines
@@ -862,7 +867,7 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
                 "flags": 0, "size": 9.5, "font": "Formula", "formula_id": fid}
         raw_lines.append((fitz.Rect(fr.x0, host.y0, fr.x1, host.y1), [span]))
         embedded.add(fid)
-        SEEN.add(fid)
+        run.seen.add(fid)
 
     # 4. group lines sharing a baseline into rows
     #    (pieces less than 3.5 points apart vertically count as the same line)
@@ -1001,10 +1006,10 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
         if image_dir is not None:
             image_dir.mkdir(parents=True, exist_ok=True)
             page.get_pixmap(clip=fr, dpi=200).save(image_dir / f"{fid}.png")
-        md = latex_display(fid)
+        md = latex_display(run, fid)
         if not md:
             continue
-        val = FORMULAS.get(fid, "")
+        val = run.formulas.get(fid, "")
         inline = val.startswith("md:") and "$$" not in val
         rows.append(Row(pno, fr.y0 + 8, fr.x0, 9.5, md, False, False,
                         is_table=not inline, y_end=fr.y1 - 3, fid=fid))
@@ -1028,18 +1033,18 @@ def page_rows(page: fitz.Page, pno: int, image_dir: Path | None = None,
             merged.append(u + [u[0]])
     for k, (y, kind, draft, box, markers, size, bold, plain, y_last) in enumerate(merged, 1):
         fid = f"p{pno}-text-{k}"
-        DRAFTS[fid] = draft
-        ROW_TEXT[fid] = plain
+        run.drafts[fid] = draft
+        run.row_text[fid] = plain
         if image_dir is not None:
             image_dir.mkdir(parents=True, exist_ok=True)
             page.get_pixmap(clip=box + (-4, -3, 4, 3), dpi=200).save(image_dir / f"{fid}.png")
-        if fid not in FORMULAS:
-            FORMULAS[fid] = draft
-            AUTO.add(fid)
-        md = latex_display(fid)
+        if fid not in run.formulas:
+            run.formulas[fid] = draft
+            run.auto.add(fid)
+        md = latex_display(run, fid)
         if not md:
             continue
-        val = FORMULAS[fid]
+        val = run.formulas[fid]
         inline = val.startswith("md:") and "$$" not in val
         rows.append(Row(pno, y, box.x0, size, md, bold and inline, False, markers,
                         is_table=not inline, y_end=y_last, fid=fid))
@@ -1178,7 +1183,7 @@ def heading_kind(r: Row):
 # --------------------------------------------------------------------------
 
 
-def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
+def parse(pdf: Path, run: ExtractionRun, first_page: int = 1, image_dir: Path | None = None,
           image_prefix: str = "img") -> tuple[list[Article], dict]:
     """Read the whole PDF and return the list of articles and the footnotes.
 
@@ -1191,7 +1196,7 @@ def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
     rows: list[Row] = []
     for pno in range(first_page - 1, doc.page_count):
         page_r = split_footnotes(
-            page_rows(doc[pno], pno + 1, image_dir, image_prefix), footnotes)
+            page_rows(doc[pno], pno + 1, run, image_dir, image_prefix), footnotes)
         rows.extend(page_r)
 
     # "where we are" in the regulation: e.g. part = "PART THREE", names = its heading text
@@ -1267,7 +1272,7 @@ def parse(pdf: Path, first_page: int = 1, image_dir: Path | None = None,
         pending_markers = []
         art.last_page = r.page
         if r.fid:
-            FORMULA_ARTICLE[r.fid] = art.number
+            run.formula_article[r.fid] = art.number
         # footnote numbers restart on every page: make refs page-unique
         art.footnote_keys += [(r.page, n) for n in re.findall(r"\[\^(\d+)\]", r.text)]
         if not r.is_table:
@@ -1378,7 +1383,7 @@ def render(art: Article, footnotes: dict, args) -> str:
     return out
 
 
-def write_review(path: Path, args) -> None:
+def write_review(path: Path, run: ExtractionRun, args) -> None:
     """Write a markdown page that renders every formula of the formula file.
 
     Formulas are grouped by the article they were placed in, in page order.
@@ -1391,13 +1396,13 @@ def write_review(path: Path, args) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     rel_out = Path(os.path.relpath(args.outdir, path.parent)).as_posix()
     rel_pdf = Path(os.path.relpath(args.pdf, path.parent)).as_posix()
-    ids = sorted(FORMULAS, key=fid_key)
+    ids = sorted(run.formulas, key=fid_key)
 
     # merged pieces ("-") are never placed: they belong to the previous id
     article_of: dict[str, str] = {}
     last = "?"
     for fid in ids:
-        last = FORMULA_ARTICLE.get(fid, last)
+        last = run.formula_article.get(fid, last)
         article_of[fid] = last
 
     lines = [
@@ -1427,7 +1432,7 @@ def write_review(path: Path, args) -> None:
             stem = article_stem(args.short, art)
             lines += [f"## Article {art}", "", f"[{stem}]({rel_out}/{stem}.md)", ""]
         page = fid_key(fid)[0]
-        tex = FORMULAS[fid].strip()
+        tex = run.formulas[fid].strip()
         lines += [f"### {fid}", "", f"[PDF page {page}]({rel_pdf}#page={page})", ""]
         if tex == "-":
             lines += ["_Part of the previous formula (transcribed under the previous id)._", ""]
@@ -1477,10 +1482,11 @@ def main(argv=None) -> int:
         args.celex = args.celex or m.group(1)
         args.version_date = args.version_date or f"{m.group(2)}-{m.group(3)}-{m.group(4)}"
 
+    run = ExtractionRun()
     if args.formulas and args.formulas.exists():
-        FORMULAS.update(load_formulas(args.formulas))
-        FILE_IDS.update(FORMULAS)
-    articles, footnotes = parse(args.pdf, args.first_page, args.crops_dir, kebab(args.short))
+        run.formulas.update(load_formulas(args.formulas))
+        run.file_ids.update(run.formulas)
+    articles, footnotes = parse(args.pdf, run, args.first_page, args.crops_dir, kebab(args.short))
     today = dt.date.today().isoformat()
 
     # Write one file per article. If the same article number shows up twice,
@@ -1500,30 +1506,30 @@ def main(argv=None) -> int:
                 render(art, footnotes, args), encoding="utf-8", newline="\n")
     # Final report: formula ids in the file that no longer match the PDF,
     # automatic drafts, the review page, and formulas still without LaTeX.
-    report_drift(args.formulas, ROW_TEXT)
-    stale = sorted(FILE_IDS - SEEN, key=fid_key)
+    report_drift(args.formulas, run.row_text)
+    stale = sorted(run.file_ids - run.seen, key=fid_key)
     if stale:
         print(f"WARNING: {len(stale)} ids in the formulas file were not found in the PDF "
               "(ids renumbered or detection changed?): " + ", ".join(stale[:20])
               + (" ..." if len(stale) > 20 else ""))
-    if AUTO:
+    if run.auto:
         if args.draft_text_formulas and args.formulas:
-            ids = sorted(AUTO, key=fid_key)
+            ids = sorted(run.auto, key=fid_key)
             with args.formulas.open("a", encoding="utf-8") as fh:
                 fh.write("\n# Formulas written in ordinary fonts: automatic drafts "
                          f"added {today}, review against the PDF\n")
                 for fid in ids:
-                    fh.write(f"\n=== {fid}\n# row: {ROW_TEXT[fid]}\n{DRAFTS[fid]}\n")
+                    fh.write(f"\n=== {fid}\n# row: {run.row_text[fid]}\n{run.drafts[fid]}\n")
             print(f"{len(ids)} text-formula drafts appended to {args.formulas}")
         else:
-            print(f"{len(AUTO)} text formulas use automatic drafts "
+            print(f"{len(run.auto)} text formulas use automatic drafts "
                   "(add --draft-text-formulas to store them in the formulas file)")
     if args.review:
-        write_review(args.review, args)
+        write_review(args.review, run, args)
         print(f"formula review written to {args.review}")
-    if MISSING:
-        print(f"{len(set(MISSING))} formulas without LaTeX (see --crops-dir images): "
-              + ", ".join(sorted(set(MISSING))[:20]) + (" ..." if len(set(MISSING)) > 20 else ""))
+    if run.missing:
+        print(f"{len(set(run.missing))} formulas without LaTeX (see --crops-dir images): "
+              + ", ".join(sorted(set(run.missing))[:20]) + (" ..." if len(set(run.missing)) > 20 else ""))
     empty = [a.number for a in articles if not a.blocks]
     print(f"{len(articles)} articles parsed, {len(footnotes)} footnotes"
           + ("" if args.dry_run else f", written to {args.outdir}"))

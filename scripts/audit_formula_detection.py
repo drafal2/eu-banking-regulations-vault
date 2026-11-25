@@ -221,12 +221,13 @@ def main(argv=None) -> int:
                   f"{sum(1 for b, _, _ in dropped if b.y1 > y0 and b.y0 < y1)}")
         return 0
 
-    E.FORMULAS.update(load_formulas(args.formulas))
-    E.FILE_IDS.update(E.FORMULAS)
-    file_values = dict(E.FORMULAS)
+    run = E.ExtractionRun()
+    run.formulas.update(load_formulas(args.formulas))
+    run.file_ids.update(run.formulas)
+    file_values = dict(run.formulas)
     rec = Recorder()
     rec.install()
-    articles, _ = E.parse(args.pdf, args.first_page, out / "crops" if args.crops else None)
+    articles, _ = E.parse(args.pdf, run, args.first_page, out / "crops" if args.crops else None)
     spans = [(a.number, a.first_page, a.last_page) for a in articles]
     first = min((f for _, f, _ in spans), default=1)
     last = max((l for _, _, l in spans), default=doc.page_count)
@@ -258,7 +259,7 @@ def main(argv=None) -> int:
 
     # D2 dropped images, D3 overlapping regions, D6 numbering self-check
     seen_by_page = collections.defaultdict(set)
-    for fid in E.SEEN:
+    for fid in run.seen:
         m = re.match(r"p(\d+)-(formula|symbol)-", fid)
         if m:
             seen_by_page[int(m.group(1))].add(fid)
@@ -280,7 +281,7 @@ def main(argv=None) -> int:
                 verdict = ("same LaTeX, shown twice" if va == vb
                            else "one is '-'" if "-" in (va, vb) else "different LaTeX")
                 F["D3 overlapping formula regions"].append(
-                    f"{a} / {b} [Art. {E.FORMULA_ARTICLE.get(a, art(pno))}] {verdict}: {va[:80]!r} | {vb[:80]!r}")
+                    f"{a} / {b} [Art. {run.formula_article.get(a, art(pno))}] {verdict}: {va[:80]!r} | {vb[:80]!r}")
         if seen_by_page[pno] - set(ids):
             F["D6 self-check: extractor ids this script did not number (update regions())"].append(
                 f"p{pno}: {sorted(seen_by_page[pno] - set(ids))}")
@@ -295,24 +296,24 @@ def main(argv=None) -> int:
                 f"p{t['page']} y={t['y']} Art. {art(t['page'])}: {t['math_signs']}")
 
     # D5 unreviewed drafts
-    for fid in sorted(E.DRAFTS, key=fid_key):
-        if fid in E.AUTO:
+    for fid in sorted(run.drafts, key=fid_key):
+        if fid in run.auto:
             F["D5 text formula without a formulas-file entry (uses the automatic draft)"].append(
-                f"{fid} [Art. {E.FORMULA_ARTICLE.get(fid, '?')}]: {E.DRAFTS[fid][:120]}")
-        elif file_values.get(fid) == E.DRAFTS[fid]:
+                f"{fid} [Art. {run.formula_article.get(fid, '?')}]: {run.drafts[fid][:120]}")
+        elif file_values.get(fid) == run.drafts[fid]:
             F["D5 text formula identical to its automatic draft (never reviewed?)"].append(
-                f"{fid} [Art. {E.FORMULA_ARTICLE.get(fid, '?')}]: {E.DRAFTS[fid][:120]}")
+                f"{fid} [Art. {run.formula_article.get(fid, '?')}]: {run.drafts[fid][:120]}")
 
     head = (f"{len(articles)} articles (pages {first}-{last}), {len(rec.rows)} rows, "
-            f"{len(E.SEEN)} ids seen, {len(E.DRAFTS)} text-formula drafts")
+            f"{len(run.seen)} ids seen, {len(run.drafts)} text-formula drafts")
     with (out / "detection.txt").open("w", encoding="utf-8") as fh:
         fh.write(head + "\n")
         for cat in sorted(F):
             fh.write(f"\n## {cat}: {len(F[cat])}\n")
             fh.writelines(f"  {x}\n" for x in F[cat])
     (out / "detection.json").write_text(json.dumps({
-        "findings": F, "file_values": file_values, "drafts": E.DRAFTS,
-        "formula_article": E.FORMULA_ARTICLE}, ensure_ascii=False, indent=1), encoding="utf-8")
+        "findings": F, "file_values": file_values, "drafts": run.drafts,
+        "formula_article": run.formula_article}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(head)
     for cat in sorted(F):
         print(f"{len(F[cat]):5d}  {cat}")
