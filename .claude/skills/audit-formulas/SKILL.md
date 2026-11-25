@@ -59,7 +59,7 @@ Go through `<out>/md/scan.txt` and `<out>/pdf/detection.txt` code by code.
 
 Read `references/failure-modes.md`: it maps the symptoms seen so far to the function or file that produced them. For each group:
 
-- Read the function in `extract_regulation_articles.py` and confirm the mechanism on the actual case. Name the function, not a line number.
+- Read the function in its `lib/` module (`references/failure-modes.md` names it) and confirm the mechanism on the actual case. Name the function, not a line number.
 - Decide where the fix belongs: the extractor, the formulas file (a wrong or never reviewed value), `verify_regulation_output.py` (a check that would have caught it), or a concept note (create-concepts).
 - For a new cause, add a row to `references/failure-modes.md` after the user has seen the report.
 
