@@ -45,12 +45,12 @@ import json
 import re
 from pathlib import Path
 
+import fitz
+
+from lib.extraction import ExtractionObserver, ExtractionRun, parse
 from lib.formulas_file import fid_key, load_formulas
 from lib.pdf_layout import is_formula_font, number_regions, page_lines, span_roles
 from lib.vault import REPO_ROOT, utf8_stdout
-
-import fitz
-from scripts import extract_regulation_articles as E
 
 MATH_SIGNS = re.compile(r"[=±×·∙≤≥≠<>∑Σ√∈∞αβγδεθλμρσψΔ–−]")
 SMALL_PRINT = 8.5  # _text_formula() never classifies rows below this size
@@ -58,7 +58,7 @@ SMALL_PRINT = 8.5  # _text_formula() never classifies rows below this size
 
 # --- observer: records what the extractor decided, changes nothing -----------
 
-class Recorder(E.ExtractionObserver):
+class Recorder(ExtractionObserver):
     def __init__(self) -> None:
         self.rows: list[dict] = []
         self.tables_found: list[dict] = []
@@ -142,12 +142,12 @@ def main(argv=None) -> int:
                   f"{sum(1 for b, _, _ in dropped if b.y1 > y0 and b.y0 < y1)}")
         return 0
 
-    run = E.ExtractionRun()
+    run = ExtractionRun()
     run.formulas.update(load_formulas(args.formulas))
     run.file_ids.update(run.formulas)
     file_values = dict(run.formulas)
     rec = Recorder()
-    articles, _ = E.parse(args.pdf, run, args.first_page, out / "crops" if args.crops else None, observer=rec)
+    articles, _ = parse(args.pdf, run, args.first_page, out / "crops" if args.crops else None, observer=rec)
     spans = [(a.number, a.first_page, a.last_page) for a in articles]
     first = min((f for _, f, _ in spans), default=1)
     last = max((l for _, _, l in spans), default=doc.page_count)

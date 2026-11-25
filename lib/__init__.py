@@ -66,4 +66,8 @@ Modules
   ``report_drift``.
 * ``pdf_layout`` (PyMuPDF): span and char text, span roles, formula fonts, page lines,
   ``formula_regions``, region numbering, ``MARGIN_X``.
+* ``texify`` (PyMuPDF): text to LaTeX, text-formula detection and drafts, ``math_in_prose``,
+  table cells with scripts.
+* ``extraction`` (PyMuPDF): ``Row``, ``Article``, ``ExtractionRun``, ``page_rows``, tables,
+  ``parse``, headings, footnotes, ``render``, the review page, the extraction run.
 """
