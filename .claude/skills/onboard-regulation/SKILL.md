@@ -7,7 +7,7 @@ description: Onboard a new EU regulatory PDF (EUR-Lex consolidated text) into th
 
 This skill turns a EUR-Lex consolidated PDF in `raw-files/` (input, immutable) into vault sources. Besides the vault files it generates `formula-reviews/<pdf-stem>.formulas-review.md`, a page rendering every formula, for checking.
 
-The work is done by the scripts in `.claude/skills/onboard-regulation/scripts/` (all have `--help`). The last two are read-only formula audits. Onboarding does not need them. The `audit-formulas` skill runs them and judges their findings.
+The work is done by the scripts in `scripts/` at the repo root (all have `--help`).
 
 | Script | Purpose |
 |---|---|
@@ -15,8 +15,6 @@ The work is done by the scripts in `.claude/skills/onboard-regulation/scripts/` 
 | `make_formula_sheets.py` | tiles formula crops into labelled sheets you can read and transcribe |
 | `verify_regulation_output.py` | checks the article files; exit code 1 on errors |
 | `build_sources_index.py` | rebuilds `sources/index.md` and `sources/<folder>/index.md` |
-| `audit_formula_detection.py` | runs the extractor in memory and lists formula detection defects the article text cannot show |
-| `audit_formula_markdown.py` | scans articles and concept notes for formulas that do not render or are not LaTeX, beyond what the verifier and `lint_concepts.py` report |
 
 ## Ground rules (why they matter)
 
@@ -42,7 +40,7 @@ The work is done by the scripts in `.claude/skills/onboard-regulation/scripts/` 
 
 ```bash
 S=<scratchpad>
-python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulations-graph/sources/<folder> \
+python scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulations-graph/sources/<folder> \
   --regulation "<full name>" --short <SHORT> \
   --formulas formulas/<pdf-stem>.formulas.txt \
   --crops-dir "$S/crops" --dry-run
@@ -78,7 +76,7 @@ md:point (a) of paragraph 1, $SF_{k,l}^{Credit}$ shall be mapped to one of the
 ### 3a. Formulas in math fonts and images
 
 ```bash
-python .claude/skills/onboard-regulation/scripts/make_formula_sheets.py "$S/crops" "$S/sheets" --formulas formulas/<pdf-stem>.formulas.txt
+python scripts/make_formula_sheets.py "$S/crops" "$S/sheets" --formulas formulas/<pdf-stem>.formulas.txt
 ```
 
 Read the sheets (8 crops each) and transcribe every id faithfully:
@@ -94,7 +92,7 @@ Append the entries to the formulas file (Write/Edit tool). Rerun the dry run unt
 These are detected automatically (italic or subscripted equations, "symbol = definition" lines, symbols with sub/superscripts in sentences). The script drafts their LaTeX; store the drafts in the file so they can be corrected:
 
 ```bash
-python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py ... --formulas formulas/<pdf-stem>.formulas.txt \
+python scripts/extract_regulation_articles.py ... --formulas formulas/<pdf-stem>.formulas.txt \
   --draft-text-formulas --crops-dir "$S/crops" --dry-run
 ```
 
@@ -102,7 +100,7 @@ Each draft is written with a `# row: <plain text of its row>` line directly unde
 
 Review the drafts, most error-prone first:
 1. **All display drafts** against their crops:
-   `python .claude/skills/onboard-regulation/scripts/make_formula_sheets.py "$S/crops" "$S/review" --formulas F --all --match text --kind display --list --max-per-sheet 14`
+   `python scripts/make_formula_sheets.py "$S/crops" "$S/review" --formulas F --all --match text --kind display --list --max-per-sheet 14`
 2. **Definition symbols** as text: list the distinct `md:$...$ = ` left sides and look for odd ones (`$)$`, missing stars `E *` instead of `E^{*}`, words glued together).
 3. **Inline sentences**: read the `md:` drafts as text, then check a random sample of about 20 against crops with `--match` on their ids.
 4. Correct entries in the file. Keep a small script (written with Write) that applies your corrections **matched by the draft content, not by id**, so they survive if you later have to re-draft.
@@ -112,9 +110,9 @@ If a review shows a systematic problem, fix the code first, then remove the `p*-
 ## Step 4: Extract and verify
 
 ```bash
-python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> "$S/out" \
+python scripts/extract_regulation_articles.py raw-files/<pdf> "$S/out" \
   --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt
-python .claude/skills/onboard-regulation/scripts/verify_regulation_output.py "$S/out"
+python scripts/verify_regulation_output.py "$S/out"
 ```
 
 The verifier must report **0 errors**. Then judge the warnings:
@@ -134,8 +132,8 @@ Then read a handful of articles end to end against the PDF: the first article, o
 3. Check the copy: `diff -rq "$S/out" banking-regulations-graph/sources/<folder>` should only list `index.md` as extra.
 4. Rebuild the indexes and the formula review page:
    ```bash
-   python .claude/skills/onboard-regulation/scripts/build_sources_index.py
-   python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulations-graph/sources/<folder> \
+   python scripts/build_sources_index.py
+   python scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulations-graph/sources/<folder> \
      --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt \
      --review formula-reviews/<pdf-stem>.formulas-review.md --dry-run
    ```

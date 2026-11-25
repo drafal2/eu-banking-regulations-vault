@@ -19,8 +19,8 @@ Warnings (do not fail the run)
 
 Usage
 -----
-python .claude/skills/create-concepts/scripts/lint_concepts.py
-python .claude/skills/create-concepts/scripts/lint_concepts.py --concepts <folder>   # e.g. a test folder
+python scripts/lint_concepts.py
+python scripts/lint_concepts.py --concepts <folder>   # e.g. a test folder
 """
 
 # --- What this script does, in plain words -------------------------------
@@ -33,12 +33,9 @@ from __future__ import annotations
 
 import argparse
 import re
-import sys
 from pathlib import Path
 from urllib.parse import unquote
 
-# Shared vault helpers live in .claude/lib/vault_lib.py (read its docstring before changing them).
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
 from vault_lib import (
     VAULT_ROOT, md_links, read_frontmatter, section, split_frontmatter,
     utf8_stdout, wikilinks)

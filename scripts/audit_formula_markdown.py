@@ -47,7 +47,7 @@ OTHER
 
 Usage
 -----
-python .claude/skills/onboard-regulation/scripts/audit_formula_markdown.py --out <scratch-dir> [sources/<regulation> ...] [--no-concepts] [--no-latex]
+python scripts/audit_formula_markdown.py --out <scratch-dir> [sources/<regulation> ...] [--no-concepts] [--no-latex]
 
 Without folders it scans every regulation in ``sources/``. Exit code 0 always:
 the findings are for a person to judge, not a gate.
@@ -61,17 +61,13 @@ import json
 import re
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 
-# Shared vault helpers live in .claude/lib/ (see vault_lib.py docstring).
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
-from vault_lib import (REPO_ROOT, SOURCES_DIR, VAULT_ROOT, concept_files,  # noqa: E402
+from vault_lib import (REPO_ROOT, SOURCES_DIR, VAULT_ROOT, concept_files,
                        regulation_articles, split_frontmatter, utf8_stdout)
 
 # The verifier's own character list, so P3 skips exactly what it already warns about.
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from verify_regulation_output import MATH_LEFT  # noqa: E402
+from verify_regulation_output import MATH_LEFT
 
 DISPLAY = re.compile(r"\$\$(.*?)\$\$", flags=re.S)
 DOLLAR = re.compile(r"(?<!\\)\$")

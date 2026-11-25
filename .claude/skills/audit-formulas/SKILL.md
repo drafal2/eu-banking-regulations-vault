@@ -28,9 +28,16 @@ For each regulation folder to audit (default: all folders in `sources/`):
 
 Use a subfolder of the scratchpad as `<out>`. Start the PDF audit in the background first, because it takes about 4 minutes for the CRR, and run the markdown scan while it works.
 
+The scripts are in `scripts/` at the repo root (both have `--help`). They are read-only and onboarding does not need them.
+
+| Script | Purpose |
+|---|---|
+| `audit_formula_detection.py` | runs the extractor in memory and lists formula detection defects the article text cannot show |
+| `audit_formula_markdown.py` | scans articles and concept notes for formulas that do not render or are not LaTeX, beyond what the verifier and `lint_concepts.py` report |
+
 ```
-python .claude/skills/onboard-regulation/scripts/audit_formula_detection.py raw-files/<pdf> --formulas formulas/<pdf-stem>.formulas.txt --out <out>/pdf
-python .claude/skills/onboard-regulation/scripts/audit_formula_markdown.py --out <out>/md [banking-regulations-graph/sources/<regulation> ...]
+python scripts/audit_formula_detection.py raw-files/<pdf> --formulas formulas/<pdf-stem>.formulas.txt --out <out>/pdf
+python scripts/audit_formula_markdown.py --out <out>/md [banking-regulations-graph/sources/<regulation> ...]
 ```
 
 - `audit_formula_markdown.py` checks the articles and concept notes as text: rendering problems (R1 to R4 and R6 to R8, including a pdflatex compile of every unique formula; the verifier reports an odd `$` count and a `|` inside math in article table rows), lost or doubled formulas (L1 for concept notes; the verifier reports doubled marks and brackets at inline math, lost definition symbols, empty brackets and a repeated `$$` block in articles), math left as plain text (P1 to P4), wrong LaTeX (X1 to X6), and concept formulas missing from the articles (K1). Its docstring lists every code.
