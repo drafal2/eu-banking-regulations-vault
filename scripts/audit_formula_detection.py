@@ -57,61 +57,27 @@ MATH_SIGNS = re.compile(r"[=±×·∙≤≥≠<>∑Σ√∈∞αβγδεθλμρ
 SMALL_PRINT = 8.5  # _text_formula() never classifies rows below this size
 
 
-# --- instrumentation: wrap extractor functions, record, return unchanged ----
+# --- observer: records what the extractor decided, changes nothing -----------
 
-class Recorder:
+class Recorder(E.ExtractionObserver):
     def __init__(self) -> None:
-        self.page = 0
         self.rows: list[dict] = []
-        self.by_spans: dict[int, dict] = {}
-        self.tables: list[dict] = []
-        self.page_tables = None
+        self.tables_found: list[dict] = []
 
-    def install(self) -> None:
-        orig_span_text, orig_tf, orig_rows = E._span_text, E.text_formula, E.page_rows
-        orig_find = fitz.Page.find_tables
-        rec = self
+    def row(self, pno, spans, text, classified, result) -> None:
+        sp = [s for s in spans if s["text"].strip()]
+        self.rows.append({"page": pno, "text": text,
+                          "size": max((s["size"] for s in sp), default=0),
+                          "roles": E._span_roles(spans) if sp else [],
+                          "embedded": any("formula_id" in s for s in spans),
+                          "tf_called": classified,
+                          "tf": (list(result) if result else None) if classified else None})
 
-        def span_text(spans):
-            text = orig_span_text(spans)
-            sp = [s for s in spans if s["text"].strip()]
-            entry = {"page": rec.page, "text": text,
-                     "size": max((s["size"] for s in sp), default=0),
-                     "roles": E._span_roles(spans) if sp else [],
-                     "embedded": any("formula_id" in s for s in spans),
-                     "tf_called": False, "tf": None}
-            rec.rows.append(entry)
-            rec.by_spans[id(spans)] = entry
-            return text
-
-        def text_formula(spans, text, size):
-            res = orig_tf(spans, text, size)
-            e = rec.by_spans.get(id(spans))
-            if e is not None:
-                e["tf_called"], e["tf"] = True, (list(res) if res else None)
-            return res
-
-        def find_tables(self_, *a, **k):
-            rec.page_tables = orig_find(self_, *a, **k)
-            return rec.page_tables
-
-        def page_rows(page, pno, *a, **k):
-            rec.page, rec.page_tables = pno, None
-            rec.by_spans.clear()
-            rows = orig_rows(page, pno, *a, **k)
-            rec.record_tables(page, pno)
-            return rows
-
-        E._span_text, E.text_formula, E.page_rows = span_text, text_formula, page_rows
-        fitz.Page.find_tables = find_tables
-
-    def record_tables(self, page, pno) -> None:
-        if self.page_tables is None:
+    def tables(self, page, pno, tables) -> None:
+        if not tables:
             return
         raw = page.get_text("rawdict")["blocks"]
-        for t in self.page_tables.tables:
-            if not (t.row_count >= 1 and t.col_count >= 2):
-                continue
+        for t in tables:
             box = fitz.Rect(t.bbox)
             spans = []
             for b in raw:
@@ -127,8 +93,8 @@ class Recorder:
             texf = [txt.strip() for _, f, txt in spans if E._is_formula_font(f)]
             signs = [txt.strip() for _, _, txt in spans if MATH_SIGNS.search(txt)]
             if small or texf or signs:
-                self.tables.append({"page": pno, "y": round(box.y0), "small": small[:12],
-                                    "math_font": texf[:12], "math_signs": signs[:8]})
+                self.tables_found.append({"page": pno, "y": round(box.y0), "small": small[:12],
+                                          "math_font": texf[:12], "math_signs": signs[:8]})
 
 
 # --- formula regions, numbered exactly like page_rows() step 3 --------------
@@ -226,8 +192,7 @@ def main(argv=None) -> int:
     run.file_ids.update(run.formulas)
     file_values = dict(run.formulas)
     rec = Recorder()
-    rec.install()
-    articles, _ = E.parse(args.pdf, run, args.first_page, out / "crops" if args.crops else None)
+    articles, _ = E.parse(args.pdf, run, args.first_page, out / "crops" if args.crops else None, observer=rec)
     spans = [(a.number, a.first_page, a.last_page) for a in articles]
     first = min((f for _, f, _ in spans), default=1)
     last = max((l for _, _, l in spans), default=doc.page_count)
@@ -287,7 +252,7 @@ def main(argv=None) -> int:
                 f"p{pno}: {sorted(seen_by_page[pno] - set(ids))}")
 
     # D4 tables
-    for t in rec.tables:
+    for t in rec.tables_found:
         if t["small"] or t["math_font"]:
             F["D4 table with sub/superscript spans or math fonts"].append(
                 f"p{t['page']} y={t['y']} Art. {art(t['page'])}: small={t['small']} math_font={t['math_font']}")

@@ -256,6 +256,20 @@ class ExtractionRun:
     row_text: dict[str, str] = field(default_factory=dict)  # text-formula id -> plain text of its row(s), the fingerprint
 
 
+class ExtractionObserver:
+    """Watches an extraction without changing it: ``parse()`` and ``page_rows()``
+    call these methods when given one. The base class does nothing; a subclass
+    overrides what it needs (the detection audit records what the extractor decided)."""
+
+    def row(self, pno: int, spans: list[dict], text: str, classified: bool, result) -> None:
+        """A body row of page ``pno``: its spans, its text (before the amendment markers are
+        removed), whether the text-formula classifier ran on it, and its result (the
+        ``(kind, text)`` pair or ``None``)."""
+
+    def tables(self, page: fitz.Page, pno: int, tables: list) -> None:
+        """The tables PyMuPDF found on page ``pno`` (at least one row and two columns)."""
+
+
 def latex_display(run: ExtractionRun, fid: str) -> str:
     """Return what to put in the article for formula `fid`: the LaTeX from the
     formulas file, or a "not transcribed yet" note if there is none."""
@@ -783,7 +797,7 @@ def table_markdown(t, all_lines) -> str:
 
 
 def page_rows(page: fitz.Page, pno: int, run: ExtractionRun, image_dir: Path | None = None,
-              image_prefix: str = "img") -> list[Row]:
+              image_prefix: str = "img", observer: ExtractionObserver | None = None) -> list[Row]:
     """Turn one PDF page into a list of rows (lines), top to bottom.
 
     This is the heart of the script. Steps:
@@ -804,6 +818,8 @@ def page_rows(page: fitz.Page, pno: int, run: ExtractionRun, image_dir: Path | N
                 tables.append(t)
     except Exception:  # table detection is best effort
         tables = []
+    if observer is not None:
+        observer.tables(page, pno, tables)
     tboxes = [fitz.Rect(t.bbox) for t in tables]
 
     # 2. All text lines of the page, each as (box on the page, text pieces).
@@ -937,18 +953,23 @@ def page_rows(page: fitz.Page, pno: int, run: ExtractionRun, image_dir: Path | N
                 continue
             body_spans.append(s)
         text = _span_text(body_spans)
+        raw_text = text
         markers += MARKER_RE.findall(text)
         text = MARKER_RE.sub("", text)
         text = MARKER_END_RE.sub("", text)
         text = text.replace("◄", "").strip()
         main = [s for s in body_spans if s["text"].strip() and not s["flags"] & 1]
         if not text:
+            if observer is not None:
+                observer.row(pno, body_spans, raw_text, False, None)
             if markers:
                 rows.append(Row(pno, row_y, MARGIN_X, 0, "", False, False, markers))
             continue
         size = max(s["size"] for s in main) if main else 0
         host_fids = [sp['formula_id'] for sp in body_spans if 'formula_id' in sp]
         tf = text_formula(body_spans, text, size)
+        if observer is not None:
+            observer.row(pno, body_spans, raw_text, True, tf)
         if tf and host_fids:
             # a row hosting an embedded formula only gets the sub/superscripts
             # printed in ordinary fonts turned into inline math; the embedded
@@ -1184,7 +1205,8 @@ def heading_kind(r: Row):
 
 
 def parse(pdf: Path, run: ExtractionRun, first_page: int = 1, image_dir: Path | None = None,
-          image_prefix: str = "img") -> tuple[list[Article], dict]:
+          image_prefix: str = "img", observer: ExtractionObserver | None = None
+          ) -> tuple[list[Article], dict]:
     """Read the whole PDF and return the list of articles and the footnotes.
 
     First every page is turned into rows. Then the rows are read in order,
@@ -1196,7 +1218,7 @@ def parse(pdf: Path, run: ExtractionRun, first_page: int = 1, image_dir: Path | 
     rows: list[Row] = []
     for pno in range(first_page - 1, doc.page_count):
         page_r = split_footnotes(
-            page_rows(doc[pno], pno + 1, run, image_dir, image_prefix), footnotes)
+            page_rows(doc[pno], pno + 1, run, image_dir, image_prefix, observer), footnotes)
         rows.extend(page_r)
 
     # "where we are" in the regulation: e.g. part = "PART THREE", names = its heading text
