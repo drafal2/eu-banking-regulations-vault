@@ -28,7 +28,7 @@ its own summary, and ``verify_regulation_output.py`` fails on the second.
 
 Usage
 -----
-python .claude/skills/onboard-regulation/scripts/audit_formula_detection.py PDF --formulas FORMULAS --out <scratch-dir>
+python scripts/audit_formula_detection.py PDF --formulas FORMULAS --out <scratch-dir>
     [--crops] [--show 592:520-600 ...]
 
   --crops   also save the extractor's crop of every id to <out>/crops/<id>.png
@@ -45,16 +45,12 @@ import argparse
 import collections
 import json
 import re
-import sys
 from pathlib import Path
 
-# Shared vault helpers live in .claude/lib/ (see vault_lib.py docstring).
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
-from vault_lib import REPO_ROOT, utf8_stdout  # noqa: E402
+from vault_lib import REPO_ROOT, utf8_stdout
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import fitz  # noqa: E402
-import extract_regulation_articles as E  # noqa: E402
+import fitz
+import extract_regulation_articles as E
 
 MATH_SIGNS = re.compile(r"[=±×·∙≤≥≠<>∑Σ√∈∞αβγδεθλμρσψΔ–−]")
 SMALL_PRINT = 8.5  # _text_formula() never classifies rows below this size

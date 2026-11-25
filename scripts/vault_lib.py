@@ -1,71 +1,50 @@
-"""Shared helpers for every skill script that works on this vault.
+"""Shared helpers for every script that works on this vault.
 
-READ THIS FIRST (for agents and people editing skill scripts)
--------------------------------------------------------------
-This module is the single home of the conventions that more than one skill
-script relies on: where the vault is, how article files are named and sorted,
-how a note's frontmatter is parsed, how links are found in a note. It lives in
-``.claude/lib/`` on purpose, outside every skill folder, so that no skill
-imports from another skill.
+READ THIS FIRST (for agents and people editing scripts)
+-------------------------------------------------------
+This module is the single home of the conventions that more than one script
+relies on: where the vault is, how article files are named and sorted, how a
+note's frontmatter is parsed, how links are found in a note. It lives in
+``scripts/`` next to every script that imports it.
 
 Rules
 ~~~~~
-1. **Skills never import from each other.** A skill's scripts may import from
-   their own ``scripts/`` folder and from this module, nothing else in the repo.
-2. **Shared code goes here, not into a skill.** If a second skill needs a
-   helper that lives in one skill's script, move the helper here and make both
-   scripts import it. Do not copy it, and do not add a ``sys.path`` entry that
-   points into another skill's folder.
-3. **Skill-specific code stays in the skill.** Only put something here when it
-   encodes a vault-wide convention or is used by two or more skills.
-4. **Changing this module affects every skill.** Before you edit a public name
-   (anything in ``__all__``), grep ``.claude/skills`` for its users, keep the
+1. **Every script lives in ``scripts/``.** There are no other script folders.
+2. **A script may import any module in ``scripts/``.** A script run as
+   ``python scripts/<name>.py`` has ``scripts/`` as ``sys.path[0]``, so a plain
+   ``import`` works and no ``sys.path`` entry is needed.
+3. **Shared helpers go here.** A helper goes into this module when it encodes a
+   vault-wide convention or two or more scripts use it. Do not copy it.
+4. **Changing this module affects every script.** Before you edit a public name
+   (anything in ``__all__``), grep ``scripts/`` for its users, keep the
    behaviour backward compatible or update every caller, and rerun the checks
    listed under "Verifying a change" below.
 5. **Standard library only.** Importing this module must stay cheap and must
    not need PyMuPDF, Pillow or any other package.
-6. ``.claude/lib/`` holds only shared modules. Never give a file there the name
-   of a standard library module or of a skill script, because the folder is put
-   at the front of ``sys.path``.
+6. ``scripts/`` is ``sys.path[0]`` when a script runs, so no file there may
+   have the name of a standard library module.
 
-How a skill script imports it
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Skill scripts live at ``.claude/skills/<skill>/scripts/<script>.py``, so this
-folder is three levels above the script's folder::
+How a script imports it
+~~~~~~~~~~~~~~~~~~~~~~~
+A plain import, with no ``sys.path`` lines::
 
-    import sys
-    from pathlib import Path
-
-    # Shared vault helpers live in .claude/lib/ (see vault_lib.py docstring).
-    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
     from vault_lib import VAULT_ROOT, read_frontmatter
-
-Current users
-~~~~~~~~~~~~~
-* ``onboard-regulation``: ``extract_regulation_articles.py``,
-  ``build_sources_index.py``, ``verify_regulation_output.py``,
-  ``make_formula_sheets.py``, ``audit_formula_detection.py``,
-  ``audit_formula_markdown.py``
-* ``create-concepts``: ``build_concept_backlog.py``, ``concept_coverage.py``,
-  ``lint_concepts.py``
-
-Keep this list up to date when a script starts or stops importing the module.
 
 Verifying a change
 ~~~~~~~~~~~~~~~~~~
 Run from the repo root:
 
-    python .claude/skills/onboard-regulation/scripts/verify_regulation_output.py banking-regulations-graph/sources/<regulation>
-    python .claude/skills/onboard-regulation/scripts/build_sources_index.py
-    python .claude/skills/create-concepts/scripts/lint_concepts.py
-    python .claude/skills/create-concepts/scripts/concept_coverage.py
-    python .claude/skills/create-concepts/scripts/build_concept_backlog.py
+    python scripts/verify_regulation_output.py banking-regulations-graph/sources/<regulation>
+    python scripts/build_sources_index.py
+    python scripts/lint_concepts.py
+    python scripts/concept_coverage.py
+    python scripts/build_concept_backlog.py
 
 If the change touches a helper the extractor uses (``article_stem``,
 ``kebab``, ``utf8_stdout``), also run its dry run. It parses the whole PDF and
 writes nothing:
 
-    python .claude/skills/onboard-regulation/scripts/extract_regulation_articles.py raw-files/<pdf> <outdir> --dry-run --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt
+    python scripts/extract_regulation_articles.py raw-files/<pdf> <outdir> --dry-run --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt
 
 What is in here
 ~~~~~~~~~~~~~~~
@@ -80,7 +59,7 @@ What is in here
 """
 
 # --- What this module does, in plain words -------------------------------
-# Several scripts in different skills need the same small jobs: "where is the
+# Several scripts need the same small jobs: "where is the
 # vault?", "read the header of this note", "put these articles in legal
 # order", "which links does this note contain?". They are written once here
 # and imported by every script that needs them.
@@ -102,10 +81,10 @@ __all__ = [
 ]
 
 # ---- Paths ----------------------------------------------------------------
-# This file is <repo>/.claude/lib/vault_lib.py, so the repo root is two
-# folders up. The Obsidian vault (concepts/, sources/ and log.md) is the
+# This file is <repo>/scripts/vault_lib.py, so the repo root is one
+# folder up. The Obsidian vault (concepts/, sources/ and log.md) is the
 # banking-regulations-graph/ folder inside it.
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[1]
 VAULT_ROOT = REPO_ROOT / "banking-regulations-graph"
 CONCEPTS_DIR = VAULT_ROOT / "concepts"
 SOURCES_DIR = VAULT_ROOT / "sources"

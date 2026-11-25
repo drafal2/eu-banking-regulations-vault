@@ -11,9 +11,9 @@ nine to eleven). ``--all`` includes them.
 
 Usage
 -----
-python .claude/skills/create-concepts/scripts/concept_coverage.py                      # per title
-python .claude/skills/create-concepts/scripts/concept_coverage.py --level chapter
-python .claude/skills/create-concepts/scripts/concept_coverage.py --filter "PART THREE/TITLE IV" --uncited
+python scripts/concept_coverage.py                      # per title
+python scripts/concept_coverage.py --level chapter
+python scripts/concept_coverage.py --filter "PART THREE/TITLE IV" --uncited
 """
 
 # --- What this script does, in plain words -------------------------------
@@ -27,11 +27,8 @@ from __future__ import annotations
 
 import argparse
 import collections
-import sys
 from pathlib import Path
 
-# Shared vault helpers live in .claude/lib/vault_lib.py (read its docstring before changing them).
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
 from vault_lib import (
     VAULT_ROOT, article_files, concept_files, md_links, read_frontmatter,
     utf8_stdout, wikilinks)

@@ -33,7 +33,7 @@ WARNINGS (to look at, may be legitimate)
 
 Usage
 -----
-python .claude/skills/onboard-regulation/scripts/verify_regulation_output.py banking-regulations-graph/sources/<regulation-folder>
+python scripts/verify_regulation_output.py banking-regulations-graph/sources/<regulation-folder>
 """
 
 # --- What this script does, in plain words -------------------------------
@@ -49,14 +49,10 @@ from __future__ import annotations
 import argparse      # reads the options typed on the command line
 import collections   # handy counting/grouping containers
 import re            # pattern matching on text
-import sys
 from pathlib import Path
 
-# Shared vault helpers live in .claude/lib/vault_lib.py (read its docstring
-# before changing them): article file names and the header (frontmatter) reader.
 # ARTICLE_FILE matches e.g. crr-article-92a.md; group 3 is set for a "-2"
 # ending, which means a duplicate article.
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
 from vault_lib import ARTICLE_FILE, parse_frontmatter, utf8_stdout
 
 # Text patterns ("regular expressions") used by the checks:

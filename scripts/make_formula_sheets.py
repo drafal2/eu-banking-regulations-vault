@@ -14,8 +14,8 @@ names, so the sheets can be compared with the file.
 
 Usage
 -----
-python .claude/skills/onboard-regulation/scripts/make_formula_sheets.py CROPS SHEETS --formulas F.txt
-python .claude/skills/onboard-regulation/scripts/make_formula_sheets.py CROPS SHEETS --formulas F.txt --all --match text --kind display --list
+python scripts/make_formula_sheets.py CROPS SHEETS --formulas F.txt
+python scripts/make_formula_sheets.py CROPS SHEETS --formulas F.txt --all --match text --kind display --list
 
 Requires Pillow (``pip install pillow``) and PyMuPDF (``pip install pymupdf``): the
 script imports the extractor to read the formulas file, and the extractor needs PyMuPDF.
@@ -34,12 +34,8 @@ from __future__ import annotations
 
 import argparse          # reads the options typed on the command line
 import re                # pattern matching on text
-import sys               # lets us tell Python where the shared module is
 from pathlib import Path  # handling of file and folder paths
 
-# Shared vault helpers live in .claude/lib/vault_lib.py (read its docstring
-# before changing them): UTF-8 console output.
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
 from vault_lib import utf8_stdout
 
 # PIL (Pillow) is an image library: open, resize, draw on and save pictures.
@@ -67,7 +63,6 @@ def main(argv=None) -> int:
 
     # "done" = formulas that already have LaTeX in the formulas file.
     # The reading function is borrowed from the extraction script.
-    sys.path.insert(0, str(Path(__file__).parent))
     from extract_regulation_articles import fid_key, load_formulas
     done = {}
     if args.formulas and args.formulas.exists():

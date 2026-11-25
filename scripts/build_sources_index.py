@@ -10,8 +10,8 @@ Both files are generated: do not edit them by hand, rerun this script after
 
 Usage
 -----
-python .claude/skills/onboard-regulation/scripts/build_sources_index.py            # all regulations
-python .claude/skills/onboard-regulation/scripts/build_sources_index.py --only capital-requirements-regulation
+python scripts/build_sources_index.py            # all regulations
+python scripts/build_sources_index.py --only capital-requirements-regulation
 
 The sources folder defaults to the vault's (``SOURCES_DIR`` in vault_lib.py);
 pass a path as the first argument to index another folder.
@@ -31,12 +31,8 @@ from __future__ import annotations  # lets newer type hints work on older Python
 
 import argparse          # reads the options typed on the command line
 import json              # writes values like "text" or ["a", "b"]
-import sys               # lets us tell Python where the shared module is
 from pathlib import Path  # convenient handling of file and folder paths
 
-# Shared vault helpers live in .claude/lib/vault_lib.py (read its docstring
-# before changing them): the header reader and the article file order.
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "lib"))
 from vault_lib import SOURCES_DIR, read_frontmatter, regulation_articles, utf8_stdout
 
 # The levels of the regulation's structure, from biggest to smallest.
