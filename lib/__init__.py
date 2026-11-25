@@ -60,4 +60,6 @@ Modules
 * ``vault`` (stdlib): paths, article and concept files, article names,
   ``HEADING_LEVELS``, ``utf8_stdout``.
 * ``notes`` (stdlib): frontmatter, links, sections, ``kebab``.
+* ``mathtext`` (stdlib): inline and display math spans, ``$`` balance, ``braces_ok``,
+  ``MATH_LEFT``.
 """

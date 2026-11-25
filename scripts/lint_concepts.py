@@ -37,6 +37,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from lib.vault import VAULT_ROOT, utf8_stdout
+from lib.mathtext import unbalanced_dollars
 from lib.notes import md_links, read_frontmatter, section, split_frontmatter, wikilinks
 
 REQUIRED = ["title", "description", "tags", "timestamp"]
@@ -55,16 +56,6 @@ def wiki_target(vault: Path, target: str) -> Path:
     """File a wikilink points to; wikilinks here are full paths from the vault root."""
     p = vault / target
     return p if p.suffix else p.with_suffix(".md")
-
-
-def unbalanced_dollars(body: str) -> str:
-    """'' when LaTeX delimiters are balanced, else a short reason."""
-    text = re.sub(r"```.*?```", "", body, flags=re.S).replace("\\$", "")
-    if text.count("$$") % 2:
-        return "odd number of $$"
-    if text.replace("$$", "").count("$") % 2:
-        return "odd number of inline $"
-    return ""
 
 
 def main(argv=None) -> int:
@@ -134,7 +125,7 @@ def main(argv=None) -> int:
             err(p, "em dash found (use plain punctuation)")
         if "–" in body:
             warnings.append(f"{p.name}: en dash found")
-        if (why := unbalanced_dollars(body)):
+        if (why := unbalanced_dollars(re.sub(r"```.*?```", "", body, flags=re.S))):
             err(p, f"unbalanced LaTeX: {why}")
 
     # Two-way Related links.

@@ -54,6 +54,8 @@ from pathlib import Path
 # ARTICLE_FILE matches e.g. crr-article-92a.md; group 3 is set for a "-2"
 # ending, which means a duplicate article.
 from lib.vault import ARTICLE_FILE, HEADING_LEVELS, utf8_stdout
+from lib.mathtext import (MATH_LEFT, blank_display_blocks, braces_ok, display_blocks,
+                          inline_math, replace_math)
 from lib.notes import parse_frontmatter
 
 # Text patterns ("regular expressions") used by the checks:
@@ -61,8 +63,6 @@ from lib.notes import parse_frontmatter
 TEX_GARBAGE = re.compile(r"[¼½ÄÍÎþðÞâ]")
 # PDF page header ("02013R0575 — EN —"), amendment arrows, invisible soft hyphen
 LAYOUT = re.compile(r"\d{5}[A-Z]\d{4} — [A-Z]{2} —|[▼►◄]|\xad")
-# math symbols that should normally be inside $...$ (LaTeX), not in plain text
-MATH_LEFT = re.compile(r"[αβγδεθλμρσψΔΣ√≤≥∈×··]")
 # a mark or sign doubled at inline math (``$,,``, ``$ = =``): the embedded
 # formula value and the PDF text both hold it
 DOUBLED_MARK = re.compile(r"\$([,;.:])\1|\$\s*=\s*=|=\s*=\s*\$")
@@ -77,26 +77,6 @@ EMPTY_BRACKETS = re.compile(r"\(\s*\)|\[\s*\]")
 # header fields every article must have
 REQUIRED = ["regulation", "article"]
 # structure fields that most articles have
-
-
-def braces_ok(tex: str) -> bool:
-    """True if every "{" in a LaTeX formula has a matching "}".
-    Escaped characters like "\\{" are skipped, since they are literal braces."""
-    depth = 0  # how many "{" are currently open
-    i = 0
-    while i < len(tex):
-        c = tex[i]
-        if c == "\\":  # backslash: skip it and the next character
-            i += 2
-            continue
-        if c == "{":
-            depth += 1
-        elif c == "}":
-            depth -= 1
-            if depth < 0:  # a "}" closes something that was never opened
-                return False
-        i += 1
-    return depth == 0  # all opened braces were closed
 
 
 def main(argv=None) -> int:
@@ -153,21 +133,21 @@ def main(argv=None) -> int:
 
         # Standalone formulas are written between "$$" lines. Check their braces,
         # then remove them so the line checks below look only at normal text.
-        display = re.findall(r"\$\$\n(.*?)\n\$\$", body, flags=re.S)
-        for tex in display:
+        blocks = display_blocks(body, own_lines=True)
+        for b in blocks:
+            tex = b.group(1)
             if not braces_ok(tex):
                 errors["unbalanced braces in $$ block"].append(f"{f.name}: {tex[:60]}")
         # The same block twice with only blank lines between is one formula
         # cropped twice. A formula repeated in a later paragraph (Arts. 383q,
         # 383t) has text between the blocks and is fine.
-        blocks = list(re.finditer(r"\$\$\n(.*?)\n\$\$", body, flags=re.S))
         for a, b in zip(blocks, blocks[1:]):
             if a.group(1).strip() and a.group(1) == b.group(1) and not body[a.end():b.start()].strip():
                 line_no = header_lines + 1 + body.count("\n", 0, b.start())
                 errors["same $$ block twice in a row"].append(f"{f.name}:{line_no}: {b.group(1)[:80]}")
         # Each block is replaced by as many empty lines as it had, so the line
         # numbers below still match the file.
-        text = re.sub(r"\$\$\n.*?\n\$\$", lambda b: "\n" * b.group(0).count("\n"), body, flags=re.S)
+        text = blank_display_blocks(body, own_lines=True)
 
         # Check the remaining text line by line.
         for n, line in enumerate(text.split("\n"), header_lines + 1):
@@ -186,9 +166,11 @@ def main(argv=None) -> int:
             if line.startswith("[^"):
                 continue
             # Inline math is "$...$", so "$" signs must come in pairs.
-            if line.count("$") % 2:
+            spans, odd = inline_math(line)
+            if odd:
                 errors["odd number of $ on a line"].append(where)
-            for tex in re.findall(r"\$([^$]+)\$", line):
+            for a, b in spans:
+                tex = line[a + 1:b]
                 if not braces_ok(tex):
                     errors["unbalanced braces in inline math"].append(where)
                 # A "|" inside inline math in a table row would split the cell.
@@ -198,7 +180,7 @@ def main(argv=None) -> int:
             if line.startswith("|"):
                 continue
             # Inline math replaced by "M": what is left is plain text only.
-            masked = re.sub(r"\$[^$]*\$", "M", line)
+            masked = replace_math(line, "M")
             if LOST_SYMBOL.search(masked):
                 errors["definition sign lost its symbol inside a line"].append(where)
             if EMPTY_BRACKETS.search(masked):
@@ -208,7 +190,7 @@ def main(argv=None) -> int:
             if DOUBLED_BRACKET.search(line):
                 errors["bracket doubled around inline math"].append(where)
             # Remove inline math and look for math symbols left in plain text.
-            plain = re.sub(r"\$[^$]*\$", "", line)
+            plain = replace_math(line, "")
             if MATH_LEFT.search(plain):
                 warnings["math character in plain text"].append(where)
             # A paragraph starting in lowercase may be a sentence cut in two.

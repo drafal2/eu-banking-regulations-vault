@@ -65,13 +65,9 @@ from pathlib import Path
 
 from lib.vault import (
     REPO_ROOT, SOURCES_DIR, VAULT_ROOT, concept_files, regulation_articles, utf8_stdout)
+from lib.mathtext import MATH_LEFT, display_blocks, inline_math
 from lib.notes import split_frontmatter
 
-# The verifier's own character list, so P3 skips exactly what it already warns about.
-from scripts.verify_regulation_output import MATH_LEFT
-
-DISPLAY = re.compile(r"\$\$(.*?)\$\$", flags=re.S)
-DOLLAR = re.compile(r"(?<!\\)\$")
 FOOTREF = re.compile(r"\[\^\d+\]")
 GAP = "\u2063"  # invisible separator standing in for a math span in `plain`
 
@@ -105,12 +101,6 @@ LATEX_CHECKS = [
 ]
 
 
-def math_spans(line: str) -> tuple[list[tuple[int, int]], bool]:
-    """Pairs of unescaped ``$`` positions in order, and whether one is left over."""
-    pos = [m.start() for m in DOLLAR.finditer(line)]
-    return [(pos[i], pos[i + 1]) for i in range(0, len(pos) - 1, 2)], len(pos) % 2 == 1
-
-
 def plain_of(line: str, pairs: list[tuple[int, int]]) -> str:
     """The line with each inline math span shown as a separator.
 
@@ -141,7 +131,7 @@ class Scan:
         lines = body.split("\n")
         # display blocks: line ranges they cover, so inline checks skip them
         covered: set[int] = set()
-        for m in DISPLAY.finditer(body):
+        for m in display_blocks(body):
             first = body.count("\n", 0, m.start())
             last = body.count("\n", 0, m.end())
             covered.update(range(first, last + 1))
@@ -163,7 +153,7 @@ class Scan:
         where = "table" if is_table else "footnote" if is_fn else "text"
         if "$$" in line:
             self.add("R7 $$ in the middle of a line", label, n, line)
-        pairs, odd = math_spans(line)
+        pairs, odd = inline_math(line)
         is_article = "-article-" in label
         # verify checks article text lines, lint_concepts checks concept notes
         if odd and is_article and where == "footnote":
