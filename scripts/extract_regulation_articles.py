@@ -88,6 +88,7 @@ from pymupdf.table import extract_cells
 from lib.vault import HEADING_LEVELS, article_stem, utf8_stdout
 from lib.formulas_file import fid_key, load_formulas, report_drift
 from lib.notes import kebab
+from lib.pdf_layout import MARGIN_X, number_regions, page_lines, span_roles, span_text
 
 # --------------------------------------------------------------------------
 # Patterns
@@ -103,7 +104,6 @@ MARKER_RE = re.compile(r"[▼►]\s*([A-Z]\d*)")
 # a marker that is a bold span of its own in a table cell ("**►M17** "), removed with its asterisks
 BOLD_MARKER_RE = re.compile(r"\*\*\s*[▼►]\s*[A-Z]\d*\s*\*\*\s*")
 MARKER_END_RE =re.compile(r"\s*◄")
-MARGIN_X = 100  # text left of this x is the amendment-marker margin
 CENTRED_MIN_X = 150  # centred headings start right of this x
 
 # Patterns for the structural headings: PART ONE, TITLE II, CHAPTER 3,
@@ -187,58 +187,6 @@ def _starts_numbered(spans: list[dict]) -> bool:
     return sp[1]["bbox"][0] - sp[0]["bbox"][0] > 15
 
 
-def _span_text(spans: list[dict]) -> str:
-    """Join spans, turning bracketed superscript numbers into [^n] refs."""
-    out = ""
-    prev_x1 = None
-    for s in spans:
-        t = s["text"]
-        if prev_x1 is not None and s["bbox"][0] - prev_x1 > 1.0:
-            if out and not out.endswith(" ") and not t.startswith(" "):
-                out += " "
-        if s["flags"] & 1 and t.strip():  # superscript
-            t = "\x00" + t.strip() + "\x00"
-        out += t
-        prev_x1 = s["bbox"][2]
-    out = re.sub(r"\(\s*\x00(\d+)\x00\s*\)", r"[^\1]", out)
-    out = re.sub(r"\x00([^\x00]*)\x00", r"^\1", out)
-    return out
-
-
-LETTER_SPACED_RE = re.compile(r"^\s*(\S ){2,}\S\s*$")
-
-
-def _chars_text(span: dict) -> str:
-    """Text of a rawdict span, collapsing letter-spaced headings.
-
-    ``S e c t i o n  2`` is printed as letters separated by spaces; real word
-    breaks are recognisable as wider gaps between characters.
-    """
-    chars = span["chars"]
-    text = "".join(c["c"] for c in chars)
-    if not LETTER_SPACED_RE.match(text):
-        return text
-    gaps = []
-    for a, b in zip(chars, chars[1:]):
-        if a["c"] == " ":
-            gaps.append(b["bbox"][0] - a["bbox"][0])
-    if not gaps:
-        return text
-    base = sorted(gaps)[len(gaps) // 2]
-    out = ""
-    for a, b in zip(chars, chars[1:] + [None]):
-        if a["c"] != " ":
-            out += a["c"]
-        elif b is not None and b["bbox"][0] - a["bbox"][0] > base * 1.6:
-            out += " "
-    return out
-
-
-def _is_formula_font(font: str) -> bool:
-    # text printed in these fonts is math that cannot be read as normal text
-    return font.startswith(("TeX_", "EUAlbertina"))
-
-
 @dataclass
 class ExtractionRun:
     """What one extraction fills in while it runs, used for the final report.
@@ -283,62 +231,6 @@ def latex_display(run: ExtractionRun, fid: str) -> str:
     if tex.startswith("md:"):  # formula mixed with words: markdown with $...$
         return tex[3:].strip()
     return f"$$\n{tex.strip()}\n$$"
-
-
-def formula_regions(lines: list) -> list[fitz.Rect]:
-    """Group lines typeset with math fonts (plus lines overlapping them
-    vertically) into formula regions.
-
-    In plain words: find the lines printed in math fonts, then draw a box
-    around each formula (including any normal-font lines that stick into it),
-    so the box can later be saved as a picture. Regions that mostly overlap
-    (one formula split into two bands) are merged."""
-    # lines that contain at least some math-font text
-    seeds = [box for box, spans in lines
-             if any(_is_formula_font(s["font"]) and s["text"].strip() for s in spans)]
-    if not seeds:
-        return []
-    bands = []  # vertical bands [y0, y1]
-    for box in sorted(seeds, key=lambda b: b.y0):
-        if bands and box.y0 <= bands[-1][1] + 2:
-            bands[-1][1] = max(bands[-1][1], box.y1)
-        else:
-            bands.append([box.y0, box.y1])
-    regions = []
-    for y0, y1 in bands:
-        changed = True
-        while changed:  # absorb lines overlapping the band
-            changed = False
-            for box, _ in lines:
-                if box.y0 < y1 - 1 and box.y1 > y0 + 1 and (box.y0 < y0 or box.y1 > y1):
-                    if box.x0 >= MARGIN_X:
-                        y0, y1 = min(y0, box.y0), max(y1, box.y1)
-                        changed = True
-        band = [(b, sp) for b, sp in lines
-                if b.y0 >= y0 - 0.5 and b.y1 <= y1 + 0.5 and b.x0 >= MARGIN_X]
-        xs = [b for b, _ in band]
-        x0 = min(b.x0 for b in xs)
-        x1 = max(b.x1 for b in xs)
-        regions.append(fitz.Rect(x0 - 4, y0 - 3, x1 + 4, y1 + 3))
-    # A fraction can give two bands (numerator and denominator more than 2 pt
-    # apart) that absorb the same lines and grow into one rectangle: merge
-    # regions that mostly overlap, so one formula gets one id. Neighbouring
-    # formulas only touch through their padding and stay apart.
-    merged = True
-    while merged:
-        merged = False
-        for i, a in enumerate(regions):
-            for j in range(i + 1, len(regions)):
-                b = regions[j]
-                inter = a & b
-                if not inter.is_empty and inter.get_area() > 0.5 * min(a.get_area(), b.get_area()):
-                    regions[i] = a | b
-                    del regions[j]
-                    merged = True
-                    break
-            if merged:
-                break
-    return regions
 
 
 # --------------------------------------------------------------------------
@@ -413,39 +305,6 @@ def tex_from_text(text: str, script: bool = False) -> str:
             out.append(TEX_SYMBOLS.get(tok, tok))
     flush()
     return " ".join(out)
-
-
-def _span_roles(spans: list[dict]) -> list[tuple[str, str]]:
-    """Split a row into (role, text) parts: norm, sub or sup.
-
-    A script span clearly smaller than the script span before it is a nested
-    level, with role sub2 or sup2: S with subscript t and sub-subscript k
-    (three font sizes) becomes S_{t_{k}}, not S_{t k}. Callers that only ask
-    whether a part is "norm" are not affected.
-    """
-    spans = [s for s in spans if s["text"].strip()]
-    if not spans:
-        return []
-    main = max(s["size"] for s in spans)
-    base = sorted(s["bbox"][3] for s in spans if s["size"] >= main * 0.8)
-    base_y1 = base[len(base) // 2]
-    parts: list[tuple[str, str]] = []
-    last_script = 0.0  # size of the previous script span
-    for s in sorted(spans, key=lambda s: s["bbox"][0]):
-        role = "norm"
-        if s["size"] < main * 0.8:
-            role = "sup" if s["bbox"][3] < base_y1 - 2 else "sub"
-        prev = parts[-1][0] if parts else ""
-        if role != "norm" and prev.rstrip("2") == role:
-            if prev == role and s["size"] < last_script * 0.8:
-                parts.append((role + "2", s["text"]))  # nested level
-            else:
-                parts[-1] = (prev, parts[-1][1] + s["text"])
-        else:
-            parts.append((role, s["text"]))
-        if role != "norm":
-            last_script = s["size"]
-    return parts
 
 
 def _script_open(role: str) -> str:
@@ -611,7 +470,7 @@ def text_formula(spans: list[dict], text: str, size: float):
     prose."""
     tf = _text_formula(spans, text, size)
     if tf is None and size >= 8.5 and "[^" not in text:
-        plain = "".join(t for _, t in _span_roles(spans))
+        plain = "".join(t for _, t in span_roles(spans))
         wd = _worded_minus_definition(plain) or _plain_symbol_formula(plain)
         if wd:
             return "inline", wd
@@ -626,7 +485,7 @@ def _text_formula(spans: list[dict], text: str, size: float):
     """
     if "[^" in text:
         return None
-    parts = _span_roles(spans)
+    parts = span_roles(spans)
     if not parts:
         return None
     # the CRR prints footnotes at 8.4 pt, but also some formula rows and
@@ -823,42 +682,12 @@ def page_rows(page: fitz.Page, pno: int, run: ExtractionRun, image_dir: Path | N
     tboxes = [fitz.Rect(t.bbox) for t in tables]
 
     # 2. All text lines of the page, each as (box on the page, text pieces).
-    all_lines = []
-    for block in page.get_text("rawdict")["blocks"]:
-        for line in block.get("lines", []):
-            spans = []
-            for s in line["spans"]:
-                s = dict(s)
-                s["text"] = _chars_text(s)
-                if s["text"]:
-                    spans.append(s)
-            if not any(s["text"].strip() for s in spans):
-                continue
-            all_lines.append((fitz.Rect(line["bbox"]), spans))
+    all_lines = page_lines(page)
 
-    # 3. Formula areas: math-font areas plus embedded pictures.
-    fregions = formula_regions(all_lines)
-    # embedded raster images (in EUR-Lex texts these are mostly formulas); an
-    # image already covered by a region is skipped only when its centre lies
-    # inside that region (the padded regions touch images on the next line)
-    for info in page.get_image_info():
-        box = fitz.Rect(info["bbox"]) & page.rect
-        centre = fitz.Point((box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2)
-        if box.width > 15 and box.height > 6 and box.x0 >= MARGIN_X - 10 \
-                and not any(f.contains(centre) for f in fregions):
-            fregions.append(box + (-2, -2, 2, 2))
-    fregions.sort(key=lambda r: r.y0)
-    # very small embedded images are single symbols inside a line of text;
-    # they get their own ids so that the formula numbering above is kept
-    sregions = []
-    for info in page.get_image_info():
-        box = fitz.Rect(info["bbox"]) & page.rect
-        if not (box.width > 15 and box.height > 6) and box.width > 3 and box.height > 3 \
-                and box.x0 >= MARGIN_X - 10 and not any(box.intersects(f) for f in fregions):
-            sregions.append(box + (-1, -1, 1, 1))
-    sregions.sort(key=lambda r: r.y0)
-    region_ids = [(f"p{pno}-formula-{k}", fr) for k, fr in enumerate(fregions, 1)] + \
-                 [(f"p{pno}-symbol-{k}", sr) for k, sr in enumerate(sregions, 1)]
+    # 3. Formula areas: math-font areas plus embedded pictures, and tiny
+    #    symbol images, each with its id.
+    region_ids, _ = number_regions(page, pno, all_lines)
+    fregions = [fr for fid, fr in region_ids if "-formula-" in fid]
 
     def inside(box: fitz.Rect, rects) -> bool:
         c = fitz.Point((box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2)
@@ -952,7 +781,7 @@ def page_rows(page: fitz.Page, pno: int, run: ExtractionRun, image_dir: Path | N
                 markers += [m for m in re.findall(r"[A-Z]\d*", s["text"])]
                 continue
             body_spans.append(s)
-        text = _span_text(body_spans)
+        text = span_text(body_spans)
         raw_text = text
         markers += MARKER_RE.findall(text)
         text = MARKER_RE.sub("", text)

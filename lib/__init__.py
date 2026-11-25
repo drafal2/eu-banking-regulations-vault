@@ -64,4 +64,6 @@ Modules
   ``MATH_LEFT``.
 * ``formulas_file`` (stdlib): ``load_formulas``, ``fid_key``, row fingerprints,
   ``report_drift``.
+* ``pdf_layout`` (PyMuPDF): span and char text, span roles, formula fonts, page lines,
+  ``formula_regions``, region numbering, ``MARGIN_X``.
 """

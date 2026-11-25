@@ -20,8 +20,6 @@ they leave no trace in the article text:
      (``to_markdown()`` keeps only the characters of a cell)
   D5 text-formula ids (``p*-text-*``) whose value is still the automatic
      draft, i.e. never reviewed against the crop
-  D6 self-check: pages where this script numbers the formula regions
-     differently from the extractor (then D2 and D3 are not reliable)
 
 Stale ids and ids without LaTeX are left out: the extractor prints both in
 its own summary, and ``verify_regulation_output.py`` fails on the second.
@@ -48,6 +46,7 @@ import re
 from pathlib import Path
 
 from lib.formulas_file import fid_key, load_formulas
+from lib.pdf_layout import is_formula_font, number_regions, page_lines, span_roles
 from lib.vault import REPO_ROOT, utf8_stdout
 
 import fitz
@@ -68,7 +67,7 @@ class Recorder(E.ExtractionObserver):
         sp = [s for s in spans if s["text"].strip()]
         self.rows.append({"page": pno, "text": text,
                           "size": max((s["size"] for s in sp), default=0),
-                          "roles": E._span_roles(spans) if sp else [],
+                          "roles": span_roles(spans) if sp else [],
                           "embedded": any("formula_id" in s for s in spans),
                           "tf_called": classified,
                           "tf": (list(result) if result else None) if classified else None})
@@ -90,56 +89,11 @@ class Recorder(E.ExtractionObserver):
                 continue
             main = max(sz for sz, _, _ in spans)
             small = [txt.strip() for sz, _, txt in spans if sz < main * 0.8 and not re.fullmatch(r"\(\d+\)", txt.strip())]
-            texf = [txt.strip() for _, f, txt in spans if E._is_formula_font(f)]
+            texf = [txt.strip() for _, f, txt in spans if is_formula_font(f)]
             signs = [txt.strip() for _, _, txt in spans if MATH_SIGNS.search(txt)]
             if small or texf or signs:
                 self.tables_found.append({"page": pno, "y": round(box.y0), "small": small[:12],
                                           "math_font": texf[:12], "math_signs": signs[:8]})
-
-
-# --- formula regions, numbered exactly like page_rows() step 3 --------------
-
-def page_lines(page):
-    lines = []
-    for b in page.get_text("rawdict")["blocks"]:
-        for ln in b.get("lines", []):
-            sp = [dict(s, text=E._chars_text(s)) for s in ln["spans"]]
-            if any(s["text"].strip() for s in sp):
-                lines.append((fitz.Rect(ln["bbox"]), sp))
-    return lines
-
-
-def regions(page, pno):
-    """(id -> rect, dropped images) for one page; mirrors page_rows() step 3.
-
-    An image is skipped (dropped) when its centre lies inside a region.
-
-    Keep in step with page_rows(): the D6 self-check reports pages where the
-    ids found here differ from the ids the extractor saw.
-    """
-    fr = E.formula_regions(page_lines(page))
-    infos = [fitz.Rect(i["bbox"]) & page.rect for i in page.get_image_info()]
-    dropped = []
-    for box in infos:
-        if box.width > 15 and box.height > 6 and box.x0 >= E.MARGIN_X - 10:
-            centre = fitz.Point((box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2)
-            hit = [f for f in fr if f.contains(centre)]
-            if not hit:
-                fr.append(box + (-2, -2, 2, 2))
-            else:
-                inside = max((box & f).get_area() for f in hit) / box.get_area()
-                if inside < 0.5:
-                    dropped.append((box, inside, hit[0]))
-    fr.sort(key=lambda r: r.y0)
-    sr = []
-    for box in infos:
-        if not (box.width > 15 and box.height > 6) and box.width > 3 and box.height > 3 \
-                and box.x0 >= E.MARGIN_X - 10 and not any(box.intersects(f) for f in fr):
-            sr.append(box + (-1, -1, 1, 1))
-    sr.sort(key=lambda r: r.y0)
-    ids = {f"p{pno}-formula-{k}": r for k, r in enumerate(fr, 1)}
-    ids.update({f"p{pno}-symbol-{k}": r for k, r in enumerate(sr, 1)})
-    return ids, dropped
 
 
 # --- report -----------------------------------------------------------------
@@ -171,7 +125,8 @@ def main(argv=None) -> int:
                 ap.error(f"--show {spec}: expected PAGE:Y0-Y1")
             pno, y0, y1 = int(m.group(1)), float(m.group(2)), float(m.group(3))
             page = doc[pno - 1]
-            ids, dropped = regions(page, pno)
+            ids, dropped = number_regions(page, pno, page_lines(page))
+            ids = dict(ids)
             shape = page.new_shape()  # drawn on the in-memory page only; the PDF file is not saved
             for fid, r in ids.items():
                 shape.draw_rect(r)
@@ -222,15 +177,11 @@ def main(argv=None) -> int:
         F[f"D1 sub/superscripts left as plain text: {why}"].append(
             f"p{r['page']} Art. {art(r['page'])}: {r['text'].strip()[:150]}  scripts={scripts[:5]}")
 
-    # D2 dropped images, D3 overlapping regions, D6 numbering self-check
-    seen_by_page = collections.defaultdict(set)
-    for fid in run.seen:
-        m = re.match(r"p(\d+)-(formula|symbol)-", fid)
-        if m:
-            seen_by_page[int(m.group(1))].add(fid)
+    # D2 dropped images, D3 overlapping regions
     for pno in range(max(first, args.first_page), last + 1):
         page = doc[pno - 1]
-        ids, dropped = regions(page, pno)
+        ids, dropped = number_regions(page, pno, page_lines(page))
+        ids = dict(ids)
         for box, inside, hit in dropped:
             F["D2 image dropped: centre inside a formula region, mostly outside it"].append(
                 f"p{pno} Art. {art(pno)}: image {[round(v) for v in box]} only {inside:.0%} inside "
@@ -247,9 +198,6 @@ def main(argv=None) -> int:
                            else "one is '-'" if "-" in (va, vb) else "different LaTeX")
                 F["D3 overlapping formula regions"].append(
                     f"{a} / {b} [Art. {run.formula_article.get(a, art(pno))}] {verdict}: {va[:80]!r} | {vb[:80]!r}")
-        if seen_by_page[pno] - set(ids):
-            F["D6 self-check: extractor ids this script did not number (update regions())"].append(
-                f"p{pno}: {sorted(seen_by_page[pno] - set(ids))}")
 
     # D4 tables
     for t in rec.tables_found:
