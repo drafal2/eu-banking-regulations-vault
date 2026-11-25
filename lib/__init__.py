@@ -62,4 +62,6 @@ Modules
 * ``notes`` (stdlib): frontmatter, links, sections, ``kebab``.
 * ``mathtext`` (stdlib): inline and display math spans, ``$`` balance, ``braces_ok``,
   ``MATH_LEFT``.
+* ``formulas_file`` (stdlib): ``load_formulas``, ``fid_key``, row fingerprints,
+  ``report_drift``.
 """

@@ -47,6 +47,7 @@ import json
 import re
 from pathlib import Path
 
+from lib.formulas_file import fid_key, load_formulas
 from lib.vault import REPO_ROOT, utf8_stdout
 
 import fitz
@@ -220,7 +221,7 @@ def main(argv=None) -> int:
                   f"{sum(1 for b, _, _ in dropped if b.y1 > y0 and b.y0 < y1)}")
         return 0
 
-    E.FORMULAS.update(E.load_formulas(args.formulas))
+    E.FORMULAS.update(load_formulas(args.formulas))
     E.FILE_IDS.update(E.FORMULAS)
     file_values = dict(E.FORMULAS)
     rec = Recorder()
@@ -294,7 +295,7 @@ def main(argv=None) -> int:
                 f"p{t['page']} y={t['y']} Art. {art(t['page'])}: {t['math_signs']}")
 
     # D5 unreviewed drafts
-    for fid in sorted(E.DRAFTS, key=E.fid_key):
+    for fid in sorted(E.DRAFTS, key=fid_key):
         if fid in E.AUTO:
             F["D5 text formula without a formulas-file entry (uses the automatic draft)"].append(
                 f"{fid} [Art. {E.FORMULA_ARTICLE.get(fid, '?')}]: {E.DRAFTS[fid][:120]}")

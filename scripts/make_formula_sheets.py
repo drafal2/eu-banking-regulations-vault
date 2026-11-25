@@ -36,6 +36,7 @@ import argparse          # reads the options typed on the command line
 import re                # pattern matching on text
 from pathlib import Path  # handling of file and folder paths
 
+from lib.formulas_file import fid_key, load_formulas
 from lib.vault import utf8_stdout
 
 # PIL (Pillow) is an image library: open, resize, draw on and save pictures.
@@ -62,8 +63,6 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     # "done" = formulas that already have LaTeX in the formulas file.
-    # The reading function is borrowed from the extraction script.
-    from scripts.extract_regulation_articles import fid_key, load_formulas
     done = {}
     if args.formulas and args.formulas.exists():
         done = load_formulas(args.formulas)
