@@ -42,3 +42,17 @@ The log records only changes to the knowledge in the vault, as a short account o
 - `ingest`: a regulation captured into `sources/`.
 - `create`: concepts or indexes created or extended.
 - `update`: a correction to existing notes, or a re-extraction of a regulation.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in the repo's GitHub Issues, managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage labels, each named after its role (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
