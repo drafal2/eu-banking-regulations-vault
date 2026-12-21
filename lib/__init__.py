@@ -1,8 +1,8 @@
-"""Every function, class and constant of the vault's scripts.
+r"""Every function, class and constant of the vault's scripts.
 
 READ THIS FIRST (for agents and people editing code in this repo)
 -----------------------------------------------------------------
-The repo has two folders at its root, next to each other:
+The vault's code is in two folders at the repo root, next to each other:
 
 * ``lib/`` (this package) holds every function, class and constant, in
   modules grouped by topic.
@@ -10,6 +10,10 @@ The repo has two folders at its root, next to each other:
   its imports, ``main()`` and ``if __name__ == "__main__": main()``.
   ``main()`` parses the arguments, calls ``lib``, prints the result and sets
   the exit code. A script has no other function, class or module-level name.
+
+The code checks run by the git hooks, the Claude Code hook and CI are apart,
+in ``tools/``, with their own rules in ``tools/__init__.py``. ``lib`` and
+``scripts`` never import from ``tools``.
 
 Both folders have an ``__init__.py``. Without one, ``lib`` and ``scripts`` would
 be namespace packages merged with same-named folders of other packages on
@@ -39,27 +43,43 @@ Rules
 8. Changing a module affects every script that uses it. Before you edit a
    public name, grep the repo for its users, keep the behaviour backward
    compatible or update every caller, and rerun the checks below.
+9. Code style, enforced by ``python -m tools.scripts.check_code_quality`` (settings in
+   ``[tool.ruff]`` of ``pyproject.toml``): single quotes; for two or more
+   parameters (a first ``self`` or ``cls`` not counted), one parameter per line,
+   with a comma after the last one; type annotations on every parameter and
+   return value; a Google style docstring on every function except nested ones,
+   with no blank line after it, with a ``Returns:`` section when the function
+   returns a value and a ``Raises:`` section for every exception it raises.
+   ``Args:`` follows the Google Python style guide (3.8.3): it may be left out
+   when the name and the signature say enough about every parameter, else it
+   lists all of them. Ruff cannot judge that, so this part is on you. The
+   ``review-code-quality`` skill says how to decide.
 
 Verifying a change
 ~~~~~~~~~~~~~~~~~~
 Run from the repo root:
 
-    python -m scripts.verify_regulation_output banking-regulations-graph/sources/<regulation>
+    python -m scripts.verify_regulation_output \
+        banking-regulations-graph/sources/<regulation>
     python -m scripts.build_sources_index
     python -m scripts.lint_concepts
     python -m scripts.concept_coverage
     python -m scripts.build_concept_backlog
+    python -m tools.scripts.check_code_quality <the .py files you changed>
+    python -m pytest
 
 If the change touches the extractor or a helper it uses (``article_stem``,
-``kebab``, ``utf8_stdout``), also run its dry run. It parses the whole PDF and
+``kebab``), also run its dry run. It parses the whole PDF and
 writes nothing:
 
-    python -m scripts.extract_regulation_articles raw-files/<pdf> <outdir> --dry-run --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt
+    python -m scripts.extract_regulation_articles raw-files/<pdf> <outdir> --dry-run \
+        --regulation "<full name>" --short <SHORT> \
+        --formulas formulas/<pdf-stem>.formulas.txt
 
 Modules
 ~~~~~~~
 * ``vault`` (stdlib): paths, article and concept files, article names,
-  ``HEADING_LEVELS``, ``utf8_stdout``.
+  ``HEADING_LEVELS``.
 * ``notes`` (stdlib): frontmatter, links, sections, ``kebab``.
 * ``mathtext`` (stdlib): inline and display math spans, ``$`` balance, ``braces_ok``,
   ``MATH_LEFT``.
@@ -67,15 +87,19 @@ Modules
   ``report_drift``.
 * ``pdf_layout`` (PyMuPDF): span and char text, span roles, formula fonts, page lines,
   ``formula_regions``, region numbering, ``MARGIN_X``.
-* ``texify`` (PyMuPDF): text to LaTeX, text-formula detection and drafts, ``math_in_prose``,
-  table cells with scripts.
-* ``extraction`` (PyMuPDF): ``Row``, ``Article``, ``ExtractionRun``, ``page_rows``, tables,
-  ``parse``, headings, footnotes, ``render``, the review page, the extraction run.* ``article_checks`` (stdlib): the checks of ``verify_regulation_output.py``.
+* ``texify`` (PyMuPDF): text to LaTeX, text-formula detection and drafts,
+  ``math_in_prose``, table cells with scripts.
+* ``extraction`` (PyMuPDF): ``Row``, ``Article``, ``ExtractionRun``, ``page_rows``,
+  tables, ``parse``, headings, footnotes, ``render``, the review page, the extraction
+  run.
+* ``article_checks`` (stdlib): the checks of ``verify_regulation_output.py``.
 * ``sources_index`` (stdlib): the index builders of ``build_sources_index.py``.
 * ``concept_lint`` (stdlib): the checks of ``lint_concepts.py``.
 * ``concept_coverage`` (stdlib): cited articles, procedural parts, the coverage table.
-* ``concept_backlog`` (stdlib): definition parsing, term matching, the backlog page text.
+* ``concept_backlog`` (stdlib): definition parsing, term matching, the backlog page
+  text.
 * ``formula_sheets`` (Pillow): crop tiling and labels.
-* ``markdown_audit`` (stdlib): ``Scan``, the R, L, P, X, M and K checks, the LaTeX compile.
+* ``markdown_audit`` (stdlib): ``Scan``, the R, L, P, X, M and K checks, the LaTeX
+  compile.
 * ``detection_audit`` (PyMuPDF): the ``Recorder`` observer and the D1 to D5 findings.
 """
