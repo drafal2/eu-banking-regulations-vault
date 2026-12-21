@@ -1,5 +1,7 @@
 */__pycache__/*
 *.pyc
+.pytest_cache/
+.coverage
 banking-regulations-graph/.obsidian/*
 raw-files/*
 to-do.md

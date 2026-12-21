@@ -1,0 +1,16 @@
+#!/bin/sh
+# Reject any push that targets the protected branch on the remote.
+# Git runs the hooks of this folder after this one-time setting in each clone:
+#   git config core.hooksPath .githooks
+# Bypass (not recommended): git push --no-verify
+
+protected="refs/heads/master"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    if [ "$remote_ref" = "$protected" ]; then
+        echo "pre-push: direct pushes to 'master' are blocked. Push a branch and open a PR instead." >&2
+        exit 1
+    fi
+done
+
+exit 0

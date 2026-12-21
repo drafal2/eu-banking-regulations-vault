@@ -1,0 +1,49 @@
+# Run the quality checks of tools/scripts/check_code_quality.py and the tests on every
+# pull request.
+# Which files are checked is set in [tool.ruff] of pyproject.toml: the files it excludes
+# are left out, also when the pull request changes them.
+# For now only the Python files that the pull request changes are checked, like the
+# pre-commit hook does, because older files do not pass yet. Once every file passes
+# (python -m tools.scripts.check_code_quality --fix, then the fixes by hand), the step
+# can check the whole repo instead: python -m tools.scripts.check_code_quality
+# The tests always run in full, with the coverage of tools and lib.
+
+name: Code checks
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"  # Python in UTF-8 mode, as on every machine that runs the repo
+    steps:
+      - name: Get the code, with the history needed to compare with the base branch
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install the dev group of pyproject.toml, the libraries, the check tools and the test tools (installing a group needs pip 25.1 or newer)
+        run: |
+          python -m pip install --upgrade "pip>=25.1"
+          python -m pip install --group dev
+
+      - name: Check the changed Python files
+        run: |
+          changed() {
+            git diff --name-only --diff-filter=ACMR "$@" "origin/${{ github.base_ref }}...HEAD" -- '*.py' '*.pyi' '*.ipynb'
+          }
+          if [ -z "$(changed)" ]; then
+            echo "No Python files changed."
+            exit 0
+          fi
+          changed -z | xargs -0 python -m tools.scripts.check_code_quality
+
+      - name: Run the tests, with coverage
+        run: python -m pytest --cov

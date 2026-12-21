@@ -1,0 +1,78 @@
+# The packages the repo needs, in two groups. Installing a group needs pip 25.1 or newer.
+# * run: the libraries the scripts import. Enough to use the repo:
+# * dev: run plus the tools of the code checks and the tests. For working on the code:
+
+[dependency-groups]
+run = [
+    "pymupdf==1.27.2.3", # PDF reading: the extractor and the formula audits
+    "pillow==10.1.0",    # images: the formula sheets
+]
+dev = [
+    { include-group = "run" },
+    "ruff==0.14.2",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+]
+
+# Settings for Ruff, the Python formatter and linter.
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+extend-exclude = []
+force-exclude = true
+
+[tool.ruff.format]
+quote-style = "single"
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint]
+preview = true
+explicit-preview-rules = true
+
+select = [
+    "ANN",            # flake8-annotations: every parameter and return has a type annotation
+    "B",              # flake8-bugbear: code that runs but is likely a bug
+    "D",              # pydocstyle: docstrings present and laid out in Google style
+    "E4", "E7", "E9", # pycodestyle: real errors, such as `== None` or a bad name like `l`
+    "F",              # Pyflakes: unused imports and variables, undefined names
+    "I",              # isort: imports sorted and grouped
+    "UP",             # pyupgrade: older syntax that Python 3.11 can write more simply
+    "TD",             # flake8-todos: TODO comments written as `# TODO(<issue link>): ...`
+    "D404",           # pydocstyle: a docstring does not start with "This"
+    "E261",           # pycodestyle: at least two spaces before an inline comment
+    "E262",           # pycodestyle: an inline comment starts with `# `
+    "E265",           # pycodestyle: a block comment starts with `# `
+    "E266",           # pycodestyle: a block comment starts with a single `#`
+    "W505",           # pycodestyle: docstring and comment lines fit `max-doc-length`
+    "W605",           # pycodestyle: no invalid escape sequence such as `\l` in a string
+    "DOC201",         # pydoclint: a function that returns a value has a `Returns:` section
+    "DOC202",         # pydoclint: a function that returns nothing has no `Returns:` section
+    "DOC402",         # pydoclint: a generator has a `Yields:` section
+    "DOC403",         # pydoclint: a function that yields nothing has no `Yields:` section
+    "DOC501",         # pydoclint: every exception raised is listed in `Raises:`
+    "DOC502",         # pydoclint: `Raises:` lists only exceptions that are raised
+    "DOC102",         # pydoclint: `Args:` lists only parameters of the signature
+]
+
+external = ["CUST"]   # the rule codes of tools/custom_rules.py, allowed in `# noqa`
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]    # test names say what they test: no docstrings required
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 88   # docstrings and comment lines: the same 88 characters as code
+
+# Settings for pytest, the test runner, and coverage, which pytest-cov runs.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]                    # the repo root, so `import tools` and `import lib` work
+addopts = ["--import-mode=importlib"] # test files of the same name in two folders do not clash
+
+[tool.coverage.run]
+source = ["tools", "lib"]
+
+[tool.coverage.report]
+show_missing = true

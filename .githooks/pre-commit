@@ -1,0 +1,28 @@
+#!/bin/sh
+# Check the staged Python files before each commit, and stop the commit when a check
+# fails. The checks are those of tools/scripts/check_code_quality.py. The files that
+# [tool.ruff] of pyproject.toml excludes are left out, also when they are staged.
+# Fix the errors (python -m tools.scripts.check_code_quality --fix <file> does the
+# automatic ones), stage the files again and commit.
+#
+# Git runs the hooks of this folder after this one-time setting in each clone:
+#   git config core.hooksPath .githooks
+# Bypass (not recommended): git commit --no-verify
+
+# Python in UTF-8 mode, so the checks print any character on Windows too.
+export PYTHONUTF8=1
+
+# The staged files that Ruff checks by default, at any depth. NUL-separated, so file
+# names with spaces stay whole.
+staged() {
+    git diff --cached --name-only --diff-filter=ACMR "$@" -- '*.py' '*.pyi' '*.ipynb'
+}
+
+if [ -z "$(staged)" ]; then
+    exit 0
+fi
+
+if ! staged -z | xargs -0 python -m tools.scripts.check_code_quality; then
+    echo "pre-commit: code checks failed, the commit was stopped." >&2
+    exit 1
+fi
