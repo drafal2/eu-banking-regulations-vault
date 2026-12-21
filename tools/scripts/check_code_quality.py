@@ -4,14 +4,14 @@ Checks, in the order of ``QUALITY_CHECKS`` in ``tools/quality_checks.py``:
 
 * ``custom-rules``: the repo's own rules, which Ruff does not have, such as
   ``CUST001 vertical-signature``. See ``tools/custom_rules.py``.
+* ``ruff-check``: the lint rules of ``[tool.ruff.lint]`` in ``pyproject.toml``.
 * ``ruff-format``: the files are formatted as ``[tool.ruff]`` of ``pyproject.toml``
   sets.
-* ``ruff-check``: the lint rules of ``[tool.ruff.lint]`` in ``pyproject.toml``.
 
 ``--fix`` first applies the automatic fixes of every check, in that order: the custom
-rules add the comma of each vertical signature, ``ruff format`` then puts those
-parameters one per line, and ``ruff check`` applies its safe fixes. Then every check
-runs. What is left needs a person.
+rules add the comma of each vertical signature, ``ruff check`` applies its safe fixes,
+and ``ruff format`` then formats the result, with those parameters one per line. Then
+every check runs. What is left needs a person.
 
 ``--select`` runs only the named checks, for example ``--select custom-rules``.
 

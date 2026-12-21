@@ -37,8 +37,8 @@ Modules
 * ``custom_rules``: the custom rules, which Ruff does not have. The abstract
   ``CustomRule``, one subclass per rule, the ``CUSTOM_RULES`` that run, and the
   ``SourceFile``, ``Violation`` and ``Fix`` they work with.
-* ``quality_checks``: the quality checks (custom rules, ``ruff format``,
-  ``ruff check``) as subclasses of ``QualityCheck``, the ``QUALITY_CHECKS`` that
+* ``quality_checks``: the quality checks (custom rules, ``ruff check``,
+  ``ruff format``) as subclasses of ``QualityCheck``, the ``QUALITY_CHECKS`` that
   run, ``checked_files`` and ``run_checks``.
 * ``script_io``: what the scripts read and print: ``REPO_ROOT``, the file of a
   Claude Code hook payload, and the reports.
@@ -49,7 +49,8 @@ Scripts
   the pre-commit hook and CI. ``--fix`` applies the automatic fixes first,
   ``--select`` runs only some checks.
 * ``claude_hook``: the quality checks on the file of a Claude Code ``Edit`` or
-  ``Write``, with exit code 2 and the failures on stderr.
+  ``Write``, with exit code 2 and the failures on stderr. ``--fix`` leaves unused
+  imports in place and reports them.
 
 Adding a custom rule
 ~~~~~~~~~~~~~~~~~~~~
@@ -66,6 +67,7 @@ Adding a custom rule
 Adding a quality check
 ~~~~~~~~~~~~~~~~~~~~~~
 Write a subclass of ``QualityCheck`` in ``quality_checks.py`` and add an instance
-to ``QUALITY_CHECKS`` where its fixes belong in the order. Its name becomes a value
-of ``--select``. Add its tests to ``tests/tools/test_quality_checks.py``.
+to ``QUALITY_CHECKS`` where its fixes belong in the order, and to the checks in
+``main()`` of ``claude_hook``. Its name becomes a value of ``--select``. Add its tests
+to ``tests/tools/test_quality_checks.py``.
 """

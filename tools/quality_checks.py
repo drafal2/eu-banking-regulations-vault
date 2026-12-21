@@ -7,9 +7,9 @@ the order their fixes are applied:
 
 1. ``custom-rules``: the custom rules of ``custom_rules``. Its fix adds the comma of
    each vertical signature, so it comes before ``ruff format``.
-2. ``ruff-format``: the files are formatted as ``[tool.ruff]`` of ``pyproject.toml``
+2. ``ruff-check``: the lint rules of ``[tool.ruff.lint]``.
+3. ``ruff-format``: the files are formatted as ``[tool.ruff]`` of ``pyproject.toml``
    sets.
-3. ``ruff-check``: the lint rules of ``[tool.ruff.lint]``.
 
 ``run_checks`` runs them. Which files are checked is set only in ``pyproject.toml``:
 ``checked_files`` asks Ruff for its file list, so every check covers the same files.
@@ -283,9 +283,21 @@ class RuffFormatCheck(QualityCheck):
 
 
 class RuffLintCheck(QualityCheck):
-    """Ruff's linter: the lint rules of ``[tool.ruff.lint]``."""
+    """Ruff's linter: the lint rules of ``[tool.ruff.lint]``.
+
+    Attributes:
+        unfixable: Codes of the lint rules that are reported but never fixed.
+    """
 
     name = 'ruff-check'
+
+    def __init__(self, unfixable: tuple[str, ...] = ()) -> None:
+        """Keep the rules that are not fixed.
+
+        Args:
+            unfixable: Codes of the lint rules that are reported but never fixed.
+        """
+        self.unfixable = unfixable
 
     def check(
         self,
@@ -313,19 +325,23 @@ class RuffLintCheck(QualityCheck):
         files: list[Path],
         root: Path,
     ) -> None:
-        """Apply Ruff's safe fixes.
+        """Apply Ruff's safe fixes, except those of the ``unfixable`` rules.
 
         Args:
             files: Checked files.
             root: The repo root.
         """
-        run_ruff(['check', '--fix', '--quiet', *relative_names(files, root)], root)
+        keep = [f'--extend-unfixable={code}' for code in self.unfixable]
+        run_ruff(
+            ['check', '--fix', '--quiet', *keep, *relative_names(files, root)],
+            root,
+        )
 
 
 QUALITY_CHECKS: tuple[QualityCheck, ...] = (  # the checks that run, in fix order
     CustomRulesCheck(),
-    RuffFormatCheck(),
     RuffLintCheck(),
+    RuffFormatCheck(),
 )
 CHECK_NAMES = tuple(check.name for check in QUALITY_CHECKS)  # values of ``--select``
 
@@ -335,6 +351,7 @@ def run_checks(
     root: Path,
     fix: bool = False,
     select: list[str] | None = None,
+    checks: tuple[QualityCheck, ...] = QUALITY_CHECKS,
 ) -> list[CheckResult]:
     """Run the quality checks on the checked files of ``paths``.
 
@@ -345,20 +362,19 @@ def run_checks(
         paths: Files and folders to check. A folder is searched recursively.
         root: The repo root.
         fix: First apply the automatic fixes of the checks, in the order of
-            ``QUALITY_CHECKS``.
+            ``checks``.
         select: Names of the checks to run, from ``CHECK_NAMES``. None runs them all.
+        checks: The checks that ``select`` picks from.
 
     Returns:
-        One result per check that ran, in the order of ``QUALITY_CHECKS``. Empty when
+        One result per check that ran, in the order of ``checks``. Empty when
         ``paths`` hold no checked file.
     """
     files = checked_files(paths, root)
     if not files:  # Ruff given no file would check the whole repo
         return []
-    checks = [
-        check for check in QUALITY_CHECKS if select is None or check.name in select
-    ]
+    selected = [check for check in checks if select is None or check.name in select]
     if fix:
-        for check in checks:
+        for check in selected:
             check.fix(files, root)
-    return [check.check(files, root) for check in checks]
+    return [check.check(files, root) for check in selected]

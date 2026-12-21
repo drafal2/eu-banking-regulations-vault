@@ -10,6 +10,8 @@ from tools.quality_checks import (
     CHECK_NAMES,
     QUALITY_CHECKS,
     CustomRulesCheck,
+    RuffFormatCheck,
+    RuffLintCheck,
     checked_files,
     run_checks,
 )
@@ -27,6 +29,7 @@ select = ["F"]
 """
 UNFORMATTED = 'def f(a,b):\n    return a+b\n'
 VERTICAL = 'def f(\n    a,\n    b,\n):\n    return a + b\n'
+UNUSED_IMPORT = '"""Doc."""\n\nimport json\n\n\ndef f(a,b):\n    return a+b\n'
 
 
 @pytest.fixture
@@ -48,7 +51,7 @@ def repo(tmp_path: Path) -> Path:
 
 
 def test_check_names_are_in_fix_order() -> None:
-    assert CHECK_NAMES == ('custom-rules', 'ruff-format', 'ruff-check')
+    assert CHECK_NAMES == ('custom-rules', 'ruff-check', 'ruff-format')
     assert [check.name for check in QUALITY_CHECKS] == list(CHECK_NAMES)
 
 
@@ -64,8 +67,8 @@ def test_run_checks_reports_every_failure(repo: Path) -> None:
     results = run_checks([repo], repo)
     assert [(result.name, result.ok) for result in results] == [
         ('custom-rules', False),
-        ('ruff-format', False),
         ('ruff-check', True),
+        ('ruff-format', False),
     ]
     assert results[0].output == (
         'package/module.py:1:1: CUST001 vertical-signature: '
@@ -79,6 +82,29 @@ def test_run_checks_fix_makes_a_vertical_signature(repo: Path) -> None:
     assert all(result.ok for result in results)
     assert (repo / 'package' / 'module.py').read_text(encoding='utf-8') == VERTICAL
     assert (repo / 'excluded' / 'old.py').read_text(encoding='utf-8') == UNFORMATTED
+
+
+def test_run_checks_fix_formats_what_a_lint_fix_leaves(repo: Path) -> None:
+    module = repo / 'package' / 'module.py'
+    module.write_text(UNUSED_IMPORT, encoding='utf-8')
+    results = run_checks([repo], repo, fix=True)
+    assert all(result.ok for result in results)
+    assert module.read_text(encoding='utf-8') == f'"""Doc."""\n\n\n{VERTICAL}'
+
+
+def test_an_unfixable_lint_rule_is_reported_and_not_fixed(repo: Path) -> None:
+    module = repo / 'package' / 'module.py'
+    module.write_text(UNUSED_IMPORT, encoding='utf-8')
+    checks = (
+        CustomRulesCheck(),
+        RuffLintCheck(unfixable=('F401',)),
+        RuffFormatCheck(),
+    )
+    results = run_checks([repo], repo, fix=True, checks=checks)
+    assert [result.name for result in results if not result.ok] == ['ruff-check']
+    assert 'F401' in results[1].output
+    fixed = module.read_text(encoding='utf-8')
+    assert fixed == f'"""Doc."""\n\nimport json\n\n\n{VERTICAL}'
 
 
 def test_run_checks_select_runs_only_the_named_checks(repo: Path) -> None:
