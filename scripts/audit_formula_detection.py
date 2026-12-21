@@ -44,51 +44,81 @@ import re
 from pathlib import Path
 
 from lib.detection_audit import audit_detection, show_strips, write_detection_report
-from lib.vault import REPO_ROOT, utf8_stdout
+from lib.vault import REPO_ROOT
 
 
-def main(argv=None) -> int:
-    utf8_stdout()
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("pdf", type=Path)
-    ap.add_argument("--formulas", type=Path, required=True, help="formulas/<pdf-stem>.formulas.txt")
-    ap.add_argument("--out", type=Path, required=True, help="scratch folder, outside the repository")
-    ap.add_argument("--first-page", type=int, default=1)
-    ap.add_argument("--crops", action="store_true", help="save the extractor's crop of every id")
-    ap.add_argument("--show", nargs="*", default=[], metavar="PAGE:Y0-Y1",
-                    help="save page strips with formula regions outlined")
-    ap.add_argument("--examples", type=int, default=5, help="examples per code printed to the console")
+def main(argv: list[str] | None = None) -> int:
+    """Audit the formula detection, write the report and print a summary.
+
+    Args:
+        argv: Command-line arguments. None reads them from ``sys.argv``.
+
+    Returns:
+        The exit code, always 0.
+    """
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument('pdf', type=Path)
+    ap.add_argument(
+        '--formulas', type=Path, required=True, help='formulas/<pdf-stem>.formulas.txt'
+    )
+    ap.add_argument(
+        '--out', type=Path, required=True, help='scratch folder, outside the repository'
+    )
+    ap.add_argument('--first-page', type=int, default=1)
+    ap.add_argument(
+        '--crops', action='store_true', help="save the extractor's crop of every id"
+    )
+    ap.add_argument(
+        '--show',
+        nargs='*',
+        default=[],
+        metavar='PAGE:Y0-Y1',
+        help='save page strips with formula regions outlined',
+    )
+    ap.add_argument(
+        '--examples',
+        type=int,
+        default=5,
+        help='examples per code printed to the console',
+    )
     args = ap.parse_args(argv)
 
     out = args.out.resolve()
     if out == REPO_ROOT or REPO_ROOT in out.parents:
-        ap.error("--out must be outside the repository (use the scratchpad)")
+        ap.error('--out must be outside the repository (use the scratchpad)')
     out.mkdir(parents=True, exist_ok=True)
 
     if args.show:
         specs = []
         for spec in args.show:
-            m = re.fullmatch(r"(\d+):(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)", spec)
+            m = re.fullmatch(r'(\d+):(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)', spec)
             if not m:
-                ap.error(f"--show {spec}: expected PAGE:Y0-Y1")
+                ap.error(f'--show {spec}: expected PAGE:Y0-Y1')
             specs.append((int(m.group(1)), float(m.group(2)), float(m.group(3))))
         for line in show_strips(args.pdf, specs, out):
             print(line)
         return 0
 
-    audit = audit_detection(args.pdf, args.formulas, args.first_page, out / "crops" if args.crops else None)
+    audit = audit_detection(
+        args.pdf,
+        args.formulas,
+        args.first_page,
+        out / 'crops' if args.crops else None,
+    )
     write_detection_report(audit, out)
     F = audit.findings
     print(audit.head)
     for cat in sorted(F):
-        print(f"{len(F[cat]):5d}  {cat}")
+        print(f'{len(F[cat]):5d}  {cat}')
         for x in F[cat][: args.examples]:
-            print(f"         {x[:150]}")
+            print(f'         {x[:150]}')
     if args.crops:
-        print(f"crops: {out / 'crops'}")
-    print(f"full report: {out / 'detection.txt'}")
+        print(f'crops: {out / "crops"}')
+    print(f'full report: {out / "detection.txt"}')
     return 0
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())

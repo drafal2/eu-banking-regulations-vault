@@ -1,6 +1,7 @@
-"""Build ``concept-backlog.md``: the defined terms of the onboarded regulations,
-ranked by how many articles mention them, with the concept note that covers
-each one (if any).
+"""Build ``concept-backlog.md``: the defined terms of the onboarded regulations.
+
+The terms are ranked by how many articles mention them, with the concept note that
+covers each one (if any).
 
 The backlog is a to-do list of concept candidates, not concepts. Terms become
 notes on demand, when a batch needs them or when they rank high.
@@ -40,29 +41,51 @@ import argparse
 from pathlib import Path
 
 from lib.concept_backlog import backlog_page, backlog_rows
-from lib.vault import REPO_ROOT, VAULT_ROOT, utf8_stdout
+from lib.vault import REPO_ROOT, VAULT_ROOT
 
 
-def main(argv=None) -> int:
-    utf8_stdout()
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--vault", type=Path, default=VAULT_ROOT, help="vault root (default: this vault)")
-    ap.add_argument("--out", type=Path, help="output file (default: concept-backlog.md in the repo root)")
-    ap.add_argument("--top", type=int, default=0, help="also print the N most-mentioned terms")
+def main(argv: list[str] | None = None) -> int:
+    """Write the concept backlog and print its numbers.
+
+    Args:
+        argv: Command-line arguments. None reads them from ``sys.argv``.
+
+    Returns:
+        The exit code, always 0.
+    """
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument(
+        '--vault',
+        type=Path,
+        default=VAULT_ROOT,
+        help='vault root (default: this vault)',
+    )
+    ap.add_argument(
+        '--out',
+        type=Path,
+        help='output file (default: concept-backlog.md in the repo root)',
+    )
+    ap.add_argument(
+        '--top', type=int, default=0, help='also print the N most-mentioned terms'
+    )
     args = ap.parse_args(argv)
-    vault, out = args.vault, args.out or REPO_ROOT / "concept-backlog.md"
+    vault, out = args.vault, args.out or REPO_ROOT / 'concept-backlog.md'
 
     rows = backlog_rows(vault)
-    out.write_text(backlog_page(rows), encoding="utf-8")
+    out.write_text(backlog_page(rows), encoding='utf-8')
 
-    n_cov = sum(1 for r in rows if r["concept"])
-    multi = [r for r in rows if len(r["where"]) > 1]
-    print(f"{out.relative_to(REPO_ROOT) if out.is_relative_to(REPO_ROOT) else out}: {len(rows)} terms, "
-          f"{n_cov} covered, {len(multi)} defined in more than one place")
-    for r in rows[:args.top]:
-        print(f"{r['mentions']:4d}  {r['term']}")
+    n_cov = sum(1 for r in rows if r['concept'])
+    multi = [r for r in rows if len(r['where']) > 1]
+    print(
+        f'{out.relative_to(REPO_ROOT) if out.is_relative_to(REPO_ROOT) else out}: {len(rows)} terms, '
+        f'{n_cov} covered, {len(multi)} defined in more than one place'
+    )
+    for r in rows[: args.top]:
+        print(f'{r["mentions"]:4d}  {r["term"]}')
     return 0
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())

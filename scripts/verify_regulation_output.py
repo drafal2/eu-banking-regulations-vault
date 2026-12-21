@@ -1,4 +1,4 @@
-"""Check the article files produced by extract_regulation_articles.py.
+r"""Check the article files produced by extract_regulation_articles.py.
 
 Run it after every extraction, before the files replace anything in
 ``sources/``. It reports:
@@ -33,7 +33,8 @@ WARNINGS (to look at, may be legitimate)
 
 Usage
 -----
-python -m scripts.verify_regulation_output banking-regulations-graph/sources/<regulation-folder>
+python -m scripts.verify_regulation_output \
+    banking-regulations-graph/sources/<regulation-folder>
 """
 
 # --- What this script does, in plain words -------------------------------
@@ -50,33 +51,51 @@ import argparse
 from pathlib import Path
 
 from lib.article_checks import check_articles
-from lib.vault import utf8_stdout
 
 
-def main(argv=None) -> int:
-    utf8_stdout()
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("folder", type=Path, help="folder with the article files")
-    ap.add_argument("--examples", type=int, default=5, help="examples shown per check")
+def main(argv: list[str] | None = None) -> int:
+    """Check the article files of a regulation and print the report.
+
+    Args:
+        argv: Command-line arguments. None reads them from ``sys.argv``.
+
+    Returns:
+        The exit code: 1 when there are errors or no article files, else 0.
+    """
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument(
+        'folder',
+        type=Path,
+        help='folder with the article files',
+    )
+    ap.add_argument(
+        '--examples',
+        type=int,
+        default=5,
+        help='examples shown per check',
+    )
     args = ap.parse_args(argv)
 
     report = check_articles(args.folder)
     if not report.files:
-        print(f"ERROR: no article files in {args.folder}")
+        print(f'ERROR: no article files in {args.folder}')
         return 1
 
     # ---- Print the report ----
-    print(f"{len(report.files)} article files in {args.folder}, articles {report.first} to {report.last}")
-    for title, bucket in (("ERRORS", report.errors), ("WARNINGS", report.warnings)):
-        print(f"\n{title}: {sum(len(v) for v in bucket.values())}")
+    print(
+        f'{len(report.files)} article files in {args.folder}, articles {report.first} to {report.last}'
+    )
+    for title, bucket in (('ERRORS', report.errors), ('WARNINGS', report.warnings)):
+        print(f'\n{title}: {sum(len(v) for v in bucket.values())}')
         for check, items in bucket.items():
-            print(f"  {check}: {len(items)}")
-            for item in items[:args.examples]:  # show only the first few examples
-                print(f"      {item}")
+            print(f'  {check}: {len(items)}')
+            for item in items[: args.examples]:  # show only the first few examples
+                print(f'      {item}')
     # Exit code 1 signals "errors found", 0 means "all good".
     return 1 if report.errors else 0
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())
