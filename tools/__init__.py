@@ -29,7 +29,7 @@ Rules
    program. The code style is the one of rule 9 in ``lib/__init__.py``.
 5. Output is UTF-8 because Python runs in UTF-8 mode (``PYTHONUTF8=1``, set by
    ``.claude/settings.json``, ``.githooks/pre-commit``, CI and the setup step of
-   ``CLAUDE.md``). No code reconfigures ``sys.stdout`` or ``sys.stderr``.
+   ``README.md``). No code reconfigures ``sys.stdout`` or ``sys.stderr``.
 6. A change to a module comes with its tests: ``python -m pytest tests/tools``.
 
 Modules
