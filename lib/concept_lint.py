@@ -2,9 +2,7 @@
 
 Checks every note of the concepts folder against the vault rules: frontmatter,
 links, required sections, two-way ``## Related`` links, the index, dashes,
-balanced LaTeX and the tier tag. It returns what it found. Standard library
-only. The rules for everything in ``lib/`` are in the docstring of
-``lib/__init__.py``.
+balanced LaTeX and the tier tag. It returns what it found.
 """
 
 from __future__ import annotations

@@ -2,8 +2,7 @@
 
 Rows of a page, tables, footnotes, headings, the parse of the whole PDF into
 articles, the rendering of an article, the formula review page and the run
-that ``scripts/extract_regulation_articles.py`` drives. Needs PyMuPDF. The
-rules for everything in ``lib/`` are in the docstring of ``lib/__init__.py``.
+that ``scripts/extract_regulation_articles.py`` drives.
 """
 
 # --- What this script does, in plain words -------------------------------

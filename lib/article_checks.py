@@ -3,8 +3,7 @@
 Opens every article file of a regulation folder and looks for typical signs
 that the PDF-to-markdown conversion went wrong. It changes nothing and
 returns what it found: ERRORS are almost certainly wrong, WARNINGS are
-suspicious but may be fine. Standard library only. The rules for everything
-in ``lib/`` are in the docstring of ``lib/__init__.py``.
+suspicious but may be fine.
 """
 
 from __future__ import annotations

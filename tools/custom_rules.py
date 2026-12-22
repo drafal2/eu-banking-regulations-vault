@@ -17,8 +17,7 @@ Rules so far:
 A file that is not valid Python has no violations: ``ruff check`` reports its syntax
 error. Running the rules over files, next to Ruff, is the job of ``quality_checks``.
 
-Standard library only. The rules for everything in ``tools/`` are in the docstring of
-``tools/__init__.py``; the terms are defined in ``GLOSSARY.md``.
+The terms are defined in ``GLOSSARY.md``.
 """
 
 from __future__ import annotations

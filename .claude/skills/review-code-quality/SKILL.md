@@ -26,7 +26,7 @@ Without paths it takes the whole repo. Pass only the files of the task: someone 
 
 | Reported | Decide |
 |---|---|
-| `D100` to `D107` no docstring | What does a caller need to know? One line is often enough, see step 3. If a function is used only in its own module, a leading underscore may be the right fix (rule 5), and then a docstring is needed only when it is long or not obvious |
+| `D100` to `D107` no docstring | What does a caller need to know? One line is often enough, see step 3. If a function is used only in its own module, a leading underscore may be the right fix, and then a docstring is needed only when it is long or not obvious |
 | `D205` summary runs on | Write a real one-line summary and move the rest below it. Do not just add a blank line in the middle of a sentence |
 | `D301` backslash | Make the docstring raw (`r"""`), then undo doubled backslashes. Without the `r`, `\text` starts with a tab |
 | `D417`, `DOC102` parameters do not match | Read which side is wrong: the docstring may be out of date, or the parameter may be unused |
@@ -82,7 +82,7 @@ No check reads the content. Compare each docstring you wrote or changed with the
 python -m tools.scripts.check_code_quality <files>
 ```
 
-If you changed more than docstrings, comments and annotations, also run the commands of "Verifying a change" in `lib/__init__.py`, and compare the output of the affected scripts with the output from before your change.
+If you changed more than docstrings, comments and annotations, also run the checks in `CLAUDE.md` and, for `lib/` and `scripts/`, the commands of "Verifying a change" in `.claude/rules/vault-code.md`, and compare the output of the affected scripts with the output from before your change.
 
 ## Step 6: Report
 

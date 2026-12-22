@@ -1,14 +1,6 @@
 # CLAUDE.md
 
-This folder is a European Union banking regulations knowledge vault following the Open Knowledge Format (OKF): plain markdown, one concept per file. The Obsidian vault is the `banking-regulations-graph/` folder (`banking-regulations-graph/.obsidian/`) and holds the knowledge itself: `concepts/`, `sources/` and `log.md`. Everything else (raw files, formulas, scripts, skills) stays outside it. In this file and in the skills, `concepts/`, `sources/` and `log.md` mean `banking-regulations-graph/concepts/`, `banking-regulations-graph/sources/` and `banking-regulations-graph/log.md`. Wikilinks are written from the vault root, for example `[[sources/...]]`. Run commands from the repo root.
-
-## Code
-
-Before writing or changing any code, read the docstring of the package's `__init__.py`. It holds the rules and how to verify a change:
-
-- `lib/__init__.py` - for `lib/` (every function, class and constant of the vault's code) and `scripts/` (runnable scripts only). Skills do not own scripts: each `SKILL.md` lists the commands it runs.
-- `tools/__init__.py` - for `tools/`, the quality checks of the repo's Python code. It never imports `lib` or `scripts`, and they never import it.
-- `tests/__init__.py` - for `tests/`.
+This folder is a European Union banking regulations knowledge vault following the Open Knowledge Format (OKF): plain markdown, one concept per file. The Obsidian vault is the `banking-regulations-graph/` folder and holds the knowledge itself: `concepts/`, `sources/` and `log.md`. Everything else (raw files, formulas, scripts, skills) stays outside it. Run commands from the repo root. Skills do not own scripts: runnable scripts go in `scripts/`, their logic in `lib/`, and each `SKILL.md` lists the commands it runs.
 
 ## Inputs and generated files
 

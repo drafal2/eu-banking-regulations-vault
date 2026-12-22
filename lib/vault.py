@@ -2,8 +2,7 @@
 
 The conventions of this vault that more than one script relies on: where the
 vault is, how article files are named and sorted, which heading levels an
-article has. Standard library only. The rules for everything in ``lib/`` are
-in the docstring of ``lib/__init__.py``.
+article has.
 """
 
 from __future__ import annotations

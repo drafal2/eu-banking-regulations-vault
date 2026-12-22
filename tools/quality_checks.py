@@ -14,9 +14,7 @@ the order their fixes are applied:
 ``run_checks`` runs them. Which files are checked is set only in ``pyproject.toml``:
 ``checked_files`` asks Ruff for its file list, so every check covers the same files.
 
-Standard library only; Ruff runs as a separate program. The rules for everything in
-``tools/`` are in the docstring of ``tools/__init__.py``; the terms are defined in
-``GLOSSARY.md``.
+The terms are defined in ``GLOSSARY.md``.
 """
 
 from __future__ import annotations

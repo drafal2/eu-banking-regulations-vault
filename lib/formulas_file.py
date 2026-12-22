@@ -3,8 +3,7 @@
 Reads the ``formulas/<pdf-stem>.formulas.txt`` file that maps formula ids
 (``p<page>-formula-<n>``, ``p<page>-symbol-<n>``, ``p<page>-text-<n>``) to
 LaTeX, sorts the ids, and warns when text ids point at a different row than
-the one they were drafted for. Standard library only. The rules for everything
-in ``lib/`` are in the docstring of ``lib/__init__.py``.
+the one they were drafted for.
 """
 
 from __future__ import annotations

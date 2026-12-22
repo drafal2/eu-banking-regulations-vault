@@ -4,8 +4,7 @@ READ-ONLY scan of article and concept markdown for formulas that are not LaTeX
 or that will not render (the codes R, L, P, X, M and K, and the pdflatex
 compile of every unique formula). Math is skipped by comparing match positions
 with the positions of ``$...$`` and ``$$...$$`` spans; no text is removed or
-substituted. Standard library only (pdflatex is optional). The rules for
-everything in ``lib/`` are in the docstring of ``lib/__init__.py``.
+substituted. pdflatex is optional.
 """
 
 from __future__ import annotations

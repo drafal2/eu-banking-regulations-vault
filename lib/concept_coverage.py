@@ -2,8 +2,7 @@
 
 An article counts as cited when any concept note contains a wikilink
 (``[[sources/...]]``) or a markdown link to its file. The articles are grouped
-by part, title or chapter. Standard library only. The rules for everything in
-``lib/`` are in the docstring of ``lib/__init__.py``.
+by part, title or chapter.
 """
 
 from __future__ import annotations
