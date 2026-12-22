@@ -32,27 +32,39 @@ import argparse
 from pathlib import Path
 
 from lib.sources_index import rebuild_indexes
-from lib.vault import SOURCES_DIR, utf8_stdout
+from lib.vault import SOURCES_DIR
 
 
-def main(argv=None) -> int:
-    """Starting point: read the command-line options and run everything."""
-    utf8_stdout()
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("sources", type=Path, nargs="?", default=SOURCES_DIR,
-                    help="the vault's sources folder (default: banking-regulations-graph/sources)")
-    ap.add_argument("--only", help="rebuild only this regulation folder's index")
+def main(argv: list[str] | None = None) -> int:
+    """Rebuild the source indexes and print how many articles each lists.
+
+    Args:
+        argv: Command-line arguments. None reads them from ``sys.argv``.
+
+    Returns:
+        The exit code, always 0.
+    """
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument(
+        'sources',
+        type=Path,
+        nargs='?',
+        default=SOURCES_DIR,
+        help="the vault's sources folder (default: banking-regulations-graph/sources)",
+    )
+    ap.add_argument('--only', help="rebuild only this regulation folder's index")
     args = ap.parse_args(argv)
 
     entries, rebuilt = rebuild_indexes(args.sources, args.only)
     for entry in rebuilt:
-        print(f"{entry['folder']}/index.md: {entry['articles']} articles")
-    print(f"sources/index.md: {len(entries)} regulations")
+        print(f'{entry["folder"]}/index.md: {entry["articles"]} articles')
+    print(f'sources/index.md: {len(entries)} regulations')
     return 0  # 0 means "finished without problems"
 
 
 # This runs main() only when the file is started as a script
 # (not when another script imports functions from it).
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())

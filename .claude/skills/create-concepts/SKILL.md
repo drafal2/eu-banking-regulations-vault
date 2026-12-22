@@ -7,7 +7,7 @@ description: Create or extend concept notes in this vault's concepts/ folder fro
 
 This skill builds the concept graph in `concepts/` top-down from the regulation's own structure, **one batch at a time**. A batch is one chapter or section of a regulation. Articles are not concepts: one concept draws on many articles, and one article (for example CRR Art. 4) feeds many concepts. So never write one note per article.
 
-Three scripts in `scripts/` at the repo root support the work (all have `--help`; on Windows they print UTF-8 themselves):
+Three scripts in `scripts/` at the repo root support the work (all have `--help`):
 
 | Script | Purpose |
 |---|---|

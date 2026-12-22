@@ -15,7 +15,8 @@ names, so the sheets can be compared with the file.
 Usage
 -----
 python -m scripts.make_formula_sheets CROPS SHEETS --formulas F.txt
-python -m scripts.make_formula_sheets CROPS SHEETS --formulas F.txt --all --match text --kind display --list
+python -m scripts.make_formula_sheets CROPS SHEETS --formulas F.txt
+    [--all] [--match text] [--kind display] [--list]
 
 Requires Pillow (``pip install pillow``).
 """
@@ -31,27 +32,59 @@ Requires Pillow (``pip install pillow``).
 
 from __future__ import annotations
 
-import argparse          # reads the options typed on the command line
+import argparse  # reads the options typed on the command line
 from pathlib import Path  # handling of file and folder paths
 
 from lib.formula_sheets import make_sheets, select_crops
 from lib.formulas_file import load_formulas
-from lib.vault import utf8_stdout
 
 
-def main(argv=None) -> int:
-    utf8_stdout()
+def main(argv: list[str] | None = None) -> int:
+    """Tile the crops into sheets and print which ids are on each.
+
+    Args:
+        argv: Command-line arguments. None reads them from ``sys.argv``.
+
+    Returns:
+        The exit code, always 0.
+    """
     # Command-line options (see the Usage text at the top).
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("crops", type=Path)   # folder with the formula pictures
-    ap.add_argument("sheets", type=Path)  # folder where the sheets are written
-    ap.add_argument("--formulas", type=Path, help="formulas file (ids with LaTeX are skipped)")
-    ap.add_argument("--all", action="store_true", help="also tile ids that already have LaTeX")
-    ap.add_argument("--match", help="only ids matching this regex, e.g. 'text' or 'p23[0-9]-'")
-    ap.add_argument("--kind", choices=["display", "inline"], help="only display or md: entries")
-    ap.add_argument("--list", action="store_true", help="print the LaTeX of each tiled id")
-    ap.add_argument("--max-per-sheet", type=int, default=8)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument(
+        'crops',
+        type=Path,
+    )  # folder with the formula pictures
+    ap.add_argument(
+        'sheets',
+        type=Path,
+    )  # folder where the sheets are written
+    ap.add_argument(
+        '--formulas',
+        type=Path,
+        help='formulas file (ids with LaTeX are skipped)',
+    )
+    ap.add_argument(
+        '--all',
+        action='store_true',
+        help='also tile ids that already have LaTeX',
+    )
+    ap.add_argument(
+        '--match',
+        help="only ids matching this regex, e.g. 'text' or 'p23[0-9]-'",
+    )
+    ap.add_argument(
+        '--kind',
+        choices=['display', 'inline'],
+        help='only display or md: entries',
+    )
+    ap.add_argument(
+        '--list',
+        action='store_true',
+        help='print the LaTeX of each tiled id',
+    )
+    ap.add_argument('--max-per-sheet', type=int, default=8)
     args = ap.parse_args(argv)
 
     # "done" = formulas that already have LaTeX in the formulas file.
@@ -63,15 +96,15 @@ def main(argv=None) -> int:
     sheets = make_sheets(crops, args.sheets, args.max_per_sheet)
     for n, ids in enumerate(sheets, 1):
         # Report which ids are on this sheet.
-        print(f"sheet-{n:03d}.png: " + ", ".join(ids))
+        print(f'sheet-{n:03d}.png: ' + ', '.join(ids))
         # --list: also show the LaTeX currently stored for each id.
         if args.list:
             for fid in ids:
-                print(f"    {fid} | {done.get(fid, '(no LaTeX)')}")
-    print(f"{len(crops)} crops on {len(sheets)} sheets")
+                print(f'    {fid} | {done.get(fid, "(no LaTeX)")}')
+    print(f'{len(crops)} crops on {len(sheets)} sheets')
     return 0
 
 
 # Run main() when the file is started as a script.
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())

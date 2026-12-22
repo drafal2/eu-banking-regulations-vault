@@ -1,0 +1,20 @@
+{
+  "env": {
+    "PYTHONUTF8": "1"
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && python -m tools.scripts.claude_hook --fix",
+            "timeout": 60,
+            "statusMessage": "Checking the Python code"
+          }
+        ]
+      }
+    ]
+  }
+}

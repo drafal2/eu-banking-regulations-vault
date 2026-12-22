@@ -46,7 +46,8 @@ Usage
 -----
 python -m scripts.extract_regulation_articles PDF OUTDIR \
     --regulation "Regulation (EU) No 575/2013" --short CRR
-    [--formulas FILE] [--crops-dir DIR] [--draft-text-formulas] [--review PATH] [--dry-run]
+    [--formulas FILE] [--crops-dir DIR] [--draft-text-formulas] [--review PATH]
+    [--dry-run]
 
 Requires PyMuPDF (``pip install pymupdf``).
 """
@@ -57,39 +58,85 @@ import argparse
 from pathlib import Path
 
 from lib.extraction import extract
-from lib.vault import utf8_stdout
 
 
-def main(argv=None) -> int:
-    """Starting point: read the options, parse the PDF, write the files and
-    print a summary of what still needs attention."""
-    utf8_stdout()
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("pdf", type=Path, help="EUR-Lex consolidated PDF")
-    ap.add_argument("outdir", type=Path, help="output folder for article files")
-    ap.add_argument("--regulation", required=True,
-                    help='full name, e.g. "Regulation (EU) No 575/2013"')
-    ap.add_argument("--short", required=True, help="short name, e.g. CRR")
-    ap.add_argument("--celex", help="CELEX number of the consolidated text")
-    ap.add_argument("--version-date", help="consolidated version date, YYYY-MM-DD")
-    ap.add_argument("--first-page", type=int, default=1,
-                    help="first PDF page to read, 1-based (default: 1), to skip a cover or contents")
-    ap.add_argument("--dry-run", action="store_true", help="do not write article files (crops, drafts and the review page are still written)")
-    ap.add_argument("--formulas", type=Path,
-                    help="file mapping formula ids (e.g. p232-formula-1) to LaTeX")
-    ap.add_argument("--crops-dir", type=Path,
-                    help="folder where formula crops (PNG) are saved for transcription")
-    ap.add_argument("--draft-text-formulas", action="store_true",
-                    help="append automatic LaTeX drafts of formulas written in ordinary "
-                         "fonts (ids p<page>-text-<n>) to the --formulas file, each "
-                         "with a '# row:' fingerprint used to warn about shifted ids")
-    ap.add_argument("--review", type=Path,
-                    help="write a markdown page rendering every transcribed formula, "
-                         "grouped by article, for visual validation")
+def main(argv: list[str] | None = None) -> int:
+    """Extract the articles of the PDF and print what still needs attention.
+
+    Args:
+        argv: Command-line arguments. None reads them from ``sys.argv``.
+
+    Returns:
+        The exit code of ``extract``.
+    """
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument(
+        'pdf',
+        type=Path,
+        help='EUR-Lex consolidated PDF',
+    )
+    ap.add_argument(
+        'outdir',
+        type=Path,
+        help='output folder for article files',
+    )
+    ap.add_argument(
+        '--regulation',
+        required=True,
+        help='full name, e.g. "Regulation (EU) No 575/2013"',
+    )
+    ap.add_argument(
+        '--short',
+        required=True,
+        help='short name, e.g. CRR',
+    )
+    ap.add_argument(
+        '--celex',
+        help='CELEX number of the consolidated text',
+    )
+    ap.add_argument(
+        '--version-date',
+        help='consolidated version date, YYYY-MM-DD',
+    )
+    ap.add_argument(
+        '--first-page',
+        type=int,
+        default=1,
+        help='first PDF page to read, 1-based (default: 1), to skip a cover or contents',
+    )
+    ap.add_argument(
+        '--dry-run',
+        action='store_true',
+        help='do not write article files (crops, drafts and the review page are still written)',
+    )
+    ap.add_argument(
+        '--formulas',
+        type=Path,
+        help='file mapping formula ids (e.g. p232-formula-1) to LaTeX',
+    )
+    ap.add_argument(
+        '--crops-dir',
+        type=Path,
+        help='folder where formula crops (PNG) are saved for transcription',
+    )
+    ap.add_argument(
+        '--draft-text-formulas',
+        action='store_true',
+        help='append automatic LaTeX drafts of formulas written in ordinary '
+        'fonts (ids p<page>-text-<n>) to the --formulas file, each '
+        "with a '# row:' fingerprint used to warn about shifted ids",
+    )
+    ap.add_argument(
+        '--review',
+        type=Path,
+        help='write a markdown page rendering every transcribed formula, '
+        'grouped by article, for visual validation',
+    )
     args = ap.parse_args(argv)
     return extract(args)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     raise SystemExit(main())
