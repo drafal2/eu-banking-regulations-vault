@@ -104,7 +104,7 @@ A small edit outside a batch (fixing or extending one note) skips steps 1 to 3 b
 From the repo root:
 
 ```
-python scripts/build_concept_backlog.py --top 30
-python scripts/concept_coverage.py --level chapter --filter "PART THREE/TITLE IV" --uncited
-python scripts/lint_concepts.py
+python -m scripts.build_concept_backlog --top 30
+python -m scripts.concept_coverage --level chapter --filter "PART THREE/TITLE IV" --uncited
+python -m scripts.lint_concepts
 ```

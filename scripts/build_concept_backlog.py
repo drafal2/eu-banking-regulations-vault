@@ -22,8 +22,8 @@ The file is generated: do not edit it by hand, rerun the script.
 
 Usage
 -----
-python scripts/build_concept_backlog.py
-python scripts/build_concept_backlog.py --top 50   # also print the top 50
+python -m scripts.build_concept_backlog
+python -m scripts.build_concept_backlog --top 50   # also print the top 50
 """
 
 # --- What this script does, in plain words -------------------------------
@@ -37,66 +37,10 @@ python scripts/build_concept_backlog.py --top 50   # also print the top 50
 from __future__ import annotations
 
 import argparse
-import collections
-import re
 from pathlib import Path
 
-from vault_lib import (
-    REPO_ROOT, VAULT_ROOT, article_files, body_of, concept_files, kebab,
-    read_frontmatter, utf8_stdout)
-
-# The sentence that opens a list of definitions.
-DEFINITIONS_INTRO = re.compile(r"following definitions (?:shall )?apply", re.I)
-# "(12) ‘term’ ..." or "(a) “term” ..." at the start of a line.
-DEFINITION_LINE = re.compile(r"^\(([0-9]+[a-z]*|[a-z]{1,4})\)\s+[‘“]")
-# Any quoted name: ‘...’ or “...”.
-QUOTED = re.compile(r"[‘“]([^’”]{1,120})[’”]")
-# Where the definition text starts; aliases are only taken before this.
-MEANS = re.compile(r"\b(?:means?|has the same meaning|have the same meaning)\b")
-
-
-def parse_definitions(path: Path) -> list[dict]:
-    """All definitions in one article: [{term, aliases, point}, ...]."""
-    body = body_of(path)
-    if not DEFINITIONS_INTRO.search(body):
-        return []
-    out = []
-    for line in body.splitlines():
-        if not DEFINITION_LINE.match(line):
-            continue
-        point = line[1:line.index(")")]
-        # Only quoted names before "means" count; quotes after it are part of the definition text.
-        m = MEANS.search(line)
-        head = line[:m.start()] if m else line
-        names = [n.strip() for n in QUOTED.findall(head) if n.strip()]
-        if not names:
-            continue
-        # "gross jump-to-default (gross JTD) amount" is also known as "gross jump-to-default amount".
-        for n in list(names):
-            plain = re.sub(r"\s*\([^)]*\)", "", n).strip()
-            if plain != n and plain not in names:
-                names.append(plain)
-        out.append({"term": names[0], "aliases": names[1:], "point": point})
-    return out
-
-
-def term_pattern(names: list[str]) -> re.Pattern:
-    """Whole-word, case-insensitive match of any of the names, plural allowed."""
-    alts = "|".join(re.escape(n.lower()) for n in sorted(names, key=len, reverse=True))
-    return re.compile(rf"(?<![a-z0-9])(?:{alts})(?:s|es)?(?![a-z0-9])")
-
-
-def concept_keys(vault: Path) -> dict[str, str]:
-    """Lower-case name -> concept file stem, from file names, titles and aliases."""
-    keys = {}
-    for f in concept_files(vault):
-        meta = read_frontmatter(f)
-        names = [f.stem, meta.get("title", "")] + list(meta.get("aliases", []) or [])
-        for n in names:
-            if isinstance(n, str) and n:
-                keys[n.lower()] = f.stem
-                keys[kebab(n)] = f.stem
-    return keys
+from lib.concept_backlog import backlog_page, backlog_rows
+from lib.vault import REPO_ROOT, VAULT_ROOT, utf8_stdout
 
 
 def main(argv=None) -> int:
@@ -108,63 +52,10 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     vault, out = args.vault, args.out or REPO_ROOT / "concept-backlog.md"
 
-    # Read every article once, lower-cased, for the mention counts.
-    regs = article_files(vault)
-    texts = {f: body_of(f).lower() for files in regs.values() for f in files}
-
-    # Collect the definitions, grouped by lower-case term (one term can be defined
-    # in several articles, e.g. 'risk class' for market risk and for CVA risk).
-    defs = collections.defaultdict(lambda: {"term": "", "aliases": [], "where": []})
-    for folder, files in regs.items():
-        for f in files:
-            meta = read_frontmatter(f)
-            for d in parse_definitions(f):
-                entry = defs[d["term"].lower()]
-                entry["term"] = entry["term"] or d["term"]
-                entry["aliases"] += [a for a in d["aliases"] if a not in entry["aliases"]]
-                entry["where"].append((meta.get("regulation_short", folder), meta.get("article", "?"),
-                                       d["point"], f))
-
-    concepts = concept_keys(vault)
-    rows = []
-    for key, e in defs.items():
-        names = [e["term"]] + e["aliases"]
-        pat = term_pattern(names)
-        defining = {w[3] for w in e["where"]}
-        lowered = [n.lower() for n in names]
-        # Cheap substring test first, the slower whole-word pattern only on hits.
-        mentions = sum(1 for f, t in texts.items()
-                       if f not in defining and any(n in t for n in lowered) and pat.search(t))
-        covered = next((concepts[k] for n in names for k in (n.lower(), kebab(n)) if k in concepts), "")
-        rows.append({**e, "mentions": mentions, "concept": covered})
-    rows.sort(key=lambda r: (-r["mentions"], r["term"].lower()))
+    rows = backlog_rows(vault)
+    out.write_text(backlog_page(rows), encoding="utf-8")
 
     n_cov = sum(1 for r in rows if r["concept"])
-    lines = [
-        "---",
-        'title: "Concept backlog"',
-        'description: "Defined terms of the onboarded regulations, ranked by number of articles that mention them"',
-        'tags: ["backlog", "generated"]',
-        "---",
-        "",
-        "# Concept backlog",
-        "",
-        "Generated by `scripts/build_concept_backlog.py`, do not edit by hand.",
-        "Mentions counts the articles, other than the defining one, whose text contains the term or an alias.",
-        "",
-        f"Defined terms: {len(rows)}. Covered by a concept: {n_cov}.",
-        "",
-        "| # | Term | Aliases | Defined in | Mentions | Concept |",
-        "|---|---|---|---|---|---|",
-    ]
-    for i, r in enumerate(rows, 1):
-        where = "; ".join(f"{s} Art. {a}({p})" for s, a, p, _ in r["where"])
-        aliases = ", ".join(r["aliases"])
-        concept = f"`{r['concept']}`" if r["concept"] else ""
-        term = r["term"].replace("|", "\\|")
-        lines.append(f"| {i} | {term} | {aliases} | {where} | {r['mentions']} | {concept} |")
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
-
     multi = [r for r in rows if len(r["where"]) > 1]
     print(f"{out.relative_to(REPO_ROOT) if out.is_relative_to(REPO_ROOT) else out}: {len(rows)} terms, "
           f"{n_cov} covered, {len(multi)} defined in more than one place")

@@ -36,12 +36,12 @@ The scripts are in `scripts/` at the repo root (both have `--help`). They are re
 | `audit_formula_markdown.py` | scans articles and concept notes for formulas that do not render or are not LaTeX, beyond what the verifier and `lint_concepts.py` report |
 
 ```
-python scripts/audit_formula_detection.py raw-files/<pdf> --formulas formulas/<pdf-stem>.formulas.txt --out <out>/pdf
-python scripts/audit_formula_markdown.py --out <out>/md [banking-regulations-graph/sources/<regulation> ...]
+python -m scripts.audit_formula_detection raw-files/<pdf> --formulas formulas/<pdf-stem>.formulas.txt --out <out>/pdf
+python -m scripts.audit_formula_markdown --out <out>/md [banking-regulations-graph/sources/<regulation> ...]
 ```
 
 - `audit_formula_markdown.py` checks the articles and concept notes as text: rendering problems (R1 to R4 and R6 to R8, including a pdflatex compile of every unique formula; the verifier reports an odd `$` count and a `|` inside math in article table rows), lost or doubled formulas (L1 for concept notes; the verifier reports doubled marks and brackets at inline math, lost definition symbols, empty brackets and a repeated `$$` block in articles), math left as plain text (P1 to P4), wrong LaTeX (X1 to X6), and concept formulas missing from the articles (K1). Its docstring lists every code.
-- `audit_formula_detection.py` runs the extractor in memory and reports what the article text cannot show: plain-text sub/superscripts with the reason (D1), dropped images (D2), formulas cropped twice (D3), tables with flattened scripts (D4), unreviewed text-formula drafts (D5), and a self-check (D6). If D6 is not empty, the script no longer numbers regions like `page_rows()`, so fix `regions()` before you trust D2 or D3.
+- `audit_formula_detection.py` runs the extractor in memory and reports what the article text cannot show: plain-text sub/superscripts with the reason (D1), dropped images (D2), formulas cropped twice (D3), tables with flattened scripts (D4) and unreviewed text-formula drafts (D5).
 - Also run the two checks from CLAUDE.md, and read the extractor's summary (stale ids, formulas without LaTeX) from a `--dry-run`. The two audit scripts leave out what those already report, so read the outputs together.
 
 If the pdflatex run says it stopped before the end, R8 is not reliable. Read `<out>/md/tex/all.log` (a missing package such as `cancel` is the usual cause), then rerun.
@@ -59,7 +59,7 @@ Go through `<out>/md/scan.txt` and `<out>/pdf/detection.txt` code by code.
 
 Read `references/failure-modes.md`: it maps the symptoms seen so far to the function or file that produced them. For each group:
 
-- Read the function in `extract_regulation_articles.py` and confirm the mechanism on the actual case. Name the function, not a line number.
+- Read the function in its `lib/` module (`references/failure-modes.md` names it) and confirm the mechanism on the actual case. Name the function, not a line number.
 - Decide where the fix belongs: the extractor, the formulas file (a wrong or never reviewed value), `verify_regulation_output.py` (a check that would have caught it), or a concept note (create-concepts).
 - For a new cause, add a row to `references/failure-modes.md` after the user has seen the report.
 

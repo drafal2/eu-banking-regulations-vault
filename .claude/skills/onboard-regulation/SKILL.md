@@ -40,7 +40,7 @@ The work is done by the scripts in `scripts/` at the repo root (all have `--help
 
 ```bash
 S=<scratchpad>
-python scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulations-graph/sources/<folder> \
+python -m scripts.extract_regulation_articles raw-files/<pdf> banking-regulations-graph/sources/<folder> \
   --regulation "<full name>" --short <SHORT> \
   --formulas formulas/<pdf-stem>.formulas.txt \
   --crops-dir "$S/crops" --dry-run
@@ -51,7 +51,7 @@ python scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulation
 - `N formulas without LaTeX`: ids to transcribe in step 3.
 - the stale-id warning (should not appear on a first run).
 
-If the structure looks wrong, look at the PDF spans before changing anything (PyMuPDF `page.get_text("dict")`: font, size, flags, bbox). Heading detection is in `heading_kind()` and the regexes at the top of the script.
+If the structure looks wrong, look at the PDF spans before changing anything (PyMuPDF `page.get_text("dict")`: font, size, flags, bbox). Heading detection is in `heading_kind()` and the regexes at the top of `lib/extraction.py`.
 
 ## Step 3: Formulas into LaTeX
 
@@ -76,7 +76,7 @@ md:point (a) of paragraph 1, $SF_{k,l}^{Credit}$ shall be mapped to one of the
 ### 3a. Formulas in math fonts and images
 
 ```bash
-python scripts/make_formula_sheets.py "$S/crops" "$S/sheets" --formulas formulas/<pdf-stem>.formulas.txt
+python -m scripts.make_formula_sheets "$S/crops" "$S/sheets" --formulas formulas/<pdf-stem>.formulas.txt
 ```
 
 Read the sheets (8 crops each) and transcribe every id faithfully:
@@ -92,7 +92,7 @@ Append the entries to the formulas file (Write/Edit tool). Rerun the dry run unt
 These are detected automatically (italic or subscripted equations, "symbol = definition" lines, symbols with sub/superscripts in sentences). The script drafts their LaTeX; store the drafts in the file so they can be corrected:
 
 ```bash
-python scripts/extract_regulation_articles.py ... --formulas formulas/<pdf-stem>.formulas.txt \
+python -m scripts.extract_regulation_articles ... --formulas formulas/<pdf-stem>.formulas.txt \
   --draft-text-formulas --crops-dir "$S/crops" --dry-run
 ```
 
@@ -100,7 +100,7 @@ Each draft is written with a `# row: <plain text of its row>` line directly unde
 
 Review the drafts, most error-prone first:
 1. **All display drafts** against their crops:
-   `python scripts/make_formula_sheets.py "$S/crops" "$S/review" --formulas F --all --match text --kind display --list --max-per-sheet 14`
+   `python -m scripts.make_formula_sheets "$S/crops" "$S/review" --formulas F --all --match text --kind display --list --max-per-sheet 14`
 2. **Definition symbols** as text: list the distinct `md:$...$ = ` left sides and look for odd ones (`$)$`, missing stars `E *` instead of `E^{*}`, words glued together).
 3. **Inline sentences**: read the `md:` drafts as text, then check a random sample of about 20 against crops with `--match` on their ids.
 4. Correct entries in the file. Keep a small script (written with Write) that applies your corrections **matched by the draft content, not by id**, so they survive if you later have to re-draft.
@@ -110,9 +110,9 @@ If a review shows a systematic problem, fix the code first, then remove the `p*-
 ## Step 4: Extract and verify
 
 ```bash
-python scripts/extract_regulation_articles.py raw-files/<pdf> "$S/out" \
+python -m scripts.extract_regulation_articles raw-files/<pdf> "$S/out" \
   --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt
-python scripts/verify_regulation_output.py "$S/out"
+python -m scripts.verify_regulation_output "$S/out"
 ```
 
 The verifier must report **0 errors**. Then judge the warnings:
@@ -132,8 +132,8 @@ Then read a handful of articles end to end against the PDF: the first article, o
 3. Check the copy: `diff -rq "$S/out" banking-regulations-graph/sources/<folder>` should only list `index.md` as extra.
 4. Rebuild the indexes and the formula review page:
    ```bash
-   python scripts/build_sources_index.py
-   python scripts/extract_regulation_articles.py raw-files/<pdf> banking-regulations-graph/sources/<folder> \
+   python -m scripts.build_sources_index
+   python -m scripts.extract_regulation_articles raw-files/<pdf> banking-regulations-graph/sources/<folder> \
      --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt \
      --review formula-reviews/<pdf-stem>.formulas-review.md --dry-run
    ```
