@@ -3,8 +3,7 @@ r"""Math in markdown text: inline and display spans, ``$`` balance, braces.
 How the checks of the vault find math in a note: inline math between single
 ``$`` signs on one line, display blocks between ``$$`` signs, and whether the
 ``$`` signs and the braces of a formula are balanced. An escaped ``\$`` is
-never a math delimiter. Standard library only. The rules for everything in
-``lib/`` are in the docstring of ``lib/__init__.py``.
+never a math delimiter.
 """
 
 from __future__ import annotations

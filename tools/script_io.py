@@ -5,9 +5,6 @@
   ``Edit`` and ``Write`` hook of ``.claude/settings.json``.
 * ``terminal_report`` and ``hook_report``: the results of the quality checks, as
   text for a person in a terminal and for Claude.
-
-Standard library only. The rules for everything in ``tools/`` are in the docstring of
-``tools/__init__.py``.
 """
 
 from __future__ import annotations

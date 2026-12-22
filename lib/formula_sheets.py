@@ -2,8 +2,7 @@
 
 Selects the crops to transcribe or review, stacks several of them vertically
 on a sheet, each under a label with its formula id, and saves the sheets as
-PNG files. Needs Pillow. The rules for everything in ``lib/`` are in the
-docstring of ``lib/__init__.py``.
+PNG files.
 """
 
 from __future__ import annotations

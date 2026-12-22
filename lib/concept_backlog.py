@@ -2,8 +2,7 @@
 
 Finds the definitions articles, pulls out every defined term, counts the
 articles that mention it, checks which concept note covers it, and builds the
-text of ``concept-backlog.md``. Standard library only. The rules for
-everything in ``lib/`` are in the docstring of ``lib/__init__.py``.
+text of ``concept-backlog.md``.
 """
 
 from __future__ import annotations

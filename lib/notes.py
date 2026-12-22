@@ -1,8 +1,7 @@
 """Frontmatter, links, sections and file-name forms of the notes of the vault.
 
 How a note's frontmatter is parsed, how links are found in a note, how a term
-becomes a file name. Standard library only. The rules for everything in
-``lib/`` are in the docstring of ``lib/__init__.py``.
+becomes a file name.
 """
 
 from __future__ import annotations

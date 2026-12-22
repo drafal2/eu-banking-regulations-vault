@@ -2,8 +2,7 @@
 
 Writes ``sources/<regulation>/index.md`` (the articles of one regulation grouped by
 part, title, chapter, section and sub-section) and ``sources/index.md`` (one table
-row per regulation). Standard library only. The rules for everything in ``lib/``
-are in the docstring of ``lib/__init__.py``.
+row per regulation).
 """
 
 from __future__ import annotations

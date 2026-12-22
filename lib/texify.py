@@ -2,8 +2,7 @@
 
 Turns spans of ordinary text into LaTeX or markdown with inline math: sub- and
 superscripts, "symbol = definition" lines, standalone equations, math signs
-inside prose, and table cells with scripts. Needs PyMuPDF. The rules for
-everything in ``lib/`` are in the docstring of ``lib/__init__.py``.
+inside prose, and table cells with scripts.
 """
 
 from __future__ import annotations

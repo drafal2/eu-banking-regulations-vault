@@ -3,8 +3,7 @@
 READ-ONLY. Runs the extraction in memory with an observer that records what the
 extractor decided, and reports the findings D1 to D5 (sub/superscripts left as
 plain text, dropped images, overlapping regions, tables with scripts, unreviewed
-drafts). Needs PyMuPDF. The rules for everything in ``lib/`` are in the docstring
-of ``lib/__init__.py``.
+drafts).
 """
 
 from __future__ import annotations

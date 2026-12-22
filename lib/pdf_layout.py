@@ -2,8 +2,7 @@
 
 Reads the lines and spans of a page, tells math fonts from ordinary text,
 splits a row into normal, subscript and superscript parts, finds the formula
-regions and gives every formula and symbol region its id. Needs PyMuPDF. The
-rules for everything in ``lib/`` are in the docstring of ``lib/__init__.py``.
+regions and gives every formula and symbol region its id.
 """
 
 from __future__ import annotations
