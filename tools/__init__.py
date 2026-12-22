@@ -48,9 +48,9 @@ Scripts
 * ``check_code_quality``: the quality checks on files or folders, for the terminal,
   the pre-commit hook and CI. ``--fix`` applies the automatic fixes first,
   ``--select`` runs only some checks.
-* ``claude_hook``: the quality checks on the file of a Claude Code ``Edit`` or
-  ``Write``, with exit code 2 and the failures on stderr. ``--fix`` leaves unused
-  imports in place and reports them.
+* ``claude_hook``: the custom rules and ``ruff format`` on the file of a Claude Code
+  ``Edit`` or ``Write``, with exit code 2 and the failures on stderr. It leaves out the
+  lint rules, which are for a finished change.
 
 Adding a custom rule
 ~~~~~~~~~~~~~~~~~~~~
@@ -67,7 +67,7 @@ Adding a custom rule
 Adding a quality check
 ~~~~~~~~~~~~~~~~~~~~~~
 Write a subclass of ``QualityCheck`` in ``quality_checks.py`` and add an instance
-to ``QUALITY_CHECKS`` where its fixes belong in the order, and to the checks in
-``main()`` of ``claude_hook``. Its name becomes a value of ``--select``. Add its tests
-to ``tests/tools/test_quality_checks.py``.
+to ``QUALITY_CHECKS`` where its fixes belong in the order. Its name becomes a value
+of ``--select``. If it should also run after every edit of Claude, add its name to
+``main()`` of ``claude_hook``. Add its tests to ``tests/tools/test_quality_checks.py``.
 """

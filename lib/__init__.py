@@ -47,12 +47,10 @@ Rules
    ``[tool.ruff]`` of ``pyproject.toml``): single quotes; for two or more
    parameters (a first ``self`` or ``cls`` not counted), one parameter per line,
    with a comma after the last one; type annotations on every parameter and
-   return value; a Google style docstring on every function except nested ones,
-   with no blank line after it, with a ``Returns:`` section when the function
-   returns a value and a ``Raises:`` section for every exception it raises.
-   ``Args:`` follows the Google Python style guide (3.8.3): it may be left out
-   when the name and the signature say enough about every parameter, else it
-   lists all of them. Ruff cannot judge that, so this part is on you. The
+   return value; docstrings as in the Google Python style guide (3.8), with no
+   blank line after them. One line is enough when the name and the signature say
+   the rest. Else the docstring has the sections ``Args:``, ``Returns:`` and
+   ``Raises:`` that apply. Ruff cannot judge when one line is enough: the
    ``review-code-quality`` skill says how to decide.
 
 Verifying a change

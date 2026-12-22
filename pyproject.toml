@@ -62,6 +62,9 @@ external = ["CUST"]   # the rule codes of tools/custom_rules.py, allowed in `# n
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
+[tool.ruff.lint.pydoclint]
+ignore-one-line-docstrings = true # one line may be enough: Google Python style guide, 3.8.3
+
 [tool.ruff.lint.pycodestyle]
 max-doc-length = 88   # docstrings and comment lines: the same 88 characters as code
 

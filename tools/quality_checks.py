@@ -283,21 +283,9 @@ class RuffFormatCheck(QualityCheck):
 
 
 class RuffLintCheck(QualityCheck):
-    """Ruff's linter: the lint rules of ``[tool.ruff.lint]``.
-
-    Attributes:
-        unfixable: Codes of the lint rules that are reported but never fixed.
-    """
+    """Ruff's linter: the lint rules of ``[tool.ruff.lint]``."""
 
     name = 'ruff-check'
-
-    def __init__(self, unfixable: tuple[str, ...] = ()) -> None:
-        """Keep the rules that are not fixed.
-
-        Args:
-            unfixable: Codes of the lint rules that are reported but never fixed.
-        """
-        self.unfixable = unfixable
 
     def check(
         self,
@@ -325,17 +313,13 @@ class RuffLintCheck(QualityCheck):
         files: list[Path],
         root: Path,
     ) -> None:
-        """Apply Ruff's safe fixes, except those of the ``unfixable`` rules.
+        """Apply Ruff's safe fixes.
 
         Args:
             files: Checked files.
             root: The repo root.
         """
-        keep = [f'--extend-unfixable={code}' for code in self.unfixable]
-        run_ruff(
-            ['check', '--fix', '--quiet', *keep, *relative_names(files, root)],
-            root,
-        )
+        run_ruff(['check', '--fix', '--quiet', *relative_names(files, root)], root)
 
 
 QUALITY_CHECKS: tuple[QualityCheck, ...] = (  # the checks that run, in fix order
@@ -351,7 +335,6 @@ def run_checks(
     root: Path,
     fix: bool = False,
     select: list[str] | None = None,
-    checks: tuple[QualityCheck, ...] = QUALITY_CHECKS,
 ) -> list[CheckResult]:
     """Run the quality checks on the checked files of ``paths``.
 
@@ -362,19 +345,20 @@ def run_checks(
         paths: Files and folders to check. A folder is searched recursively.
         root: The repo root.
         fix: First apply the automatic fixes of the checks, in the order of
-            ``checks``.
+            ``QUALITY_CHECKS``.
         select: Names of the checks to run, from ``CHECK_NAMES``. None runs them all.
-        checks: The checks that ``select`` picks from.
 
     Returns:
-        One result per check that ran, in the order of ``checks``. Empty when
+        One result per check that ran, in the order of ``QUALITY_CHECKS``. Empty when
         ``paths`` hold no checked file.
     """
     files = checked_files(paths, root)
     if not files:  # Ruff given no file would check the whole repo
         return []
-    selected = [check for check in checks if select is None or check.name in select]
+    checks = [
+        check for check in QUALITY_CHECKS if select is None or check.name in select
+    ]
     if fix:
-        for check in selected:
+        for check in checks:
             check.fix(files, root)
-    return [check.check(files, root) for check in selected]
+    return [check.check(files, root) for check in checks]

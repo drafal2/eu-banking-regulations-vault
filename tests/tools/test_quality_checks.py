@@ -10,8 +10,6 @@ from tools.quality_checks import (
     CHECK_NAMES,
     QUALITY_CHECKS,
     CustomRulesCheck,
-    RuffFormatCheck,
-    RuffLintCheck,
     checked_files,
     run_checks,
 )
@@ -90,21 +88,6 @@ def test_run_checks_fix_formats_what_a_lint_fix_leaves(repo: Path) -> None:
     results = run_checks([repo], repo, fix=True)
     assert all(result.ok for result in results)
     assert module.read_text(encoding='utf-8') == f'"""Doc."""\n\n\n{VERTICAL}'
-
-
-def test_an_unfixable_lint_rule_is_reported_and_not_fixed(repo: Path) -> None:
-    module = repo / 'package' / 'module.py'
-    module.write_text(UNUSED_IMPORT, encoding='utf-8')
-    checks = (
-        CustomRulesCheck(),
-        RuffLintCheck(unfixable=('F401',)),
-        RuffFormatCheck(),
-    )
-    results = run_checks([repo], repo, fix=True, checks=checks)
-    assert [result.name for result in results if not result.ok] == ['ruff-check']
-    assert 'F401' in results[1].output
-    fixed = module.read_text(encoding='utf-8')
-    assert fixed == f'"""Doc."""\n\nimport json\n\n\n{VERTICAL}'
 
 
 def test_run_checks_select_runs_only_the_named_checks(repo: Path) -> None:
