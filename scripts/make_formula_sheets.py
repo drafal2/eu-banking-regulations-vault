@@ -14,11 +14,11 @@ names, so the sheets can be compared with the file.
 
 Usage
 -----
-python -m scripts.make_formula_sheets CROPS SHEETS --formulas F.txt
-python -m scripts.make_formula_sheets CROPS SHEETS --formulas F.txt
+.venv/Scripts/python -m scripts.make_formula_sheets CROPS SHEETS --formulas F.txt
+.venv/Scripts/python -m scripts.make_formula_sheets CROPS SHEETS --formulas F.txt
     [--all] [--match text] [--kind display] [--list]
 
-Requires Pillow (``pip install pillow``).
+Requires Pillow (``.venv/Scripts/python -m pip install --group run``).
 """
 
 # --- What this script does, in plain words -------------------------------

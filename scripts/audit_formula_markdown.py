@@ -46,7 +46,7 @@ OTHER
 
 Usage
 -----
-python -m scripts.audit_formula_markdown --out <scratch-dir>
+.venv/Scripts/python -m scripts.audit_formula_markdown --out <scratch-dir>
     [sources/<regulation> ...] [--no-concepts] [--no-latex]
 
 Without folders it scans every regulation in ``sources/``. Exit code 0 always:

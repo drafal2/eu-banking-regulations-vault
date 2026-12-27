@@ -10,8 +10,8 @@ Both files are generated: do not edit them by hand, rerun this script after
 
 Usage
 -----
-python -m scripts.build_sources_index            # all regulations
-python -m scripts.build_sources_index --only capital-requirements-regulation
+.venv/Scripts/python -m scripts.build_sources_index            # all regulations
+.venv/Scripts/python -m scripts.build_sources_index --only <regulation-folder>
 
 The sources folder defaults to the vault's (``SOURCES_DIR`` in lib/vault.py);
 pass a path as the first argument to index another folder.

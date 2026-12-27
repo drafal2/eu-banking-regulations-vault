@@ -23,10 +23,10 @@ The git pre-commit hook (``.githooks/pre-commit``) and every pull request
 
 Usage
 -----
-python -m tools.scripts.check_code_quality                           # the whole repo
-python -m tools.scripts.check_code_quality lib/concept_coverage.py   # files or folders
-python -m tools.scripts.check_code_quality --fix lib/concept_coverage.py
-python -m tools.scripts.check_code_quality --select custom-rules lib
+.venv/Scripts/python -m tools.scripts.check_code_quality       # the whole repo
+.venv/Scripts/python -m tools.scripts.check_code_quality lib   # files or folders
+.venv/Scripts/python -m tools.scripts.check_code_quality --fix lib/concept_coverage.py
+.venv/Scripts/python -m tools.scripts.check_code_quality --select custom-rules lib
 """
 
 from __future__ import annotations

@@ -7,13 +7,13 @@ paths:
 
 `tools/` checks the repo's Python code quality, while `lib/` and `scripts/` work on the knowledge in the vault. Everything that `.githooks/`, `.claude/settings.json` and `.github/workflows/` run is here; those places only hold the trigger.
 
-`tools/` holds every function, class and constant. `tools/scripts/` holds runnable scripts only: a docstring (usage), imports, `main()` and `if __name__ == '__main__': raise SystemExit(main())`.
+`tools/` holds every function, class and constant. `tools/scripts/` and `tools/claude_hooks/` (the scripts that the Claude Code hooks run) hold runnable scripts only: a docstring (usage), imports, `main()` and `if __name__ == '__main__': raise SystemExit(main())`.
 
 ## Rules
 
 - `tools/` is self-contained: it never imports from `lib` or `scripts`, and they never import from `tools`. A broken `lib` then cannot stop the checks from running.
-- Run the scripts from the repo root with `python -m tools.scripts.<name>`.
-- A change to a module comes with its tests: `python -m pytest tests/tools`.
+- Run the scripts from the repo root with `.venv/Scripts/python -m tools.scripts.<name>`.
+- A change to a module comes with its tests: `.venv/Scripts/python -m pytest tests/tools`.
 
 ## Adding a custom rule
 
@@ -24,5 +24,5 @@ paths:
 ## Adding a quality check
 
 1. Write a subclass of `QualityCheck` in `quality_checks.py` and add an instance to `QUALITY_CHECKS` where its fixes belong in the order. Its name becomes a value of `--select`.
-2. If it should also run after every edit of Claude, add its name to `main()` of `claude_hook`.
+2. If it should also run after every edit of Claude, add its name to `main()` of `tools/claude_hooks/check_edited_file.py`.
 3. Add its tests to `tests/tools/test_quality_checks.py`.

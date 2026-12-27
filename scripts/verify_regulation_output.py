@@ -33,7 +33,7 @@ WARNINGS (to look at, may be legitimate)
 
 Usage
 -----
-python -m scripts.verify_regulation_output \
+.venv/Scripts/python -m scripts.verify_regulation_output \
     banking-regulations-graph/sources/<regulation-folder>
 """
 
