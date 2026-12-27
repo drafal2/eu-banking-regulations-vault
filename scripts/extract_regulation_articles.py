@@ -44,12 +44,12 @@ The script relies on the layout of EUR-Lex consolidated texts:
 
 Usage
 -----
-python -m scripts.extract_regulation_articles PDF OUTDIR \
+.venv/Scripts/python -m scripts.extract_regulation_articles PDF OUTDIR \
     --regulation "Regulation (EU) No 575/2013" --short CRR
     [--formulas FILE] [--crops-dir DIR] [--draft-text-formulas] [--review PATH]
     [--dry-run]
 
-Requires PyMuPDF (``pip install pymupdf``).
+Requires PyMuPDF (``.venv/Scripts/python -m pip install --group run``).
 """
 
 from __future__ import annotations

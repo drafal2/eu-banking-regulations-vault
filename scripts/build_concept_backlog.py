@@ -23,8 +23,8 @@ The file is generated: do not edit it by hand, rerun the script.
 
 Usage
 -----
-python -m scripts.build_concept_backlog
-python -m scripts.build_concept_backlog --top 50   # also print the top 50
+.venv/Scripts/python -m scripts.build_concept_backlog
+.venv/Scripts/python -m scripts.build_concept_backlog --top 50   # also print the top 50
 """
 
 # --- What this script does, in plain words -------------------------------

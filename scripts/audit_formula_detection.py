@@ -26,8 +26,8 @@ its own summary, and ``verify_regulation_output.py`` fails on the second.
 
 Usage
 -----
-python -m scripts.audit_formula_detection PDF --formulas FORMULAS --out <scratch-dir>
-    [--crops] [--show 592:520-600 ...]
+.venv/Scripts/python -m scripts.audit_formula_detection PDF --formulas FORMULAS
+    --out <scratch-dir> [--crops] [--show 592:520-600 ...]
 
   --crops   also save the extractor's crop of every id to <out>/crops/<id>.png
   --show    save a strip of a page (page:y0-y1 in PDF points) with every

@@ -15,14 +15,14 @@ Use the files the user names, else the Python files changed on the branch. `git 
 
 ```
 git diff --name-only --diff-filter=ACMR master -- "*.py"
-python -m tools.scripts.check_code_quality --fix <files>
+.venv/Scripts/python -m tools.scripts.check_code_quality --fix <files>
 ```
 
 Without paths it takes the whole repo. Pass only the files of the task: someone else may be editing others in the same checkout. The hooks and CI check whole files, so old errors of a changed file are part of the job.
 
 ## Step 2: Decide what to change
 
-`custom-rules` and `ruff-format` errors are gone after `--fix`. These are the `ruff-check` errors that are left, and what to think about. `python -m ruff rule <code>` explains any other code.
+`custom-rules` and `ruff-format` errors are gone after `--fix`. These are the `ruff-check` errors that are left, and what to think about. `.venv/Scripts/python -m ruff rule <code>` explains any other code.
 
 | Reported | Decide |
 |---|---|
@@ -79,7 +79,7 @@ No check reads the content. Compare each docstring you wrote or changed with the
 ## Step 5: Verify
 
 ```
-python -m tools.scripts.check_code_quality <files>
+.venv/Scripts/python -m tools.scripts.check_code_quality <files>
 ```
 
 If you changed more than docstrings, comments and annotations, also run the checks in `CLAUDE.md` and, for `lib/` and `scripts/`, the commands of "Verifying a change" in `.claude/rules/vault-code.md`, and compare the output of the affected scripts with the output from before your change.

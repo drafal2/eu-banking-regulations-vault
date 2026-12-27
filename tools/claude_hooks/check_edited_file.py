@@ -1,4 +1,4 @@
-"""Check the Python file that Claude just edited. The Claude Code hook of the repo.
+"""Check the Python file that Claude just edited. The Claude Code hook for edits.
 
 ``.claude/settings.json`` runs it after every ``Edit`` and ``Write``. It reads the hook
 JSON from stdin and, when the edited file is a checked file of the repo, runs the
@@ -14,7 +14,7 @@ Claude; else 0.
 
 Usage
 -----
-python -m tools.scripts.claude_hook --fix < hook.json
+.venv/Scripts/python -m tools.claude_hooks.check_edited_file --fix < hook.json
 """
 
 from __future__ import annotations

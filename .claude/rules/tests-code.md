@@ -13,4 +13,4 @@ paths:
 - A test writes files only under pytest's `tmp_path`, never in the repo.
 - Shared fixtures go in `tests/conftest.py`.
 
-`python -m pytest tests/<package>` runs the tests of one package, and `--cov` adds the coverage report.
+`.venv/Scripts/python -m pytest tests/<package>` runs the tests of one package, and `--cov` adds the coverage report.

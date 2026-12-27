@@ -12,9 +12,10 @@ nine to eleven). ``--all`` includes them.
 
 Usage
 -----
-python -m scripts.concept_coverage                      # per title
-python -m scripts.concept_coverage --level chapter
-python -m scripts.concept_coverage --filter "PART THREE/TITLE IV" --uncited
+.venv/Scripts/python -m scripts.concept_coverage                      # per title
+.venv/Scripts/python -m scripts.concept_coverage --level chapter
+.venv/Scripts/python -m scripts.concept_coverage --uncited
+    --filter "PART THREE/TITLE IV"
 """
 
 # --- What this script does, in plain words -------------------------------

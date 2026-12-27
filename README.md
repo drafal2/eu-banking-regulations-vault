@@ -1,11 +1,11 @@
 # EU banking regulations vault
 
-A knowledge vault of European Union banking regulations. The Obsidian vault is the `banking-regulations-graph/` folder. The instructions for agents are in `CLAUDE.md`.
+A knowledge vault of European Union banking regulations. The Obsidian vault is the `banking-regulations-graph/` folder.
 
 ## Setup
 
 Once per clone and machine:
 
 - `git config core.hooksPath .githooks`, so git runs the hooks of `.githooks/`.
-- `python -m pip install --group dev` (pip 25.1 or newer), for Ruff, pytest and the libraries.
-- On Windows, Python in UTF-8 mode for your own terminal runs: `[Environment]::SetEnvironmentVariable('PYTHONUTF8','1','User')` in PowerShell, then open a new terminal. Without it, Python prints with the locale's code page (cp1250 on Polish Windows) and crashes on a character outside it when the output is piped. Claude Code, the pre-commit hook and CI set `PYTHONUTF8=1` themselves, so no code of the repo reconfigures `sys.stdout`.
+- `python -m venv --upgrade-deps .venv` with Python 3.11, for a virtual environment in the repo root. `--upgrade-deps` installs the newest pip: the next step needs pip 25.1 or newer, and Python 3.11 can come with an older one.
+- `.venv\Scripts\python -m pip install --group dev` (on Linux and macOS `.venv/bin/python`), for Ruff, pytest and the libraries.

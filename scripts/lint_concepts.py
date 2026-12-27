@@ -22,8 +22,8 @@ Warnings (do not fail the run)
 
 Usage
 -----
-python -m scripts.lint_concepts
-python -m scripts.lint_concepts --concepts <folder>   # e.g. a test folder
+.venv/Scripts/python -m scripts.lint_concepts
+.venv/Scripts/python -m scripts.lint_concepts --concepts <folder>  # e.g. a test folder
 """
 
 # --- What this script does, in plain words -------------------------------
