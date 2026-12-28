@@ -1,11 +1,19 @@
 # EU banking regulations vault
 
-A knowledge base of European Union banking regulations, kept as plain markdown and linked into a graph that you can browse in [Obsidian](https://obsidian.md).
-
-Regulation PDFs from EUR-Lex are split into one markdown file per article, with the formulas written in LaTeX. Concept notes are written on top of the articles: each one explains a single concept and links to the articles it comes from.
+This repo gives an AI agent the tools to bring European Union banking regulations into a knowledge vault, check its own work, and reason about the concepts in the regulatory text. The result is plain markdown, linked into a graph that you can browse in [Obsidian](https://obsidian.md).
 
 - To read the regulations and the concept notes, see [Read the vault in Obsidian](#read-the-vault-in-obsidian). You need no Python and no programming.
 - To work on the code, see [Work on the code](#work-on-the-code).
+
+## The idea
+
+An agent that copies a long legal text by itself can skip or change parts of it without anyone noticing. Here the work is split between scripts and the agent:
+
+1. **Scripts onboard the regulation.** They split a PDF from EUR-Lex into one markdown file per article. The step is deterministic: the same PDF and the same formulas file always give the same articles. The agent adds what a script cannot read, the LaTeX of the formulas, and it is stored in a file of its own.
+2. **The agent assesses the result.** Scripts check the articles and look for lost or broken formulas, and the agent compares samples with the PDF. When it finds an error, it corrects the script or the formulas file and runs the extraction again. It never edits the articles by hand.
+3. **The agent reasons about the concepts.** It writes concept notes on top of the articles. Each note explains one concept, links to related ones and names the articles it comes from, so every note can be checked against the regulation.
+
+The agent is [Claude Code](https://claude.com/claude-code). The skills in `.claude/skills/` tell it how to do each step.
 
 ## Regulations in the vault
 
