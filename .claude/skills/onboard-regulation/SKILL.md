@@ -137,6 +137,7 @@ Then read a handful of articles end to end against the PDF: the first article, o
      --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt \
      --review formula-reviews/<pdf-stem>.formulas-review.md --dry-run
    ```
+5. Update the "Regulations in the vault" table of `README.md`, which is written by hand. A new regulation gets a row that links to its `index.md`, with "None yet" under "Concept notes so far". A re-extraction updates the consolidated version.
 
 ## Step 6: Log and report
 
