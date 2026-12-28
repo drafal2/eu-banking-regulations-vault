@@ -30,8 +30,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from lib.concept_coverage import coverage
-from lib.vault import HEADING_LEVELS, VAULT_ROOT
+from vault_lib.concept_coverage import coverage
+from vault_lib.vault import HEADING_LEVELS, VAULT_ROOT
 
 
 def main(argv: list[str] | None = None) -> int:

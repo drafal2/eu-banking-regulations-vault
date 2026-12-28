@@ -34,7 +34,7 @@ def repo(
         ('ruff check .', 'ruff'),
         ('/c/Python311/python.exe x.py', '/c/Python311/python.exe'),
         ('/usr/bin/python3 x.py', '/usr/bin/python3'),
-        ('cd lib && python x.py', 'python'),
+        ('cd vault_lib && python x.py', 'python'),
         ('git status\npython x.py', 'python'),
         ('cat a.json | python -m json.tool', 'python'),
         ('git ls-files -z | xargs -0 -n 1 python x.py', 'python'),
@@ -80,7 +80,7 @@ def test_other_bash_commands_are_allowed(command: str) -> None:
 @pytest.mark.parametrize(
     ('command', 'program'),
     [
-        ('Set-Location lib; python x.py', 'python'),
+        ('Set-Location vault_lib; python x.py', 'python'),
         ('& "C:\\Python311\\python.exe" x.py', 'C:\\Python311\\python.exe'),
         ('$out = py -3 x.py', 'py'),
         ('ls | ForEach-Object { python $_ }', 'python'),

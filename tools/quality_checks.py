@@ -46,7 +46,7 @@ def run_ruff(
     """Run Ruff from ``root``, so that it reads the repo's ``pyproject.toml``.
 
     Args:
-        arguments: Arguments after ``ruff``, for example ``['check', 'lib']``.
+        arguments: Arguments after ``ruff``, for example ``['check', 'vault_lib']``.
         root: The repo root.
 
     Returns:

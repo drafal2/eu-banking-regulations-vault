@@ -58,8 +58,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from lib.markdown_audit import compile_latex, scan_markdown, write_report
-from lib.vault import REPO_ROOT, SOURCES_DIR
+from vault_lib.markdown_audit import compile_latex, scan_markdown, write_report
+from vault_lib.vault import REPO_ROOT, SOURCES_DIR
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -71,11 +71,11 @@ max-doc-length = 88   # docstrings and comment lines: the same 88 characters as 
 # Settings for pytest, the test runner, and coverage, which pytest-cov runs.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]                    # the repo root, so `import tools` and `import lib` work
+pythonpath = ["."]                    # the repo root, so `import tools` and `import vault_lib` work
 addopts = ["--import-mode=importlib"] # test files of the same name in two folders do not clash
 
 [tool.coverage.run]
-source = ["tools", "lib"]
+source = ["tools", "vault_lib"]
 
 [tool.coverage.report]
 show_missing = true

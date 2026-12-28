@@ -1,20 +1,20 @@
 ---
 paths:
-  - "lib/**/*.py"
+  - "vault_lib/**/*.py"
   - "scripts/**/*.py"
 ---
 
-# Vault code: `lib/` and `scripts/`
+# Vault code: `vault_lib/` and `scripts/`
 
-`lib/` holds every function, class and constant, in modules grouped by topic.
-`scripts/` holds runnable scripts only. A script is its docstring (usage), its imports, `main()` and `if __name__ == "__main__": main()`. `main()` parses the arguments, calls `lib`, prints the result and sets the exit code. A script has no other function, class or module-level name.
+`vault_lib/` holds every function, class and constant, in modules grouped by topic.
+`scripts/` holds runnable scripts only. A script is its docstring (usage), its imports, `main()` and `if __name__ == "__main__": main()`. `main()` parses the arguments, calls `vault_lib`, prints the result and sets the exit code. A script has no other function, class or module-level name.
 
 ## Rules
 
-- Logic goes in `lib` even when only one script uses it.
+- Logic goes in `vault_lib` even when only one script uses it.
 - Run scripts from the repo root with `.venv/Scripts/python -m scripts.<name>`.
-- Scripts import from `lib` only, never from another script. `lib` never imports from `scripts`. Neither imports from `tools`. Imports inside `lib` are absolute: `from lib.vault import ...`.
-- Before writing a helper, grep `lib/` for one that does the same. Do not copy code between modules.
+- Scripts import from `vault_lib` only, never from another script. `vault_lib` never imports from `scripts`. Neither imports from `tools`. Imports inside `vault_lib` are absolute: `from vault_lib.vault import ...`.
+- Before writing a helper, grep `vault_lib/` for one that does the same. Do not copy code between modules.
 - A name used outside its module is public: no leading underscore.
 - Before you edit a public name, grep the repo for its users, and update every caller.
 

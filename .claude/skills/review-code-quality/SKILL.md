@@ -47,7 +47,7 @@ Fix the cause. A `# noqa` other than the one above, or a change of the rules in 
 The check accepts every one-line docstring, because it cannot tell whether one line is enough. List them, and read each one in your files next to its function:
 
 ```
-git grep --untracked -nE "^ +r?\"\"\".*\"\"\"$" -- lib scripts tools
+git grep --untracked -nE "^ +r?\"\"\".*\"\"\"$" -- vault_lib scripts tools
 ```
 
 One line is enough when the reader can call the function from its name, signature and that line. Extend it to the full format when any of these is true:
@@ -82,7 +82,7 @@ No check reads the content. Compare each docstring you wrote or changed with the
 .venv/Scripts/python -m tools.scripts.check_code_quality <files>
 ```
 
-If you changed more than docstrings, comments and annotations, also run the checks in `CLAUDE.md` and, for `lib/` and `scripts/`, the commands of "Verifying a change" in `.claude/rules/vault-code.md`, and compare the output of the affected scripts with the output from before your change.
+If you changed more than docstrings, comments and annotations, also run the checks in `CLAUDE.md` and, for `vault_lib/` and `scripts/`, the commands of "Verifying a change" in `.claude/rules/vault-code.md`, and compare the output of the affected scripts with the output from before your change.
 
 ## Step 6: Report
 

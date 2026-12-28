@@ -6,7 +6,7 @@
 # pre-commit hook does, because older files do not pass yet. Once every file passes
 # (python -m tools.scripts.check_code_quality --fix, then the fixes by hand), the step
 # can check the whole repo instead: python -m tools.scripts.check_code_quality
-# The tests always run in full, with the coverage of tools and lib.
+# The tests always run in full, with the coverage of tools and vault_lib.
 
 name: Code checks
 

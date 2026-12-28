@@ -5,13 +5,13 @@ paths:
 
 # Code checks: `tools/`
 
-`tools/` checks the repo's Python code quality, while `lib/` and `scripts/` work on the knowledge in the vault. Everything that `.githooks/`, `.claude/settings.json` and `.github/workflows/` run is here; those places only hold the trigger.
+`tools/` checks the repo's Python code quality, while `vault_lib/` and `scripts/` work on the knowledge in the vault. Everything that `.githooks/`, `.claude/settings.json` and `.github/workflows/` run is here; those places only hold the trigger.
 
 `tools/` holds every function, class and constant. `tools/scripts/` and `tools/claude_hooks/` (the scripts that the Claude Code hooks run) hold runnable scripts only: a docstring (usage), imports, `main()` and `if __name__ == '__main__': raise SystemExit(main())`.
 
 ## Rules
 
-- `tools/` is self-contained: it never imports from `lib` or `scripts`, and they never import from `tools`. A broken `lib` then cannot stop the checks from running.
+- `tools/` is self-contained: it never imports from `vault_lib` or `scripts`, and they never import from `tools`. A broken `vault_lib` then cannot stop the checks from running.
 - Run the scripts from the repo root with `.venv/Scripts/python -m tools.scripts.<name>`.
 - A change to a module comes with its tests: `.venv/Scripts/python -m pytest tests/tools`.
 

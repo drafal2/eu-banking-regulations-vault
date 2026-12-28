@@ -18,8 +18,8 @@ def test_repo_root_holds_the_pyproject() -> None:
 
 
 def test_hook_file_returns_a_python_file_of_the_repo(tmp_path: Path) -> None:
-    payload = {'tool_input': {'file_path': str(tmp_path / 'lib' / 'x.py')}}
-    assert hook_file(payload, tmp_path) == (tmp_path / 'lib' / 'x.py').resolve()
+    payload = {'tool_input': {'file_path': str(tmp_path / 'vault_lib' / 'x.py')}}
+    assert hook_file(payload, tmp_path) == (tmp_path / 'vault_lib' / 'x.py').resolve()
 
 
 @pytest.mark.parametrize(
@@ -51,7 +51,7 @@ def test_terminal_report() -> None:
 
 
 def test_hook_report_names_only_the_failures() -> None:
-    assert hook_report([PASSED, FAILED], Path('lib/a.py')) == (
+    assert hook_report([PASSED, FAILED], Path('vault_lib/a.py')) == (
         'ruff-check failed on a.py:\na.py:1:1: F401 unused'
     )
-    assert hook_report([PASSED], Path('lib/a.py')) == ''
+    assert hook_report([PASSED], Path('vault_lib/a.py')) == ''

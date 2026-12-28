@@ -17,9 +17,9 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from lib.mathtext import MATH_LEFT, display_blocks, inline_math
-from lib.notes import split_frontmatter
-from lib.vault import VAULT_ROOT, concept_files, regulation_articles
+from vault_lib.mathtext import MATH_LEFT, display_blocks, inline_math
+from vault_lib.notes import split_frontmatter
+from vault_lib.vault import VAULT_ROOT, concept_files, regulation_articles
 
 FOOTREF = re.compile(r'\[\^\d+\]')
 GAP = '\u2063'  # invisible separator standing in for a math span in `plain`
