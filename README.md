@@ -95,6 +95,13 @@ Adding a regulation or a concept note takes several of these commands and some m
 
 The terms used by the code checks are defined in [GLOSSARY.md](GLOSSARY.md).
 
+## License
+
+The code, the concept notes and the LaTeX transcriptions are under the [MIT License](LICENSE). It does not cover:
+
+- **The regulation texts**: the PDFs in `raw-files/`, the articles in `banking-regulations-graph/sources/` and the text quoted from them elsewhere. Source: EUR-Lex, https://eur-lex.europa.eu, © European Union. EUR-Lex offers its consolidated texts under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see its [legal notice](https://eur-lex.europa.eu/content/legal-notice/legal-notice.html). Changes made here: the text is split into one file per article, page headers and amendment markers are removed, metadata is added and formulas are transcribed to LaTeX.
+- **PyMuPDF**, which the scripts use to read PDFs. You install it separately, and it has [its own license](https://pymupdf.readthedocs.io/en/latest/about.html): AGPL-3.0 or a commercial one. Check its terms before you distribute the code together with it or offer it as a service.
+
 ## Disclaimer
 
 The article texts come from the consolidated versions on EUR-Lex, which are documentation tools only. Only the texts published in the Official Journal of the European Union are legally binding. The concept notes are summaries for study and reference, not legal advice.
