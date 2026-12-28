@@ -25,7 +25,7 @@ Each must report 0 errors:
 
 - `python -m scripts.lint_concepts`
 - `python -m scripts.verify_regulation_output banking-regulations-graph/sources/<regulation>` (once per onboarded regulation folder)
-- `python -m tools.scripts.check_code_quality <files>` on every Python file you changed. `--fix` applies the automatic fixes first.
+- `python -m dev_tools.scripts.check_code_quality <files>` on every Python file you changed. `--fix` applies the automatic fixes first.
 - `python -m pytest`
 
 ## Log

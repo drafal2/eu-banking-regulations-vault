@@ -1,9 +1,9 @@
 """Run the quality checks of the repo on Python files. Exit code 1 on a failure.
 
-Checks, in the order of ``QUALITY_CHECKS`` in ``tools/quality_checks.py``:
+Checks, in the order of ``QUALITY_CHECKS`` in ``dev_tools/quality_checks.py``:
 
 * ``custom-rules``: the repo's own rules, which Ruff does not have, such as
-  ``CUST001 vertical-signature``. See ``tools/custom_rules.py``.
+  ``CUST001 vertical-signature``. See ``dev_tools/custom_rules.py``.
 * ``ruff-check``: the lint rules of ``[tool.ruff.lint]`` in ``pyproject.toml``.
 * ``ruff-format``: the files are formatted as ``[tool.ruff]`` of ``pyproject.toml``
   sets.
@@ -23,10 +23,10 @@ The git pre-commit hook (``.githooks/pre-commit``) and every pull request
 
 Usage
 -----
-.venv/Scripts/python -m tools.scripts.check_code_quality             # the whole repo
-.venv/Scripts/python -m tools.scripts.check_code_quality vault_lib   # files or folders
-.venv/Scripts/python -m tools.scripts.check_code_quality --fix vault_lib/notes.py
-.venv/Scripts/python -m tools.scripts.check_code_quality --select custom-rules vault_lib
+.venv/Scripts/python -m dev_tools.scripts.check_code_quality            # the whole repo
+.venv/Scripts/python -m dev_tools.scripts.check_code_quality vault_lib  # files, folders
+.venv/Scripts/python -m dev_tools.scripts.check_code_quality --fix vault_lib/notes.py
+.venv/Scripts/python -m dev_tools.scripts.check_code_quality --select custom-rules
 """
 
 from __future__ import annotations
@@ -34,8 +34,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from tools.quality_checks import CHECK_NAMES, run_checks
-from tools.script_io import REPO_ROOT, terminal_report
+from dev_tools.quality_checks import CHECK_NAMES, run_checks
+from dev_tools.script_io import REPO_ROOT, terminal_report
 
 
 def main(argv: list[str] | None = None) -> int:

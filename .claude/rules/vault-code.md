@@ -13,7 +13,7 @@ paths:
 
 - Logic goes in `vault_lib` even when only one script uses it.
 - Run scripts from the repo root with `.venv/Scripts/python -m scripts.<name>`.
-- Scripts import from `vault_lib` only, never from another script. `vault_lib` never imports from `scripts`. Neither imports from `tools`. Imports inside `vault_lib` are absolute: `from vault_lib.vault import ...`.
+- Scripts import from `vault_lib` only, never from another script. `vault_lib` never imports from `scripts`. Neither imports from `dev_tools`. Imports inside `vault_lib` are absolute: `from vault_lib.vault import ...`.
 - Before writing a helper, grep `vault_lib/` for one that does the same. Do not copy code between modules.
 - A name used outside its module is public: no leading underscore.
 - Before you edit a public name, grep the repo for its users, and update every caller.

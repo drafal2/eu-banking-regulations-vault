@@ -1,4 +1,4 @@
-"""What the scripts of ``tools/scripts/`` and ``tools/claude_hooks/`` read and print.
+"""What the scripts of the quality checks and the Claude Code hooks read and print.
 
 * ``REPO_ROOT``: the repo root, which every script checks from.
 * ``hook_file``: the Python file named by the JSON that Claude Code passes to the
@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from tools.quality_checks import RUFF_SUFFIXES, CheckResult
+from dev_tools.quality_checks import RUFF_SUFFIXES, CheckResult
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 

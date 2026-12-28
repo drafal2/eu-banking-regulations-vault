@@ -6,15 +6,15 @@ JSON from stdin and, when the edited file is a checked file of the repo, runs th
 automatic fixes. Any other file is left alone.
 
 The lint rules (``ruff-check``) are left out: in the middle of a change they report
-code that is not finished yet. ``tools/scripts/check_code_quality.py`` runs them on the
-finished change.
+code that is not finished yet. ``dev_tools/scripts/check_code_quality.py`` runs them on
+the finished change.
 
 Exit code 2 with the failed checks on stderr, which Claude Code passes back to
 Claude; else 0.
 
 Usage
 -----
-.venv/Scripts/python -m tools.claude_hooks.check_edited_file --fix < hook.json
+.venv/Scripts/python -m dev_tools.claude_hooks.check_edited_file --fix < hook.json
 """
 
 from __future__ import annotations
@@ -23,8 +23,8 @@ import argparse
 import json
 import sys
 
-from tools.quality_checks import run_checks
-from tools.script_io import REPO_ROOT, hook_file, hook_report
+from dev_tools.quality_checks import run_checks
+from dev_tools.script_io import REPO_ROOT, hook_file, hook_report
 
 
 def main(argv: list[str] | None = None) -> int:

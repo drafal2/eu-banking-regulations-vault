@@ -1,4 +1,4 @@
-"""Tests of ``tools.python_command_guard``."""
+"""Tests of ``dev_tools.python_command_guard``."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.python_command_guard import global_python, guard_report, venv_python
+from dev_tools.python_command_guard import global_python, guard_report, venv_python
 
 
 @pytest.fixture(params=['.venv/Scripts/python.exe', '.venv/bin/python'])
@@ -62,7 +62,7 @@ def test_global_python_in_bash(
         'source .venv/Scripts/activate && python x.py',
         'source .venv/bin/activate && python x.py',
         'python -m venv --upgrade-deps .venv',
-        'sh tools/shell/choose_python.sh -m tools.scripts.check_code_quality',
+        'sh dev_tools/shell/choose_python.sh -m dev_tools.scripts.check_code_quality',
         'grep -rn python .',
         'command -v python',
         'git commit -m "docs: a; python b"',

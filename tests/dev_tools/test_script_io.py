@@ -1,4 +1,4 @@
-"""Tests of ``tools.script_io``."""
+"""Tests of ``dev_tools.script_io``."""
 
 from __future__ import annotations
 
@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from tools.quality_checks import CheckResult
-from tools.script_io import REPO_ROOT, hook_file, hook_report, terminal_report
+from dev_tools.quality_checks import CheckResult
+from dev_tools.script_io import REPO_ROOT, hook_file, hook_report, terminal_report
 
 PASSED = CheckResult('ruff-format', True, '')
 FAILED = CheckResult('ruff-check', False, 'a.py:1:1: F401 unused\n')

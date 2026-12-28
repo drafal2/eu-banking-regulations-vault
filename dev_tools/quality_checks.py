@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import ClassVar
 
-from tools.custom_rules import (
+from dev_tools.custom_rules import (
     CUSTOM_RULE_SUFFIXES,
     CUSTOM_RULES,
     CustomRule,

@@ -54,7 +54,7 @@ select = [
     "DOC102",         # pydoclint: `Args:` lists only parameters of the signature
 ]
 
-external = ["CUST"]   # the rule codes of tools/custom_rules.py, allowed in `# noqa`
+external = ["CUST"]   # the rule codes of dev_tools/custom_rules.py, allowed in `# noqa`
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["D"]    # test names say what they test: no docstrings required
@@ -71,11 +71,11 @@ max-doc-length = 88   # docstrings and comment lines: the same 88 characters as 
 # Settings for pytest, the test runner, and coverage, which pytest-cov runs.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]                    # the repo root, so `import tools` and `import vault_lib` work
+pythonpath = ["."]                    # the repo root, so `import dev_tools` and `import vault_lib` work
 addopts = ["--import-mode=importlib"] # test files of the same name in two folders do not clash
 
 [tool.coverage.run]
-source = ["tools", "vault_lib"]
+source = ["dev_tools", "vault_lib"]
 
 [tool.coverage.report]
 show_missing = true

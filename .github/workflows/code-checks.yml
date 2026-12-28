@@ -1,12 +1,12 @@
-# Run the quality checks of tools/scripts/check_code_quality.py and the tests on every
+# Run the quality checks of dev_tools/scripts/check_code_quality.py and the tests on every
 # pull request.
 # Which files are checked is set in [tool.ruff] of pyproject.toml: the files it excludes
 # are left out, also when the pull request changes them.
 # For now only the Python files that the pull request changes are checked, like the
 # pre-commit hook does, because older files do not pass yet. Once every file passes
-# (python -m tools.scripts.check_code_quality --fix, then the fixes by hand), the step
-# can check the whole repo instead: python -m tools.scripts.check_code_quality
-# The tests always run in full, with the coverage of tools and vault_lib.
+# (python -m dev_tools.scripts.check_code_quality --fix, then the fixes by hand), the step
+# can check the whole repo instead: python -m dev_tools.scripts.check_code_quality
+# The tests always run in full, with the coverage of dev_tools and vault_lib.
 
 name: Code checks
 
@@ -43,7 +43,7 @@ jobs:
             echo "No Python files changed."
             exit 0
           fi
-          changed -z | xargs -0 python -m tools.scripts.check_code_quality
+          changed -z | xargs -0 python -m dev_tools.scripts.check_code_quality
 
       - name: Run the tests, with coverage
         run: python -m pytest --cov
