@@ -13,7 +13,7 @@ Usage
 .venv/Scripts/python -m scripts.build_sources_index            # all regulations
 .venv/Scripts/python -m scripts.build_sources_index --only <regulation-folder>
 
-The sources folder defaults to the vault's (``SOURCES_DIR`` in lib/vault.py);
+The sources folder defaults to the vault's (``SOURCES_DIR`` in vault_lib/vault.py);
 pass a path as the first argument to index another folder.
 """
 
@@ -31,8 +31,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from lib.sources_index import rebuild_indexes
-from lib.vault import SOURCES_DIR
+from vault_lib.sources_index import rebuild_indexes
+from vault_lib.vault import SOURCES_DIR
 
 
 def main(argv: list[str] | None = None) -> int:

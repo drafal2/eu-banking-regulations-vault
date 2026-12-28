@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from lib.pdf_layout import span_roles
+from vault_lib.pdf_layout import span_roles
 
 # --------------------------------------------------------------------------
 # Formulas set in ordinary fonts

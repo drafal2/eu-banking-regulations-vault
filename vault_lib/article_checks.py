@@ -13,7 +13,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from lib.mathtext import (
+from vault_lib.mathtext import (
     MATH_LEFT,
     blank_display_blocks,
     braces_ok,
@@ -21,8 +21,8 @@ from lib.mathtext import (
     inline_math,
     replace_math,
 )
-from lib.notes import parse_frontmatter
-from lib.vault import ARTICLE_FILE, HEADING_LEVELS
+from vault_lib.notes import parse_frontmatter
+from vault_lib.vault import ARTICLE_FILE, HEADING_LEVELS
 
 # Text patterns ("regular expressions") used by the checks:
 # odd characters that appear when math fonts from the PDF are read as normal text

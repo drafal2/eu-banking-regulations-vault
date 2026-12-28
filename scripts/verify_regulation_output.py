@@ -50,7 +50,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from lib.article_checks import check_articles
+from vault_lib.article_checks import check_articles
 
 
 def main(argv: list[str] | None = None) -> int:

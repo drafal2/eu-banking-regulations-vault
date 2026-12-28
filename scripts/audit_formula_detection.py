@@ -43,8 +43,12 @@ import argparse
 import re
 from pathlib import Path
 
-from lib.detection_audit import audit_detection, show_strips, write_detection_report
-from lib.vault import REPO_ROOT
+from vault_lib.detection_audit import (
+    audit_detection,
+    show_strips,
+    write_detection_report,
+)
+from vault_lib.vault import REPO_ROOT
 
 
 def main(argv: list[str] | None = None) -> int:

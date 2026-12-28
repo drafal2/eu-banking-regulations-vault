@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from lib.notes import kebab
+from vault_lib.notes import kebab
 
 __all__ = [
     'REPO_ROOT',
@@ -27,7 +27,7 @@ __all__ = [
 ]
 
 # ---- Paths ----------------------------------------------------------------
-# This file is <repo>/lib/vault.py, so the repo root is one
+# This file is <repo>/vault_lib/vault.py, so the repo root is one
 # folder up. The Obsidian vault (concepts/, sources/ and log.md) is the
 # banking-regulations-graph/ folder inside it.
 REPO_ROOT = Path(__file__).resolve().parents[1]

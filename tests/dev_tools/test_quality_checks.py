@@ -1,4 +1,4 @@
-"""Tests of ``tools.quality_checks``, with Ruff run on a small repo in ``tmp_path``."""
+"""Tests of ``dev_tools.quality_checks``, with Ruff run on a repo in ``tmp_path``."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.quality_checks import (
+from dev_tools.quality_checks import (
     CHECK_NAMES,
     QUALITY_CHECKS,
     CustomRulesCheck,

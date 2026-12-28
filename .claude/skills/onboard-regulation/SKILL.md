@@ -51,7 +51,7 @@ S=<scratchpad>
 - `N formulas without LaTeX`: ids to transcribe in step 3.
 - the stale-id warning (should not appear on a first run).
 
-If the structure looks wrong, look at the PDF spans before changing anything (PyMuPDF `page.get_text("dict")`: font, size, flags, bbox). Heading detection is in `heading_kind()` and the regexes at the top of `lib/extraction.py`.
+If the structure looks wrong, look at the PDF spans before changing anything (PyMuPDF `page.get_text("dict")`: font, size, flags, bbox). Heading detection is in `heading_kind()` and the regexes at the top of `vault_lib/extraction.py`.
 
 ## Step 3: Formulas into LaTeX
 
@@ -137,6 +137,7 @@ Then read a handful of articles end to end against the PDF: the first article, o
      --regulation "<full name>" --short <SHORT> --formulas formulas/<pdf-stem>.formulas.txt \
      --review formula-reviews/<pdf-stem>.formulas-review.md --dry-run
    ```
+5. Update the "Regulations in the vault" table of `README.md`, which is written by hand. A new regulation gets a row that links to its `index.md`, with "None yet" under "Concept notes so far". A re-extraction updates the consolidated version.
 
 ## Step 6: Log and report
 

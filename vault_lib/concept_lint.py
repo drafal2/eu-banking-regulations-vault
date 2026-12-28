@@ -12,8 +12,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import unquote
 
-from lib.mathtext import unbalanced_dollars
-from lib.notes import md_links, read_frontmatter, section, split_frontmatter, wikilinks
+from vault_lib.mathtext import unbalanced_dollars
+from vault_lib.notes import (
+    md_links,
+    read_frontmatter,
+    section,
+    split_frontmatter,
+    wikilinks,
+)
 
 REQUIRED = ['title', 'description', 'tags', 'timestamp']
 TIERS = {'tier-1', 'tier-2', 'tier-3'}

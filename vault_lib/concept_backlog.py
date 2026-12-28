@@ -11,8 +11,8 @@ import collections
 import re
 from pathlib import Path
 
-from lib.notes import body_of, kebab, read_frontmatter
-from lib.vault import article_files, concept_files
+from vault_lib.notes import body_of, kebab, read_frontmatter
+from vault_lib.vault import article_files, concept_files
 
 # The sentence that opens a list of definitions.
 DEFINITIONS_INTRO = re.compile(r'following definitions (?:shall )?apply', re.I)

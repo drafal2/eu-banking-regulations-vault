@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import ClassVar
 
-from tools.custom_rules import (
+from dev_tools.custom_rules import (
     CUSTOM_RULE_SUFFIXES,
     CUSTOM_RULES,
     CustomRule,
@@ -46,7 +46,7 @@ def run_ruff(
     """Run Ruff from ``root``, so that it reads the repo's ``pyproject.toml``.
 
     Args:
-        arguments: Arguments after ``ruff``, for example ``['check', 'lib']``.
+        arguments: Arguments after ``ruff``, for example ``['check', 'vault_lib']``.
         root: The repo root.
 
     Returns:

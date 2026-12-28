@@ -39,11 +39,16 @@ from pathlib import Path
 import fitz  # PyMuPDF
 from pymupdf.table import Table, extract_cells
 
-from lib.formulas_file import fid_key, load_formulas, report_drift
-from lib.notes import kebab
-from lib.pdf_layout import MARGIN_X, number_regions, page_lines, span_text
-from lib.texify import cell_with_scripts, inline_fragment, math_in_prose, text_formula
-from lib.vault import HEADING_LEVELS, article_stem
+from vault_lib.formulas_file import fid_key, load_formulas, report_drift
+from vault_lib.notes import kebab
+from vault_lib.pdf_layout import MARGIN_X, number_regions, page_lines, span_text
+from vault_lib.texify import (
+    cell_with_scripts,
+    inline_fragment,
+    math_in_prose,
+    text_formula,
+)
+from vault_lib.vault import HEADING_LEVELS, article_stem
 
 # --------------------------------------------------------------------------
 # Patterns

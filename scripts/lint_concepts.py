@@ -37,8 +37,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from lib.concept_lint import lint_concepts
-from lib.vault import VAULT_ROOT
+from vault_lib.concept_lint import lint_concepts
+from vault_lib.vault import VAULT_ROOT
 
 
 def main(argv: list[str] | None = None) -> int:

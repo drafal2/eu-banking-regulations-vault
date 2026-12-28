@@ -35,8 +35,8 @@ from __future__ import annotations
 import argparse  # reads the options typed on the command line
 from pathlib import Path  # handling of file and folder paths
 
-from lib.formula_sheets import make_sheets, select_crops
-from lib.formulas_file import load_formulas
+from vault_lib.formula_sheets import make_sheets, select_crops
+from vault_lib.formulas_file import load_formulas
 
 
 def main(argv: list[str] | None = None) -> int:

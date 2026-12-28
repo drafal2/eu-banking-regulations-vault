@@ -1,4 +1,4 @@
-"""Tests of ``tools.custom_rules``."""
+"""Tests of ``dev_tools.custom_rules``."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.custom_rules import (
+from dev_tools.custom_rules import (
     CUSTOM_RULES,
     Edit,
     Fix,

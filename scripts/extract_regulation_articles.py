@@ -57,7 +57,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from lib.extraction import extract
+from vault_lib.extraction import extract
 
 
 def main(argv: list[str] | None = None) -> int:

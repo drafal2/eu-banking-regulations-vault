@@ -13,7 +13,7 @@ from pathlib import Path
 # PIL (Pillow) is an image library: open, resize, draw on and save pictures.
 from PIL import Image, ImageDraw, ImageFont
 
-from lib.formulas_file import fid_key
+from vault_lib.formulas_file import fid_key
 
 MAX_W = 1100  # width of a sheet in pixels; wider crops are shrunk to fit
 MAX_H = 1800  # a sheet is not made taller than this (roughly)

@@ -1,4 +1,4 @@
-"""Tests of ``tools.python_command_guard``."""
+"""Tests of ``dev_tools.python_command_guard``."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.python_command_guard import global_python, guard_report, venv_python
+from dev_tools.python_command_guard import global_python, guard_report, venv_python
 
 
 @pytest.fixture(params=['.venv/Scripts/python.exe', '.venv/bin/python'])
@@ -34,7 +34,7 @@ def repo(
         ('ruff check .', 'ruff'),
         ('/c/Python311/python.exe x.py', '/c/Python311/python.exe'),
         ('/usr/bin/python3 x.py', '/usr/bin/python3'),
-        ('cd lib && python x.py', 'python'),
+        ('cd vault_lib && python x.py', 'python'),
         ('git status\npython x.py', 'python'),
         ('cat a.json | python -m json.tool', 'python'),
         ('git ls-files -z | xargs -0 -n 1 python x.py', 'python'),
@@ -62,7 +62,7 @@ def test_global_python_in_bash(
         'source .venv/Scripts/activate && python x.py',
         'source .venv/bin/activate && python x.py',
         'python -m venv --upgrade-deps .venv',
-        'sh tools/shell/choose_python.sh -m tools.scripts.check_code_quality',
+        'sh dev_tools/shell/choose_python.sh -m dev_tools.scripts.check_code_quality',
         'grep -rn python .',
         'command -v python',
         'git commit -m "docs: a; python b"',
@@ -80,7 +80,7 @@ def test_other_bash_commands_are_allowed(command: str) -> None:
 @pytest.mark.parametrize(
     ('command', 'program'),
     [
-        ('Set-Location lib; python x.py', 'python'),
+        ('Set-Location vault_lib; python x.py', 'python'),
         ('& "C:\\Python311\\python.exe" x.py', 'C:\\Python311\\python.exe'),
         ('$out = py -3 x.py', 'py'),
         ('ls | ForEach-Object { python $_ }', 'python'),

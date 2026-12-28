@@ -16,9 +16,9 @@ from pathlib import Path
 
 import fitz  # PyMuPDF
 
-from lib.extraction import ExtractionObserver, ExtractionRun, parse
-from lib.formulas_file import fid_key, load_formulas
-from lib.pdf_layout import is_formula_font, number_regions, page_lines, span_roles
+from vault_lib.extraction import ExtractionObserver, ExtractionRun, parse
+from vault_lib.formulas_file import fid_key, load_formulas
+from vault_lib.pdf_layout import is_formula_font, number_regions, page_lines, span_roles
 
 MATH_SIGNS = re.compile(r'[=±×·∙≤≥≠<>∑Σ√∈∞αβγδεθλμρσψΔ–−]')
 SMALL_PRINT = 8.5  # _text_formula() never classifies rows below this size

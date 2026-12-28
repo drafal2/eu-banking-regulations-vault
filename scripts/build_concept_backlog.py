@@ -40,8 +40,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from lib.concept_backlog import backlog_page, backlog_rows
-from lib.vault import REPO_ROOT, VAULT_ROOT
+from vault_lib.concept_backlog import backlog_page, backlog_rows
+from vault_lib.vault import REPO_ROOT, VAULT_ROOT
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -9,7 +9,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && sh tools/shell/choose_python.sh -m tools.claude_hooks.check_command_python",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && sh dev_tools/shell/choose_python.sh -m dev_tools.claude_hooks.check_command_python",
             "timeout": 30
           }
         ]
@@ -21,7 +21,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && sh tools/shell/choose_python.sh -m tools.claude_hooks.check_edited_file --fix",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && sh dev_tools/shell/choose_python.sh -m dev_tools.claude_hooks.check_edited_file --fix",
             "timeout": 60,
             "statusMessage": "Checking the Python code"
           }

@@ -11,8 +11,8 @@ import collections
 from dataclasses import dataclass
 from pathlib import Path
 
-from lib.notes import md_links, read_frontmatter, wikilinks
-from lib.vault import HEADING_LEVELS, article_files, concept_files
+from vault_lib.notes import md_links, read_frontmatter, wikilinks
+from vault_lib.vault import HEADING_LEVELS, article_files, concept_files
 
 SKIPPED_NAME_PREFIXES = ('DELEGATED', 'TRANSITIONAL', 'FINAL PROVISIONS')
 

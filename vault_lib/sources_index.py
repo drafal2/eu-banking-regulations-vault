@@ -10,8 +10,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from lib.notes import read_frontmatter
-from lib.vault import HEADING_LEVELS, regulation_articles
+from vault_lib.notes import read_frontmatter
+from vault_lib.vault import HEADING_LEVELS, regulation_articles
 
 
 def heading(

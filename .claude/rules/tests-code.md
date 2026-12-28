@@ -7,7 +7,7 @@ paths:
 
 ## Rules
 
-- One folder per package that is tested, named after it, e.g. `tests/tools/` for `tools/`.
+- One folder per package that is tested, named after it, e.g. `tests/dev_tools/` for `dev_tools/`.
 - One test file per module, named `test_<module>.py`.
 - Test functions need no docstring.
 - A test writes files only under pytest's `tmp_path`, never in the repo.

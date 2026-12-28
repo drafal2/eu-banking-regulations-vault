@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This folder is a European Union banking regulations knowledge vault following the Open Knowledge Format (OKF): plain markdown, one concept per file. The Obsidian vault is the `banking-regulations-graph/` folder and holds the knowledge itself: `concepts/`, `sources/` and `log.md`. Everything else (raw files, formulas, scripts, skills) stays outside it. Run commands from the repo root. Skills do not own scripts: runnable scripts go in `scripts/`, their logic in `lib/`, and each `SKILL.md` lists the commands it runs.
+This folder is a European Union banking regulations knowledge vault following the Open Knowledge Format (OKF): plain markdown, one concept per file. The Obsidian vault is the `banking-regulations-graph/` folder and holds the knowledge itself: `concepts/`, `sources/` and `log.md`. Everything else (raw files, formulas, scripts, skills) stays outside it. Run commands from the repo root. Skills do not own scripts: runnable scripts go in `scripts/`, their logic in `vault_lib/`, and each `SKILL.md` lists the commands it runs.
 
 ## Inputs and generated files
 
@@ -25,7 +25,7 @@ Each must report 0 errors:
 
 - `python -m scripts.lint_concepts`
 - `python -m scripts.verify_regulation_output banking-regulations-graph/sources/<regulation>` (once per onboarded regulation folder)
-- `python -m tools.scripts.check_code_quality <files>` on every Python file you changed. `--fix` applies the automatic fixes first.
+- `python -m dev_tools.scripts.check_code_quality <files>` on every Python file you changed. `--fix` applies the automatic fixes first.
 - `python -m pytest`
 
 ## Log
